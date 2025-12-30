@@ -701,6 +701,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#relationship-with-client-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationship with Client Layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#transport-categories" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1407,6 +1418,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#relationship-with-client-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationship with Client Layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#transport-categories" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1900,13 +1922,15 @@
 <p>All transports implement a consistent interface:</p>
 <ul>
 <li><strong>Ingress bridge</strong>: Maps transport-specific events (HTTP POST, WS frames) to the internal <code>handle_task</code> implementation.</li>
-<li><strong>Egress signaling</strong>: Provides asynchronous primitives (<code>send_task</code>, <code>send_message</code>) to dispatch standard units of work to remote peers.</li>
+<li><strong>Egress signaling</strong>: Provides a generic <code>send</code> primitive to dispatch requests defined by <code>ClientEndpoint</code> specifications.</li>
 <li><strong>Lifecycle management</strong>: Handles the startup/shutdown sequence of underlying I/O reactors (e.g., <code>uvicorn</code> loops or connection pools).</li>
 </ul>
+<h2 id="relationship-with-client-layer">Relationship with Client Layer<a class="headerlink" href="#relationship-with-client-layer" title="Permanent link">&para;</a></h2>
+<p>The <strong>Transport</strong> layer is low-level and typically not used directly by application code. Instead, developers use the high-level <strong><a href="../client/">Client</a></strong> layer (specifically <code>AgentClient</code>), which wraps a transport instance and provides convenient, typed methods like <code>send_task</code> and <code>send_message</code>.</p>
 <h2 id="transport-categories">Transport Categories<a class="headerlink" href="#transport-categories" title="Permanent link">&para;</a></h2>
 <p>Protolink separates transports into two distinct categories:</p>
 <h3 id="agent-transports-agenttransport">Agent Transports (<code>AgentTransport</code>)<a class="headerlink" href="#agent-transports-agenttransport" title="Permanent link">&para;</a></h3>
-<p>Handle <strong>agent-to-agent</strong> communication for task execution and messaging.</p>
+<p>Handle <strong>agent-to-agent</strong> communication via a single generic <code>send</code> method.</p>
 <h3 id="registry-transports-registrytransport">Registry Transports (<code>RegistryTransport</code>)<a class="headerlink" href="#registry-transports-registrytransport" title="Permanent link">&para;</a></h3>
 <p>Handle <strong>agent-to-registry</strong> communication for discovery and coordination.</p>
 <p>This separation ensures clean boundaries and allows different transports to be optimized for their specific use cases.</p>
@@ -1976,7 +2000,7 @@
 <li><strong>Client side</strong></li>
 <li>Uses <code>httpx.AsyncClient</code> to send JSON requests to other agents.</li>
 <li>
-<p>Provides helpers to send a full <code>Task</code> or a single <code>Message</code>.</p>
+<p>Implements the generic <code>send</code> method to dispatch requests defined by <code>ClientEndpoint</code>.</p>
 </li>
 <li>
 <p><strong>Server side</strong></p>
@@ -2300,22 +2324,10 @@
 <td>Register the callback that will handle incoming tasks on <code>POST /tasks/</code>. This must be set before <code>start()</code> when running as a server.</td>
 </tr>
 <tr>
-<td><code>send_task</code></td>
-<td><code>agent_url: str</code>, <code>task: Task</code>, <code>skill: str \| None = None</code></td>
-<td><code>Awaitable[Task]</code></td>
-<td>Send a <code>Task</code> to <code>POST {agent_url}/tasks/</code> and return the resulting <code>Task</code> from the remote agent. The optional <code>skill</code> is passed via headers and can be used by agents to route work.</td>
-</tr>
-<tr>
-<td><code>send_message</code></td>
-<td><code>agent_url: str</code>, <code>message: Message</code></td>
-<td><code>Awaitable[Message]</code></td>
-<td>Convenience wrapper that wraps a single <code>Message</code> in a new <code>Task</code>, calls <code>send_task</code>, and returns the last response message. Ideal for simple request/response interactions.</td>
-</tr>
-<tr>
-<td><code>get_agent_card</code></td>
-<td><code>agent_url: str</code></td>
-<td><code>Awaitable[AgentCard]</code></td>
-<td>Fetch the remote agent's <code>AgentCard</code> description from <code>GET {agent_url}/.well-known/agent.json</code>. Useful for discovery and capability inspection.</td>
+<td><code>send</code></td>
+<td><code>endpoint: ClientEndpoint</code>, <code>base_url: str</code>, <code>data: Any = None</code>, <code>params: dict \| None = None</code></td>
+<td><code>Awaitable[Any]</code></td>
+<td>Send a generic request to the agent. This is the low-level primitive used by <code>AgentClient</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -2454,10 +2466,10 @@
 <td>Remove an agent from the runtime transport.</td>
 </tr>
 <tr>
-<td><code>send_task</code></td>
-<td><code>agent_id_or_url</code>, <code>task: Task</code></td>
-<td><code>Task \| Awaitable[Task]</code></td>
-<td>Dispatch a <code>Task</code> to another agent registered on the same runtime transport instance.</td>
+<td><code>send</code></td>
+<td><code>endpoint: ClientEndpoint</code>, <code>base_url: str</code>, <code>data: Any = None</code>, <code>params: dict \| None = None</code></td>
+<td><code>Any \| Awaitable[Any]</code></td>
+<td>Dispatch a generic request to another agent registered on the same runtime transport instance.</td>
 </tr>
 <tr>
 <td><code>start</code> / <code>stop</code></td>
