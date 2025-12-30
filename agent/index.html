@@ -535,6 +535,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Agent-to-Agent Communication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agent-transport-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent Transport Layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1002,6 +1019,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Agent-to-Agent Communication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agent-transport-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent Transport Layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1053,7 +1087,7 @@
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentCard</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.transport</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPAgentTransport</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.transport</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPTransport</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.llms.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAILLM</span>
 
 <span class="c1"># Agent card can be an AgentCard object or a dict for simplicity, both are handled the same way.</span>
@@ -1070,7 +1104,7 @@
     <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;http://localhost:8000&quot;</span>
 <span class="p">}</span>
 
-<span class="n">transport</span> <span class="o">=</span> <span class="n">HTTPAgentTransport</span><span class="p">()</span>
+<span class="n">transport</span> <span class="o">=</span> <span class="n">HTTPTransport</span><span class="p">()</span>
 <span class="n">llm</span> <span class="o">=</span> <span class="n">OpenAILLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-5.2&quot;</span><span class="p">)</span>
 
 <span class="c1"># Both approaches work</span>
@@ -1088,11 +1122,38 @@
 <p>Agents communicate over a chosen transport.</p>
 <p>Common patterns:</p>
 <ul>
-<li><strong>RuntimeAgentTransport</strong>: multiple agents in the same process share an in‑memory transport, which is ideal for local testing and composition.</li>
-<li><strong>HTTPAgentTransport / WebSocketAgentTransport</strong>: agents expose HTTP or WebSocket endpoints so that other agents (or external clients) can send requests.</li>
-<li><strong>gRPC / JSON‑RPC (planned)</strong>: additional transports for more structured or high‑performance communication.</li>
+<li><strong>RuntimeTransport</strong>: multiple agents in the same process share an in‑memory transport, which is ideal for local testing and composition.</li>
+<li><strong>HTTPTransport / WebSocketTransport</strong>: agents expose HTTP or WebSocket endpoints so that other agents (or external clients) can send requests.</li>
 </ul>
-<p>From the framework’s perspective, all of these are implementations of the same transport interface, so you can swap them with minimal code changes.</p>
+<h4 id="agent-transport-layers">Agent Transport Layers<a class="headerlink" href="#agent-transport-layers" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>Domain logic (what to do with a Task)</td>
+</tr>
+<tr>
+<td>AgentServer</td>
+<td>Wiring &amp; lifecycle (server orchestration)</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Protocol abstraction (HTTP vs WS vs gRPC)</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Framework-specific routing (Starlette/FastAPI)</td>
+</tr>
+</tbody>
+</table>
+<p>e.g.</p>
+<p><code>Agent.handle_task() -&gt; AgentServer.set_task_handler() -&gt; Transport.setup_routes() -&gt; Backend creates route</code></p>
 <hr />
 <h1 id="agent-api-reference">Agent API Reference<a class="headerlink" href="#agent-api-reference" title="Permanent link">&para;</a></h1>
 <p>This section provides a detailed API reference for the <code>Agent</code> base class in <code>protolink.agents.base</code>. The <code>Agent</code> class is the core component for creating A2A-compatible agents, serving as both client and server.</p>
@@ -1119,15 +1180,15 @@
 </tr>
 <tr>
 <td><code>transport</code></td>
-<td><code>AgentTransport \| None</code></td>
+<td><code>Transport \| str \| None</code></td>
 <td><code>None</code></td>
-<td>Optional transport for communication. If not provided, you must set one later via <code>set_transport()</code>.</td>
+<td>Optional transport for communication. Can be a Transport instance or a string alias (e.g. "http", "runtime"). If not provided, you must set one later via <code>set_transport()</code>.</td>
 </tr>
 <tr>
 <td><code>registry</code></td>
 <td><code>Registry \| RegistryClient \| str \| None</code></td>
 <td><code>None</code></td>
-<td>Optional registry for agent discovery. Can be a Registry instance, RegistryClient, or URL string (defaults to HTTPRegistryTransport).</td>
+<td>Optional registry for agent discovery. Can be a Registry instance, RegistryClient, or URL string (defaults to HTTPTransport).</td>
 </tr>
 <tr>
 <td><code>llm</code></td>
@@ -1145,13 +1206,13 @@
 </table>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentCard</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.transport</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPAgentTransport</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.transport</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPTransport</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.llms.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAILLM</span>
 
 <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;http://localhost:8020&quot;</span>
 <span class="n">card</span> <span class="o">=</span> <span class="n">AgentCard</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;my_agent&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Example agent&quot;</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">)</span>
 <span class="n">llm</span> <span class="o">=</span> <span class="n">OpenAILLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">)</span>
-<span class="n">transport</span> <span class="o">=</span> <span class="n">HTTPAgentTransport</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">)</span>
+<span class="n">transport</span> <span class="o">=</span> <span class="n">HTTPTransport</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">)</span>
 
 <span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">card</span><span class="o">=</span><span class="n">card</span><span class="p">,</span> <span class="n">transport</span><span class="o">=</span><span class="n">transport</span><span class="p">,</span> <span class="n">llm</span><span class="o">=</span><span class="n">llm</span><span class="p">)</span>
 </code></pre></div>
@@ -1205,8 +1266,8 @@
 <tr>
 <td><code>client</code> (property)</td>
 <td>—</td>
-<td><code>AgentClient</code></td>
-<td>Returns the client instance for sending requests to other agents.</td>
+<td><code>AgentClient \| None</code></td>
+<td>Returns the client instance for sending requests to other agents, or None if no transport is set.</td>
 </tr>
 <tr>
 <td><code>server</code> (property)</td>
@@ -1216,35 +1277,6 @@
 </tr>
 </tbody>
 </table>
-<h4 id="agent-transport-layers">Agent Transport Layers<a class="headerlink" href="#agent-transport-layers" title="Permanent link">&para;</a></h4>
-<table>
-<thead>
-<tr>
-<th>Layer</th>
-<th>Responsibility</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Agent</td>
-<td>Domain logic (what to do with a Task)</td>
-</tr>
-<tr>
-<td>AgentServer</td>
-<td>Wiring &amp; lifecycle (server orchestration)</td>
-</tr>
-<tr>
-<td>AgentTransport</td>
-<td>Protocol abstraction (HTTP vs WS vs gRPC)</td>
-</tr>
-<tr>
-<td>Backend</td>
-<td>Framework-specific routing (Starlette/FastAPI)</td>
-</tr>
-</tbody>
-</table>
-<p>e.g.</p>
-<p><code>Agent.handle_task() -&gt; AgentServer.set_task_handler() -&gt; AgentTransport.on_task_received() -&gt; Backend route calls transport._task_handler()</code></p>
 <h2 id="task-and-message-handling">Task and Message Handling<a class="headerlink" href="#task-and-message-handling" title="Permanent link">&para;</a></h2>
 <h3 id="core-task-processing">Core Task Processing<a class="headerlink" href="#core-task-processing" title="Permanent link">&para;</a></h3>
 <table>

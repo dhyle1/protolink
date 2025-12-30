@@ -1062,7 +1062,7 @@ This layer removes boilerplate from agent implementations while keeping responsi
 </ul>
 <hr />
 <h2 id="transport-layer">Transport Layer<a class="headerlink" href="#transport-layer" title="Permanent link">&para;</a></h2>
-<p>The <code>AgentTransport</code> is the <strong>lowest layer</strong> in the system.  </p>
+<p>The <code>Transport</code> is the <strong>lowest layer</strong> in the system.  </p>
 <p>It encapsulates:</p>
 <ul>
 <li>Network protocol (HTTP, WS, local, etc.)  </li>
@@ -1085,9 +1085,9 @@ This layer removes boilerplate from agent implementations while keeping responsi
 <p>The dependency graph is strictly <strong>one-way</strong>:</p>
 <p>Agent
  ├── AgentClient
- │    └── AgentTransport
+ │    └── Transport
  └── AgentServer
-      └── AgentTransport</p>
+      └── Transport</p>
 <p><strong>Key points:</strong></p>
 <ul>
 <li>The agent owns the client and server  </li>
@@ -1109,14 +1109,14 @@ Architecturally, it <strong>mirrors the agent model</strong>.</p>
 <li><strong>Registry</strong> — logical registry service  </li>
 <li><strong>RegistryClient</strong> — outgoing discovery requests  </li>
 <li><strong>RegistryServer</strong> — incoming registry API  </li>
-<li><strong>RegistryTransport</strong> — protocol implementation  </li>
+<li><strong>Transport</strong> — protocol implementation  </li>
 </ul>
 <h3 id="registry-dependency-graph">Registry Dependency Graph<a class="headerlink" href="#registry-dependency-graph" title="Permanent link">&para;</a></h3>
 <p>Registry
  ├── RegistryClient
- │    └── RegistryTransport
+ │    └── Transport
  └── RegistryServer
-      └── RegistryTransport</p>
+      └── Transport</p>
 <p>This symmetry is intentional and keeps the <strong>mental model consistent</strong> across the system.</p>
 <h3 id="registry-responsibilities">Registry Responsibilities<a class="headerlink" href="#registry-responsibilities" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1428,7 +1428,7 @@ These principles explain <em>why</em> the system looks the way it does and help 
 <tr>
 <td><strong>Protocol</strong></td>
 <td>Implicit (HTTP, WS, etc.)</td>
-<td><strong>AgentTransport</strong> layer handles protocol, serialization, runtime</td>
+<td><strong>Transport</strong> layer handles protocol, serialization, runtime</td>
 <td>Protocol-agnostic and swappable without touching agent logic.</td>
 </tr>
 <tr>
@@ -1477,7 +1477,7 @@ These principles explain <em>why</em> the system looks the way it does and help 
 </li>
 <li>Protolink agents never handle HTTP, WS, or serialization directly.  </li>
 <li>
-<p>All networking is delegated to <code>AgentTransport</code> or <code>RegistryTransport</code>.</p>
+<p>All networking is delegated to <code>Transport</code>.</p>
 </li>
 <li>
 <p><strong>Extensibility with Tools and Skills</strong>  </p>

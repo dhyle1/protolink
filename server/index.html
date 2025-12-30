@@ -1353,14 +1353,14 @@
 </table>
 <h3 id="usage_1">Usage<a class="headerlink" href="#usage_1" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.discovery.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.transport</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPRegistryTransport</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.transport</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPTransport</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.server.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegistryServer</span>
 
 <span class="c1"># Create Logic</span>
 <span class="n">registry</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">()</span>
 
 <span class="c1"># Create Transport</span>
-<span class="n">transport</span> <span class="o">=</span> <span class="n">HTTPRegistryTransport</span><span class="p">(</span><span class="n">port</span><span class="o">=</span><span class="mi">8000</span><span class="p">)</span>
+<span class="n">transport</span> <span class="o">=</span> <span class="n">HTTPTransport</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://localhost:8000&quot;</span><span class="p">)</span>
 
 <span class="c1"># Create Server (wiring)</span>
 <span class="n">server</span> <span class="o">=</span> <span class="n">RegistryServer</span><span class="p">(</span><span class="n">registry</span><span class="p">,</span> <span class="n">transport</span><span class="p">)</span>
