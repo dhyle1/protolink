@@ -635,10 +635,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#to_json-dictstr-any" class="md-nav__link">
+  <a href="#to_dict-dictstr-any" class="md-nav__link">
     <span class="md-ellipsis">
       
-        to_json() -&gt; dict[str, Any]
+        to_dict() -&gt; dict[str, Any]
       
     </span>
   </a>
@@ -646,10 +646,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#from_jsondata-dictstr-any-agentcard-classmethod" class="md-nav__link">
+  <a href="#from_dictdata-dictstr-any-agentcard-classmethod" class="md-nav__link">
     <span class="md-ellipsis">
       
-        from_json(data: dict[str, Any]) -&gt; AgentCard classmethod
+        from_dict(data: dict[str, Any]) -&gt; AgentCard classmethod
       
     </span>
   </a>
@@ -1152,7 +1152,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#to_dict-dictstr-any" class="md-nav__link">
+  <a href="#to_dict-dictstr-any_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         to_dict() -&gt; dict[str, Any]
@@ -1263,7 +1263,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#to_dict-dictstr-any_1" class="md-nav__link">
+  <a href="#to_dict-dictstr-any_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         to_dict() -&gt; dict[str, Any]
@@ -1869,10 +1869,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#to_json-dictstr-any" class="md-nav__link">
+  <a href="#to_dict-dictstr-any" class="md-nav__link">
     <span class="md-ellipsis">
       
-        to_json() -&gt; dict[str, Any]
+        to_dict() -&gt; dict[str, Any]
       
     </span>
   </a>
@@ -1880,10 +1880,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#from_jsondata-dictstr-any-agentcard-classmethod" class="md-nav__link">
+  <a href="#from_dictdata-dictstr-any-agentcard-classmethod" class="md-nav__link">
     <span class="md-ellipsis">
       
-        from_json(data: dict[str, Any]) -&gt; AgentCard classmethod
+        from_dict(data: dict[str, Any]) -&gt; AgentCard classmethod
       
     </span>
   </a>
@@ -2386,7 +2386,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#to_dict-dictstr-any" class="md-nav__link">
+  <a href="#to_dict-dictstr-any_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         to_dict() -&gt; dict[str, Any]
@@ -2497,7 +2497,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#to_dict-dictstr-any_1" class="md-nav__link">
+  <a href="#to_dict-dictstr-any_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         to_dict() -&gt; dict[str, Any]
@@ -2846,19 +2846,19 @@
 </tbody>
 </table>
 <h3 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h3>
-<h4 id="to_json-dictstr-any"><code>to_json() -&gt; dict[str, Any]</code><a class="headerlink" href="#to_json-dictstr-any" title="Permanent link">&para;</a></h4>
-<p>Convert the AgentCard to JSON format compatible with the A2A agent card specification.</p>
+<h4 id="to_dict-dictstr-any"><code>to_dict() -&gt; dict[str, Any]</code><a class="headerlink" href="#to_dict-dictstr-any" title="Permanent link">&para;</a></h4>
+<p>Convert the AgentCard to Python Dictionary / JSON format compatible with the A2A agent card specification.</p>
 <p><strong>Returns:</strong>
 <div class="highlight"><pre><span></span><code><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>  <span class="c1"># JSON dictionary representation</span>
 </code></pre></div></p>
 <p><strong>Example:</strong>
 <div class="highlight"><pre><span></span><code><span class="n">card</span> <span class="o">=</span> <span class="n">AgentCard</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;weather_agent&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Weather service&quot;</span><span class="p">)</span>
-<span class="n">json_data</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">to_json</span><span class="p">()</span>
+<span class="n">json_data</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">json_data</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">])</span>  <span class="c1"># &quot;weather_agent&quot;</span>
 </code></pre></div></p>
 <hr />
-<h4 id="from_jsondata-dictstr-any-agentcard-classmethod"><code>from_json(data: dict[str, Any]) -&gt; AgentCard</code> <code>classmethod</code><a class="headerlink" href="#from_jsondata-dictstr-any-agentcard-classmethod" title="Permanent link">&para;</a></h4>
-<p>Create an AgentCard from JSON data. This method can also handle regular Python dictionaries and includes basic field validation via <code>_validate_fields</code>.
+<h4 id="from_dictdata-dictstr-any-agentcard-classmethod"><code>from_dict(data: dict[str, Any]) -&gt; AgentCard</code> <code>classmethod</code><a class="headerlink" href="#from_dictdata-dictstr-any-agentcard-classmethod" title="Permanent link">&para;</a></h4>
+<p>Create an AgentCard from Python dict/JSON data. This method can also handle regular Python dictionaries and includes basic field validation via <code>_validate_fields</code>.
 <div class="highlight"><pre><span></span><code><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>  <span class="c1"># JSON dictionary or Python dict containing agent card data</span>
 </code></pre></div></p>
 <p><strong>Returns:</strong>
@@ -2870,7 +2870,7 @@
     <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Weather service&quot;</span><span class="p">,</span>
     <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;https://api.example.com/weather&quot;</span>
 <span class="p">}</span>
-<span class="n">card</span> <span class="o">=</span> <span class="n">AgentCard</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">json_data</span><span class="p">)</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">AgentCard</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">json_data</span><span class="p">)</span>
 </code></pre></div></p>
 <hr />
 <h4 id="_validate_fieldsdata-dictstr-any-none"><code>_validate_fields(data: dict[str, Any]) -&gt; None</code><a class="headerlink" href="#_validate_fieldsdata-dictstr-any-none" title="Permanent link">&para;</a></h4>
@@ -2895,8 +2895,8 @@
     <span class="p">)</span>
 <span class="p">)</span>
 
-<span class="c1"># Convert to JSON</span>
-<span class="n">json_data</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">to_json</span><span class="p">()</span>
+<span class="c1"># Convert to Python dict</span>
+<span class="n">json_data</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
 </code></pre></div>
 <hr />
 <h2 id="agentcapabilities">AgentCapabilities<a class="headerlink" href="#agentcapabilities" title="Permanent link">&para;</a></h2>
@@ -3552,7 +3552,7 @@
 </tbody>
 </table>
 <h3 id="methods_3">Methods<a class="headerlink" href="#methods_3" title="Permanent link">&para;</a></h3>
-<h4 id="to_dict-dictstr-any"><code>to_dict() -&gt; dict[str, Any]</code><a class="headerlink" href="#to_dict-dictstr-any" title="Permanent link">&para;</a></h4>
+<h4 id="to_dict-dictstr-any_1"><code>to_dict() -&gt; dict[str, Any]</code><a class="headerlink" href="#to_dict-dictstr-any_1" title="Permanent link">&para;</a></h4>
 <p>Convert to dictionary.</p>
 <p><strong>Returns:</strong> Dictionary representation</p>
 <h4 id="from_dictdata-dictstr-any-part"><code>from_dict(data: dict[str, Any]) -&gt; Part</code><a class="headerlink" href="#from_dictdata-dictstr-any-part" title="Permanent link">&para;</a></h4>
@@ -3631,7 +3631,7 @@
 <p><strong>Parameters:</strong>
 - <code>text</code>: Text content</p>
 <p><strong>Returns:</strong> Self for method chaining</p>
-<h4 id="to_dict-dictstr-any_1"><code>to_dict() -&gt; dict[str, Any]</code><a class="headerlink" href="#to_dict-dictstr-any_1" title="Permanent link">&para;</a></h4>
+<h4 id="to_dict-dictstr-any_2"><code>to_dict() -&gt; dict[str, Any]</code><a class="headerlink" href="#to_dict-dictstr-any_2" title="Permanent link">&para;</a></h4>
 <p>Convert to dictionary.</p>
 <p><strong>Returns:</strong> Dictionary representation</p>
 <h4 id="from_dictdata-dictstr-any-artifact"><code>from_dict(data: dict[str, Any]) -&gt; Artifact</code><a class="headerlink" href="#from_dictdata-dictstr-any-artifact" title="Permanent link">&para;</a></h4>
