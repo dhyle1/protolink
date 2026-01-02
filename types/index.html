@@ -1035,15 +1035,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#roletype" class="md-nav__link">
+  <a href="#messageroletype" class="md-nav__link">
     <span class="md-ellipsis">
       
-        RoleType
+        MessageRoleType
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="RoleType">
+    <nav class="md-nav" aria-label="MessageRoleType">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1740,15 +1740,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#roletype" class="md-nav__link">
+  <a href="#messageroletype" class="md-nav__link">
     <span class="md-ellipsis">
       
-        RoleType
+        MessageRoleType
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="RoleType">
+    <nav class="md-nav" aria-label="MessageRoleType">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1960,7 +1960,7 @@
 <li><a href="#llmtype">LLMType</a></li>
 <li><a href="#mimetype">MimeType</a></li>
 <li><a href="#requestsourcetype">RequestSourceType</a></li>
-<li><a href="#roletype">RoleType</a></li>
+<li><a href="#messageroletype">MessageRoleType</a></li>
 <li><a href="#securityschemetype">SecuritySchemeType</a></li>
 <li><a href="#transporttype">TransportType</a></li>
 </ul>
@@ -2299,8 +2299,8 @@ external protocols into A2A messages and enforces trust and security policies.</
 </tbody>
 </table>
 <hr />
-<h2 id="roletype">RoleType<a class="headerlink" href="#roletype" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="n">RoleType</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;agent&quot;</span><span class="p">,</span> <span class="s2">&quot;system&quot;</span><span class="p">]</span>
+<h2 id="messageroletype">MessageRoleType<a class="headerlink" href="#messageroletype" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">MessageRoleType</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;agent&quot;</span><span class="p">,</span> <span class="s2">&quot;assistant&quot;</span><span class="p">,</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;user&quot;</span><span class="p">]</span>
 </code></pre></div>
 <p>Type alias for supported message roles in agent communication.</p>
 <h3 id="message-roles">Message Roles<a class="headerlink" href="#message-roles" title="Permanent link">&para;</a></h3>
@@ -2327,7 +2327,7 @@ external protocols into A2A messages and enforces trust and security policies.</
 </tbody>
 </table>
 <h3 id="usage-example_4">Usage Example<a class="headerlink" href="#usage-example_4" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">RoleType</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MessageRoleType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Message</span>
 
 <span class="c1"># Create messages with different roles</span>
@@ -2455,7 +2455,7 @@ external protocols into A2A messages and enforces trust and security policies.</
 <h2 id="importing-types">Importing Types<a class="headerlink" href="#importing-types" title="Permanent link">&para;</a></h2>
 <p>All type aliases are available from the central types module:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Import individual types</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MimeType</span><span class="p">,</span> <span class="n">SecuritySchemeType</span><span class="p">,</span> <span class="n">RoleType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MimeType</span><span class="p">,</span> <span class="n">SecuritySchemeType</span><span class="p">,</span> <span class="n">MessageRoleType</span>
 
 <span class="c1"># Import all types</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">BackendType</span><span class="p">,</span> <span class="n">LLMProvider</span><span class="p">,</span> <span class="n">LLMType</span>
