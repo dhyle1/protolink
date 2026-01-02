@@ -1007,6 +1007,100 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#parttype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PartType
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PartType">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-content-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Content Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files &amp; References
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#media-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Media Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-meta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control &amp; Meta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tool-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool Interaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reasoning-observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reasoning &amp; Observability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contracts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#requestsourcetype" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1796,6 +1890,100 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#parttype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PartType
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PartType">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-content-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Content Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files &amp; References
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#media-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Media Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-meta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control &amp; Meta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tool-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool Interaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reasoning-observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reasoning &amp; Observability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contracts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#requestsourcetype" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2043,6 +2231,7 @@
 <li><a href="#llmprovider">LLMProvider</a></li>
 <li><a href="#llmtype">LLMType</a></li>
 <li><a href="#mimetype">MimeType</a></li>
+<li><a href="#parttype">PartType</a></li>
 <li><a href="#requestsourcetype">RequestSourceType</a></li>
 <li><a href="#messageroletype">MessageRoleType</a></li>
 <li><a href="#securityschemetype">SecuritySchemeType</a></li>
@@ -2342,6 +2531,231 @@ external protocols into A2A messages and enforces trust and security policies.</
     <span class="n">output_formats</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;text/plain&quot;</span><span class="p">,</span> <span class="s2">&quot;application/json&quot;</span><span class="p">,</span> <span class="s2">&quot;image/jpeg&quot;</span><span class="p">]</span>
 <span class="p">)</span>
 </code></pre></div>
+<hr />
+<h2 id="parttype">PartType<a class="headerlink" href="#parttype" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">PartType</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="c1"># ---- Core content ----</span>
+    <span class="s2">&quot;text&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;json&quot;</span><span class="p">,</span>
+    <span class="c1"># ---- Files &amp; references ----</span>
+    <span class="s2">&quot;file&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;bytes&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;uri&quot;</span><span class="p">,</span>
+    <span class="c1"># ---- Media ----</span>
+    <span class="s2">&quot;image&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;audio&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;video&quot;</span><span class="p">,</span>
+    <span class="c1"># ---- Control &amp; meta ----</span>
+    <span class="s2">&quot;status&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;error&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;warning&quot;</span><span class="p">,</span>
+    <span class="c1"># ---- Tool interaction ----</span>
+    <span class="s2">&quot;tool_call&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;tool_result&quot;</span><span class="p">,</span>
+    <span class="c1"># ---- Reasoning / observability (optional) ----</span>
+    <span class="s2">&quot;trace&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;summary&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;confidence&quot;</span><span class="p">,</span>
+    <span class="c1"># ---- Contracts ----</span>
+    <span class="s2">&quot;schema&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+</code></pre></div>
+<p><strong>Part content types</strong> define the format and purpose of individual parts within messages, artifacts, and other data structures. Each part has a specific type that determines how its content should be interpreted and processed.</p>
+<h3 id="core-content-types">Core Content Types<a class="headerlink" href="#core-content-types" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>text</strong></td>
+<td>Plain text content</td>
+<td>User messages, simple responses</td>
+</tr>
+<tr>
+<td><strong>json</strong></td>
+<td>Structured data</td>
+<td>Tool parameters, configuration objects</td>
+</tr>
+</tbody>
+</table>
+<h3 id="files-references">Files &amp; References<a class="headerlink" href="#files-references" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>file</strong></td>
+<td>File attachment</td>
+<td>Documents, images, code files</td>
+</tr>
+<tr>
+<td><strong>bytes</strong></td>
+<td>Raw binary data</td>
+<td>File uploads, binary content</td>
+</tr>
+<tr>
+<td><strong>uri</strong></td>
+<td>Resource reference</td>
+<td>Links to external resources</td>
+</tr>
+</tbody>
+</table>
+<h3 id="media-types">Media Types<a class="headerlink" href="#media-types" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>image</strong></td>
+<td>Image content</td>
+<td>Visual data, screenshots</td>
+</tr>
+<tr>
+<td><strong>audio</strong></td>
+<td>Audio content</td>
+<td>Voice messages, audio files</td>
+</tr>
+<tr>
+<td><strong>video</strong></td>
+<td>Video content</td>
+<td>Video messages, screen recordings</td>
+</tr>
+</tbody>
+</table>
+<h3 id="control-meta">Control &amp; Meta<a class="headerlink" href="#control-meta" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>status</strong></td>
+<td>Status updates</td>
+<td>Progress indicators, state changes</td>
+</tr>
+<tr>
+<td><strong>error</strong></td>
+<td>Error information</td>
+<td>Failure details, error messages</td>
+</tr>
+<tr>
+<td><strong>warning</strong></td>
+<td>Warning information</td>
+<td>Non-fatal issues, deprecation notices</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tool-interaction">Tool Interaction<a class="headerlink" href="#tool-interaction" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>tool_call</strong></td>
+<td>Tool invocation request</td>
+<td>Function calls with parameters</td>
+</tr>
+<tr>
+<td><strong>tool_result</strong></td>
+<td>Tool execution result</td>
+<td>Function return values, tool outputs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reasoning-observability">Reasoning &amp; Observability<a class="headerlink" href="#reasoning-observability" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>trace</strong></td>
+<td>Execution trace</td>
+<td>Debug information, step-by-step logs</td>
+</tr>
+<tr>
+<td><strong>summary</strong></td>
+<td>Content summary</td>
+<td>Condensed results, key points</td>
+</tr>
+<tr>
+<td><strong>confidence</strong></td>
+<td>Confidence score</td>
+<td>Reliability indicators, probability scores</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contracts">Contracts<a class="headerlink" href="#contracts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>schema</strong></td>
+<td>Schema definition</td>
+<td>Validation rules, API contracts</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Part Structure</p>
+<p>Each part consists of:
+- <strong>type</strong>: One of the PartType values above
+- <strong>content</strong>: The actual data (varies by type)</p>
+<p>Example:
+<div class="highlight"><pre><span></span><code><span class="c1"># Text part</span>
+<span class="n">Part</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="s2">&quot;Hello, world!&quot;</span><span class="p">)</span>
+
+<span class="c1"># JSON part</span>
+<span class="n">Part</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;key&quot;</span><span class="p">:</span> <span class="s2">&quot;value&quot;</span><span class="p">})</span>
+
+<span class="c1"># Error part</span>
+<span class="n">Part</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">&quot;error&quot;</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;code&quot;</span><span class="p">:</span> <span class="s2">&quot;validation_error&quot;</span><span class="p">,</span> <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;Invalid input&quot;</span><span class="p">})</span>
+</code></pre></div></p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Choosing Part Types</p>
+<ul>
+<li>Use <strong>text</strong> for simple user messages and responses</li>
+<li>Use <strong>json</strong> for structured data and tool parameters</li>
+<li>Use <strong>file</strong> for binary content with metadata</li>
+<li>Use <strong>error</strong> for structured error information</li>
+<li>Use <strong>status</strong> for progress and state updates</li>
+</ul>
+</div>
 <hr />
 <h2 id="requestsourcetype">RequestSourceType<a class="headerlink" href="#requestsourcetype" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">RequestSourceType</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;none&quot;</span><span class="p">,</span> <span class="s2">&quot;body&quot;</span><span class="p">,</span> <span class="s2">&quot;query_params&quot;</span><span class="p">,</span> <span class="s2">&quot;form&quot;</span><span class="p">,</span> <span class="s2">&quot;headers&quot;</span><span class="p">,</span> <span class="s2">&quot;path_params&quot;</span><span class="p">]</span>
