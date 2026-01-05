@@ -3609,7 +3609,7 @@
 <h2 id="part">Part<a class="headerlink" href="#part" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Part</span><span class="p">:</span>
-    <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="n">PartType</span>
     <span class="n">content</span><span class="p">:</span> <span class="n">Any</span>
 </code></pre></div>
 <p>Atomic content unit within a message. Parts represent individual pieces of content like text, images, or files.</p>
@@ -3625,7 +3625,7 @@
 <tbody>
 <tr>
 <td><code>type</code></td>
-<td><code>str</code></td>
+<td><code>PartType</code></td>
 <td>Content type (e.g., 'text', 'image', 'file')</td>
 </tr>
 <tr>
