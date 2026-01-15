@@ -1726,33 +1726,35 @@ The goal is to <strong>plan and book a vacation to a Greek island</strong> 🏖�
 <p>In real-world scenarios, things don’t always go as planned. Protolink allows the Orchestrator Agent to <strong>detect failures, query alternatives, and reroute tasks</strong> seamlessly.  </p>
 <p>This example handles three common failure scenarios:</p>
 <ol>
-<li><strong>Tickets or Hotels Unavailable</strong></li>
+<li>
+<p><strong>Tickets or Hotels Unavailable</strong></p>
+<ul>
 <li>Orchestrator queries <strong>alternative dates</strong> from the Vacation Advisor Agent  </li>
 <li>Weather is re-validated for new dates via the Weather Agent  </li>
 <li>Tickets and hotel availability are re-checked  </li>
 <li>If successful, the Orchestrator proceeds with booking  </li>
-<li>
-<p>If no options are available, the Orchestrator notifies the user via Messaging Agent  </p>
+<li>If no options are available, the Orchestrator notifies the user via Messaging Agent  </li>
+</ul>
 </li>
 <li>
 <p><strong>Bad Weather</strong></p>
-</li>
+<ul>
 <li>Weather Agent returns warnings for the chosen dates  </li>
 <li>Orchestrator requests alternative travel windows from the Vacation Advisor Agent  </li>
 <li>Booking agents are only called once a safe window is found  </li>
-<li>
-<p>User receives a summary of recommended changes via Messaging Agent  </p>
+<li>User receives a summary of recommended changes via Messaging Agent  </li>
+</ul>
 </li>
 <li>
 <p><strong>Partial Failures</strong></p>
-</li>
+<ul>
 <li>For example, ticket booking succeeds but hotel booking fails  </li>
-<li>Orchestrator detects partial failure and can:<ul>
+<li>Orchestrator detects partial failure and can:</li>
 <li>Retry with alternative hotels</li>
 <li>Cancel the ticket (optional) if the trip cannot proceed  </li>
+<li>User receives an <strong>updated status and explanation</strong>  </li>
 </ul>
 </li>
-<li>User receives an <strong>updated status and explanation</strong>  </li>
 </ol>
 <h3 id="key-takeaways">💡 Key Takeaways<a class="headerlink" href="#key-takeaways" title="Permanent link">&para;</a></h3>
 <ul>
