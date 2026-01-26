@@ -878,6 +878,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../llm_examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ticket_booking_example/" class="md-nav__link">
         
   
@@ -970,6 +998,62 @@
     
   
     Development & Contribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
   
 
     
@@ -1319,7 +1403,13 @@
 <td><code>registry</code></td>
 <td><code>Registry \| RegistryClient \| str \| None</code></td>
 <td><code>None</code></td>
-<td>Optional registry for agent discovery. Can be a Registry instance, RegistryClient, or URL string (defaults to HTTPTransport).</td>
+<td>Optional registry for agent discovery. Can be a Registry instance, RegistryClient, or URL string.</td>
+</tr>
+<tr>
+<td><code>registry_url</code></td>
+<td><code>str \| None</code></td>
+<td><code>None</code></td>
+<td>URL of the registry when using string transport type for registry creation.</td>
 </tr>
 <tr>
 <td><code>llm</code></td>
@@ -1328,10 +1418,22 @@
 <td>Optional language model instance for the agent to use.</td>
 </tr>
 <tr>
+<td><code>system_prompt</code></td>
+<td><code>str \| None</code></td>
+<td><code>None</code></td>
+<td>Optional complementary text for the system prompt to explain agent logic and role.</td>
+</tr>
+<tr>
 <td><code>skills</code></td>
 <td><code>Literal["auto", "fixed"]</code></td>
 <td><code>"auto"</code></td>
 <td>Skills mode - <code>"auto"</code> to automatically detect and add skills, <code>"fixed"</code> to use only the skills defined by the user in the AgentCard.</td>
+</tr>
+<tr>
+<td><code>override_system_prompt</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>If True, overrides the default system prompt completely with the provided <code>system_prompt</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1424,13 +1526,19 @@
 <td><code>handle_task()</code></td>
 <td><code>task: Task</code></td>
 <td><code>Task</code></td>
-<td><strong>Abstract method.</strong> Subclasses must implement this to define how tasks are processed.</td>
+<td>Default task handler. Interprets the Task's Parts (tool calls, inference) and executes them. Can be overridden for custom orchestration.</td>
 </tr>
 <tr>
 <td><code>handle_task_streaming()</code></td>
 <td><code>task: Task</code></td>
 <td><code>AsyncIterator</code></td>
 <td>Optional method for agents that want to emit real-time updates. Default implementation calls <code>handle_task</code> and emits status functionality events.</td>
+</tr>
+<tr>
+<td><code>execute_task()</code></td>
+<td><code>task: Task</code></td>
+<td><code>Task</code></td>
+<td>Core execution method used by <code>handle_task</code>. Executes <code>tool_call</code> and <code>infer</code> parts from the last message/artifact.</td>
 </tr>
 <tr>
 <td><code>process()</code></td>
@@ -1634,9 +1742,9 @@
 </tbody>
 </table>
 <h2 id="abstract-methods">Abstract Methods<a class="headerlink" href="#abstract-methods" title="Permanent link">&para;</a></h2>
-<p>Subclasses of <code>Agent</code> must implement the following methods:</p>
+<p>The <code>Agent</code> class provides a default implementation for <code>handle_task</code> that handles tool use and LLM inference automatically. You generally do <strong>not</strong> need to implement any abstract methods unless you require custom logic.</p>
 <ul>
-<li><strong><code>handle_task(task: Task) -&gt; Task</code></strong>: Defines the core logic for processing incoming tasks.</li>
+<li><strong><code>handle_task(task: Task) -&gt; Task</code></strong>: Override this if you need custom task processing logic (e.g., conditional execution, routing).</li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Minimal Agent Implementation</p>
