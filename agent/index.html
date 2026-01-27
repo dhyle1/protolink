@@ -1397,7 +1397,7 @@
 <td><code>transport</code></td>
 <td><code>Transport \| str \| None</code></td>
 <td><code>None</code></td>
-<td>Optional transport for communication. Can be a Transport instance or a string alias (e.g. "http", "runtime"). If not provided, you must set one later via <code>set_transport()</code>.</td>
+<td>Optional transport for communication. Can be a Transport instance or a string alias (e.g. "http", "runtime"). If not provided, you must set one later via the <code>transport</code> property.</td>
 </tr>
 <tr>
 <td><code>registry</code></td>
@@ -1483,7 +1483,7 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Transport Required</p>
-<p>The <code>start()</code> method requires a transport to be configured. If no transport was provided during construction, call <code>set_transport()</code> first.</p>
+<p>The <code>start()</code> method requires a transport to be configured. If no transport was provided during construction, set the <code>transport</code> property first.</p>
 </div>
 <h2 id="transport-management">Transport Management<a class="headerlink" href="#transport-management" title="Permanent link">&para;</a></h2>
 <table>
@@ -1497,10 +1497,10 @@
 </thead>
 <tbody>
 <tr>
-<td><code>set_transport()</code></td>
-<td><code>transport: Transport</code></td>
+<td><code>transport</code> (property)</td>
+<td><code>Transport \| str \| None</code></td>
 <td><code>None</code></td>
-<td>Sets or updates the transport used by this agent.</td>
+<td>Gets or sets the transport used by this agent. Setting this initializes the client and server components.</td>
 </tr>
 <tr>
 <td><code>client</code> (property)</td>

@@ -2756,13 +2756,13 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 <tr>
 <td><code>call_stream()</code></td>
 <td><code>history: ConversationHistory</code></td>
-<td><code>Iterable[str]</code></td>
+<td><code>AsyncIterator[str]</code></td>
 <td><strong>Abstract.</strong> Generate a streaming response, yielding chunks.</td>
 </tr>
 <tr>
 <td><code>chat()</code></td>
 <td><code>user_query: str, streaming: bool=False</code></td>
-<td><code>str \| Iterable[str]</code></td>
+<td><code>str \| AsyncIterator[str]</code></td>
 <td>High-level convenience method for standard chat usage.</td>
 </tr>
 <tr>

@@ -1492,7 +1492,7 @@
     <span class="p">]</span>
 <span class="p">)</span>
 
-<span class="n">client</span> <span class="o">=</span> <span class="n">AgentClient</span><span class="p">(</span><span class="n">transport</span><span class="o">=</span><span class="n">agent</span><span class="o">.</span><span class="n">get_transport</span><span class="p">())</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">AgentClient</span><span class="p">(</span><span class="n">transport</span><span class="o">=</span><span class="n">agent</span><span class="o">.</span><span class="n">transport</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="3-execution-without-tools-failure-case">3. Execution: Without Tools (Failure Case)<a class="headerlink" href="#3-execution-without-tools-failure-case" title="Permanent link">&para;</a></h3>
 <p>First, we send the task <strong>without</strong> giving the agent any weather tools. The LLM, knowing it cannot access the internet effectively, should decline or hallucinate plausibly (but usually declines for real-time data).</p>
