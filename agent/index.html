@@ -1544,7 +1544,7 @@
 <td><code>execute_task()</code></td>
 <td><code>task: Task</code></td>
 <td><code>Task</code></td>
-<td>Core execution method used by <code>handle_task</code>. Executes <code>tool_call</code> and <code>infer</code> parts from the last message/artifact.</td>
+<td>Core execution method. For <code>infer</code> parts, it delegates to <code>LLM.infer()</code> to run the multi-step reasoning loop. For <code>tool_call</code> parts, it executes the tool directly.</td>
 </tr>
 <tr>
 <td><code>process()</code></td>
