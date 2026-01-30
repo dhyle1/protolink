@@ -980,10 +980,82 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#runtimetransport-api" class="md-nav__link">
+  <a href="#overview_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        RuntimeTransport API
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#constructor-lifecycle_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor &amp; Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent Registry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sending
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-differences-from-httptransport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Differences from HTTPTransport
       
     </span>
   </a>
@@ -1681,10 +1753,82 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#runtimetransport-api" class="md-nav__link">
+  <a href="#overview_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        RuntimeTransport API
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#constructor-lifecycle_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor &amp; Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent Registry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sending
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-differences-from-httptransport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Differences from HTTPTransport
       
     </span>
   </a>
@@ -2179,18 +2323,65 @@
 </table>
 <hr />
 <h2 id="runtimetransport">RuntimeTransport<a class="headerlink" href="#runtimetransport" title="Permanent link">&para;</a></h2>
-<p><code>RuntimeTransport</code> is an in‑process, in‑memory transport used primarily for tests, local experimentation, and tightly‑coupled multi‑agent systems.</p>
-<p>Characteristics:</p>
+<p><code>RuntimeTransport</code> is an in-process, in-memory transport that enables agents to communicate directly without network overhead. Perfect for testing, local multi-agent setups, and rapid prototyping.</p>
+<h3 id="overview_1">Overview<a class="headerlink" href="#overview_1" title="Permanent link">&para;</a></h3>
+<p>Unlike network transports (HTTP, WebSocket), RuntimeTransport:</p>
 <ul>
-<li>No network hops, very low latency.</li>
-<li>Multiple agents share the same runtime transport instance.</li>
-<li>Ideal for composition and unit tests (see <code>tests/test_agent.py</code>).</li>
+<li><strong>No meaningful URL</strong> — agents are addressed by name or URL directly.</li>
+<li><strong>Multiple agents share one transport</strong> — agents register themselves with the transport instance.</li>
+<li><strong>Zero serialization overhead</strong> — messages pass as Python objects, no JSON encoding/decoding.</li>
+<li><strong>Supports streaming</strong> — agents can use <code>handle_task_streaming</code> for real-time updates.</li>
 </ul>
-<h3 id="runtimetransport-api">RuntimeTransport API<a class="headerlink" href="#runtimetransport-api" title="Permanent link">&para;</a></h3>
+<h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentCard</span><span class="p">,</span> <span class="n">Message</span><span class="p">,</span> <span class="n">Task</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.transport</span><span class="w"> </span><span class="kn">import</span> <span class="n">RuntimeTransport</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">TranslatorAgent</span><span class="p">(</span><span class="n">Agent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Custom agent that translates messages.&quot;&quot;&quot;</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">handle_task</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="n">Task</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Task</span><span class="p">:</span>
+        <span class="n">user_message</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get_last_part_content</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">task</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Translated: </span><span class="si">{</span><span class="n">user_message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># Create shared transport</span>
+    <span class="n">transport</span> <span class="o">=</span> <span class="n">RuntimeTransport</span><span class="p">()</span>
+
+    <span class="c1"># Create agents with transport</span>
+    <span class="n">assistant</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+        <span class="n">card</span><span class="o">=</span><span class="n">AgentCard</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;assistant&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;A helpful assistant&quot;</span><span class="p">,</span>
+            <span class="n">url</span><span class="o">=</span><span class="s2">&quot;runtime://assistant&quot;</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">transport</span><span class="o">=</span><span class="n">transport</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">transport</span><span class="o">.</span><span class="n">register_agent</span><span class="p">(</span><span class="n">assistant</span><span class="p">)</span>
+
+    <span class="n">translator</span> <span class="o">=</span> <span class="n">TranslatorAgent</span><span class="p">(</span>
+        <span class="n">card</span><span class="o">=</span><span class="n">AgentCard</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;translator&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Translates messages&quot;</span><span class="p">,</span>
+            <span class="n">url</span><span class="o">=</span><span class="s2">&quot;runtime://translator&quot;</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">transport</span><span class="o">=</span><span class="n">transport</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">transport</span><span class="o">.</span><span class="n">register_agent</span><span class="p">(</span><span class="n">translator</span><span class="p">)</span>
+
+    <span class="c1"># Agents can now communicate</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">Message</span><span class="o">.</span><span class="n">user</span><span class="p">(</span><span class="s2">&quot;Hello!&quot;</span><span class="p">))</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">assistant</span><span class="o">.</span><span class="n">send_task_to</span><span class="p">(</span><span class="s2">&quot;translator&quot;</span><span class="p">,</span> <span class="n">task</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">get_last_part_content</span><span class="p">())</span>  <span class="c1"># &quot;Translated: Hello!&quot;</span>
+</code></pre></div>
+<h3 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h3>
+<h4 id="constructor-lifecycle_1">Constructor &amp; Lifecycle<a class="headerlink" href="#constructor-lifecycle_1" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
-<th>Name</th>
+<th>Method</th>
 <th>Parameters</th>
 <th>Returns</th>
 <th>Description</th>
@@ -2199,33 +2390,120 @@
 <tbody>
 <tr>
 <td><code>__init__</code></td>
-<td><code>...</code></td>
+<td>—</td>
 <td><code>None</code></td>
-<td>Create an in‑memory transport registry for agents that live in the same Python process.</td>
+<td>Create an in-memory transport for local agent communication.</td>
 </tr>
 <tr>
-<td><code>register</code></td>
-<td><code>agent</code></td>
-<td><code>None</code></td>
-<td>Add an agent to the runtime transport so it can receive tasks from others.</td>
+<td><code>start</code></td>
+<td>—</td>
+<td><code>Awaitable[None]</code></td>
+<td>No-op for RuntimeTransport (provided for API consistency).</td>
 </tr>
 <tr>
-<td><code>unregister</code></td>
-<td><code>agent</code></td>
-<td><code>None</code></td>
-<td>Remove an agent from the runtime transport.</td>
+<td><code>stop</code></td>
+<td>—</td>
+<td><code>Awaitable[None]</code></td>
+<td>Clear all registered agents and endpoints.</td>
 </tr>
+</tbody>
+</table>
+<h4 id="agent-registry">Agent Registry<a class="headerlink" href="#agent-registry" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Parameters</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>register_agent</code></td>
+<td><code>agent: AgentProtocol</code></td>
+<td><code>None</code></td>
+<td>Register an agent by both URL and name for flexible lookup.</td>
+</tr>
+<tr>
+<td><code>unregister_agent</code></td>
+<td><code>agent_id: str</code></td>
+<td><code>None</code></td>
+<td>Remove an agent from the transport.</td>
+</tr>
+<tr>
+<td><code>get_agent</code></td>
+<td><code>agent_id: str</code></td>
+<td><code>AgentProtocol \| None</code></td>
+<td>Get a registered agent by URL or name.</td>
+</tr>
+<tr>
+<td><code>list_agents</code></td>
+<td>—</td>
+<td><code>list[str]</code></td>
+<td>List all registered agent identifiers.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="sending">Sending<a class="headerlink" href="#sending" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Parameters</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>send</code></td>
-<td><code>request_spec: ClientRequestSpec</code>, <code>base_url: str</code>, <code>data: Any = None</code>, <code>params: dict \| None = None</code></td>
-<td><code>Any \| Awaitable[Any]</code></td>
-<td>Dispatch a generic request to another agent registered on the same runtime transport instance.</td>
+<td><code>request_spec</code>, <code>base_url</code>, <code>data</code>, <code>params</code></td>
+<td><code>Awaitable[Any]</code></td>
+<td>Route a request to a registered agent. Used internally by <code>AgentClient</code>.</td>
 </tr>
 <tr>
-<td><code>start</code> / <code>stop</code></td>
-<td><code>self</code></td>
-<td><code>None</code></td>
-<td>Often no‑op or light‑weight setup/teardown. Provided for a consistent lifecycle API with other transports.</td>
+<td><code>subscribe</code></td>
+<td><code>agent_url: str</code>, <code>task: Task</code></td>
+<td><code>AsyncIterator[dict]</code></td>
+<td>Subscribe to streaming task updates from an agent.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-differences-from-httptransport">Key Differences from HTTPTransport<a class="headerlink" href="#key-differences-from-httptransport" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>HTTPTransport</th>
+<th>RuntimeTransport</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network</td>
+<td>HTTP over TCP</td>
+<td>In-memory</td>
+</tr>
+<tr>
+<td>Agents per transport</td>
+<td>1</td>
+<td>Multiple</td>
+</tr>
+<tr>
+<td>URL validation</td>
+<td>Required</td>
+<td>Not required</td>
+</tr>
+<tr>
+<td>Serialization</td>
+<td>JSON</td>
+<td>Native Python objects</td>
+</tr>
+<tr>
+<td>Use case</td>
+<td>Production, distributed</td>
+<td>Testing, local dev</td>
 </tr>
 </tbody>
 </table>
