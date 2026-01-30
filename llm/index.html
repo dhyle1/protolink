@@ -3154,7 +3154,7 @@ By default, Protolink adds tool results as <code>system</code> messages containi
 Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override this method to use their native tool confirmation APIs (e.g., <code>role="tool"</code>, <code>tool_call_id</code>, etc.), ensuring strict compliance with those platforms while keeping the main loop in <code>LLM.infer()</code> generic.</p>
 <h2 id="provider-specific-tool-call-semantics">Provider-Specific Tool Call Semantics<a class="headerlink" href="#provider-specific-tool-call-semantics" title="Permanent link">&para;</a></h2>
 <p>While Protolink’s inference loop and JSON action protocol are fully <strong>provider-agnostic</strong>, the way <strong>tool calls and tool results are injected into the conversation history is not</strong>. Each provider enforces a different conversational contract, message schema, and role semantics.</p>
-<p>To handle this cleanly, Protolink defines a generic <code>_on_tool_call</code> hook on <code>LLM</code>, which is overridden by provider-specific subclasses where native tool calling is supported.</p>
+<p>To handle this cleanly, Protolink defines a generic <code>_inject_tool_call</code> hook on <code>LLM</code>, which is overridden by provider-specific subclasses where native tool calling is supported.</p>
 <hr />
 <h3 id="openai-responses-api">OpenAI (Responses API)<a class="headerlink" href="#openai-responses-api" title="Permanent link">&para;</a></h3>
 <p>OpenAI’s <strong>Responses API</strong> enforces a strict and non-negotiable tool-calling protocol that differs from the legacy Chat Completions interface.</p>
@@ -3181,7 +3181,7 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 </ul>
 <h4 id="implications-for-protolink">Implications for Protolink<a class="headerlink" href="#implications-for-protolink" title="Permanent link">&para;</a></h4>
 <ul>
-<li><code>OpenAILLM</code> overrides <code>_on_tool_call</code> to:</li>
+<li><code>OpenAILLM</code> overrides <code>_inject_tool_call</code> to:</li>
 <li>Generate a unique <code>tool_call_id</code></li>
 <li>Inject messages using the exact schema required by the Responses API</li>
 <li>Tool execution itself is handled by the runtime; this method only adapts results into OpenAI’s required format</li>
@@ -3217,7 +3217,7 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 </ul>
 <h4 id="implications-for-protolink_1">Implications for Protolink<a class="headerlink" href="#implications-for-protolink_1" title="Permanent link">&para;</a></h4>
 <ul>
-<li><code>AnthropicLLM</code> overrides <code>_on_tool_call</code> to:</li>
+<li><code>AnthropicLLM</code> overrides <code>_inject_tool_call</code> to:</li>
 <li>Inject a <code>tool_result</code> content block with the correct identifier</li>
 <li>Preserve Anthropic’s expected message ordering and block semantics</li>
 <li>Tool correlation is handled via block semantics rather than explicit role-based IDs</li>
@@ -3249,7 +3249,7 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 <ul>
 <li>Disabling native tool calling for models that do not reliably support it (e.g. some LLaMA variants)</li>
 <li>Preserving a single, deterministic inference loop</li>
-<li>Avoiding provider-specific branching outside <code>_on_tool_call</code></li>
+<li>Avoiding provider-specific branching outside <code>_inject_tool_call</code></li>
 </ul>
 <p>Official reference:
 - Ollama Tool Calling<br />
