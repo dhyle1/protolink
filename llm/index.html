@@ -744,6 +744,67 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inference-loop-safety-guardrails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inference Loop Safety Guardrails
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inference Loop Safety Guardrails">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-deduplication-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Deduplication Detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-parse-failure-circuit-breaker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Parse Failure Circuit Breaker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-self-correcting-error-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Self-Correcting Error Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-bounded-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Bounded Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
           <li class="md-nav__item">
   <a href="#tool-call-handling-_inject_tool_call" class="md-nav__link">
     <span class="md-ellipsis">
@@ -2137,6 +2198,67 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inference-loop-safety-guardrails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inference Loop Safety Guardrails
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inference Loop Safety Guardrails">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-deduplication-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Deduplication Detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-parse-failure-circuit-breaker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Parse Failure Circuit Breaker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-self-correcting-error-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Self-Correcting Error Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-bounded-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Bounded Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
           <li class="md-nav__item">
   <a href="#tool-call-handling-_inject_tool_call" class="md-nav__link">
     <span class="md-ellipsis">
@@ -3139,6 +3261,82 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 <li>Tool execution failures raise <code>RuntimeError</code> but catchable within the loop context if desired (currently propagates).</li>
 <li>Exceeding the step limit raises <code>RuntimeError</code>.</li>
 </ol>
+<h3 id="inference-loop-safety-guardrails">Inference Loop Safety Guardrails<a class="headerlink" href="#inference-loop-safety-guardrails" title="Permanent link">&para;</a></h3>
+<p>The <code>infer()</code> method implements multiple layers of safety guarantees to ensure robust, deterministic execution:</p>
+<h4 id="1-deduplication-detection">1. Deduplication Detection<a class="headerlink" href="#1-deduplication-detection" title="Permanent link">&para;</a></h4>
+<p>The runtime tracks recent actions using a sliding window (default: 5 actions). If the LLM produces an identical action (same tool/agent call with identical arguments), the runtime:</p>
+<ul>
+<li><strong>Does not re-execute</strong> the action</li>
+<li><strong>Injects corrective guidance</strong> into the conversation history</li>
+<li>Prompts the LLM to proceed with its task or take a different action</li>
+</ul>
+<p>This prevents infinite loops where the LLM repeatedly calls the same tool expecting different results.</p>
+<div class="highlight"><pre><span></span><code># Example: LLM tries to call get_weather(&quot;Tokyo&quot;) twice in a row
+# Runtime detects the duplicate and injects:
+&quot;You have already performed this action: tool_call. The result is in your context.
+Please proceed with your task - either produce a &#39;final&#39; response or take a different action.&quot;
+</code></pre></div>
+<h4 id="2-parse-failure-circuit-breaker">2. Parse Failure Circuit Breaker<a class="headerlink" href="#2-parse-failure-circuit-breaker" title="Permanent link">&para;</a></h4>
+<p>Instead of consuming the entire step budget on parse failures, the runtime implements a circuit breaker:</p>
+<ul>
+<li><strong>Tracks consecutive parse failures</strong> (not total failures)</li>
+<li>After <strong>3 consecutive failures</strong>, raises <code>RuntimeError</code> immediately</li>
+<li>Each failure <strong>injects corrective feedback</strong> to help the LLM self-correct</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># After a parse failure, the runtime injects:</span>
+<span class="s2">&quot;Your previous response could not be parsed as valid JSON. Error: </span><span class="si">{error}</span>
+<span class="n">Please</span> <span class="n">respond</span> <span class="k">with</span> <span class="n">a</span> <span class="n">valid</span> <span class="n">JSON</span> <span class="nb">object</span> <span class="n">containing</span> <span class="s1">&#39;type&#39;</span> <span class="ow">and</span> <span class="n">required</span> <span class="n">fields</span><span class="o">.</span><span class="s2">&quot;</span>
+</code></pre></div>
+<h4 id="3-self-correcting-error-recovery">3. Self-Correcting Error Recovery<a class="headerlink" href="#3-self-correcting-error-recovery" title="Permanent link">&para;</a></h4>
+<p>Rather than failing immediately on validation errors, the runtime injects helpful context back to the LLM:</p>
+<table>
+<thead>
+<tr>
+<th>Error Type</th>
+<th>Runtime Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unknown tool</td>
+<td>Lists available tools</td>
+</tr>
+<tr>
+<td>Missing required fields</td>
+<td>Shows expected JSON format</td>
+</tr>
+<tr>
+<td>Type errors (wrong args)</td>
+<td>Prompts to check <code>input_schema</code></td>
+</tr>
+<tr>
+<td>Agent not found</td>
+<td>Provides the error message</td>
+</tr>
+<tr>
+<td>Invalid action type</td>
+<td>Lists valid action types</td>
+</tr>
+</tbody>
+</table>
+<p>This approach allows the LLM to self-correct without consuming the entire step budget on recoverable errors.</p>
+<h4 id="4-bounded-execution">4. Bounded Execution<a class="headerlink" href="#4-bounded-execution" title="Permanent link">&para;</a></h4>
+<p>A hard limit of <code>MAX_INFER_STEPS</code> (default: 10) prevents runaway execution:</p>
+<ul>
+<li>If exceeded, raises <code>RuntimeError</code> with diagnostic information</li>
+<li>The error message indicates the LLM may be stuck in a loop</li>
+<li>Suggests simplifying the task or checking prompts</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Debugging Inference Loops</p>
+<p>If you encounter "Maximum inference steps exceeded" errors frequently:</p>
+<ol>
+<li><strong>Check your prompts</strong>: Ensure clear instructions for when to produce <code>final</code> responses</li>
+<li><strong>Simplify the task</strong>: Break complex tasks into smaller steps</li>
+<li><strong>Review tool schemas</strong>: Ensure tools have clear descriptions and valid schemas</li>
+<li><strong>Enable logging</strong>: Add logging to track LLM decisions at each step</li>
+</ol>
+</div>
 <h4 id="tool-call-handling-_inject_tool_call">Tool Call Handling (<code>_inject_tool_call</code>)<a class="headerlink" href="#tool-call-handling-_inject_tool_call" title="Permanent link">&para;</a></h4>
 <p>When a tool is executed, the result needs to be added back to the conversation history so the LLM can see it. Protolink uses a <strong>provider-agnostic</strong> approach by default but allows for provider-specific overrides.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">_inject_tool_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tool_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tool_args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">tool_result</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

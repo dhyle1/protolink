@@ -1554,6 +1554,47 @@
 </tr>
 </tbody>
 </table>
+<h4 id="the-inference-loop-integration">The Inference Loop Integration<a class="headerlink" href="#the-inference-loop-integration" title="Permanent link">&para;</a></h4>
+<p>When <code>execute_task()</code> encounters an <code>infer</code> part, it delegates to <code>LLM.infer()</code> with:</p>
+<ol>
+<li><strong>The query</strong>: Extracted from the task's message content</li>
+<li><strong>The agent's tools</strong>: All registered tools passed as a dictionary</li>
+<li><strong>An agent callback</strong>: Enables the LLM to delegate work to other agents</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="c1"># Simplified view of what happens inside execute_task()</span>
+<span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="o">.</span><span class="n">infer</span><span class="p">(</span>
+    <span class="n">query</span><span class="o">=</span><span class="n">query</span><span class="p">,</span>
+    <span class="n">tools</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">tools</span><span class="p">,</span>
+    <span class="n">agent_callback</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle_agent_call</span>  <span class="c1"># Enables agent delegation</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>The <strong>agent callback</strong> (<code>_handle_agent_call</code>) is invoked when the LLM produces an <code>agent_call</code> action. It:</p>
+<ol>
+<li><strong>Resolves the agent name to URL</strong> by querying the registry</li>
+<li><strong>Creates a Task</strong> with the appropriate message/tool call</li>
+<li><strong>Sends the task</strong> to the target agent via <code>send_task_to()</code></li>
+<li><strong>Returns the result</strong> to the inference loop</li>
+</ol>
+<p>This enables a coordinator agent to delegate work to specialized agents without manual orchestration.</p>
+<div class="admonition info">
+<p class="admonition-title">Agent Delegation Flow</p>
+<div class="highlight"><pre><span></span><code>User Query → Coordinator Agent → LLM.infer()
+                                    ↓
+                               agent_call action
+                                    ↓
+                           _handle_agent_call()
+                                    ↓
+                           resolve agent URL
+                                    ↓
+                           send_task_to(weather_agent)
+                                    ↓
+                           Weather Agent processes task
+                                    ↓
+                           Result returned to LLM
+                                    ↓
+                           LLM produces final response
+</code></pre></div>
+</div>
 <h3 id="communication-methods">Communication Methods<a class="headerlink" href="#communication-methods" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

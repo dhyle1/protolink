@@ -1411,6 +1411,126 @@ Agents behave like <strong>independent actors</strong>, not manually invoked obj
 <li>Keep agent logic clean and focused</li>
 </ul>
 <hr />
+<h1 id="llm-inference-runtime">LLM Inference Runtime<a class="headerlink" href="#llm-inference-runtime" title="Permanent link">&para;</a></h1>
+<p>When an agent includes an LLM, Protolink provides a <strong>deterministic inference runtime</strong> that transforms stateless language models into reliable autonomous actors.</p>
+<h2 id="the-core-idea">The Core Idea<a class="headerlink" href="#the-core-idea" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>The LLM <strong>declares intent</strong>. The runtime <strong>executes actions</strong>. The LLM <strong>observes results</strong>.</p>
+</blockquote>
+<p>This separation ensures:</p>
+<ul>
+<li><strong>Reproducible behavior</strong> across different LLM providers</li>
+<li><strong>Full control</strong> over side effects (tool execution, agent delegation)</li>
+<li><strong>Robust error handling</strong> with self-correction capabilities</li>
+</ul>
+<hr />
+<h2 id="react-style-execution-loop">ReAct-Style Execution Loop<a class="headerlink" href="#react-style-execution-loop" title="Permanent link">&para;</a></h2>
+<p>The inference runtime implements a <strong>ReAct-style</strong> (Reasoning + Acting) pattern:</p>
+<div class="highlight"><pre><span></span><code>┌─────────────────────────────────────────────────────────┐
+│                    Inference Loop                        │
+├─────────────────────────────────────────────────────────┤
+│  1. User query added to conversation history            │
+│                         ↓                               │
+│  2. LLM generates JSON action                           │
+│                         ↓                               │
+│  3. Runtime parses and validates action                 │
+│                         ↓                               │
+│  4. Action dispatched:                                  │
+│     • final → Return response                           │
+│     • tool_call → Execute tool, inject result           │
+│     • agent_call → Delegate to agent, inject result     │
+│                         ↓                               │
+│  5. Loop continues until &#39;final&#39; or limit exceeded      │
+└─────────────────────────────────────────────────────────┘
+</code></pre></div>
+<p>The LLM operates in a <strong>thought → action → observation</strong> cycle:</p>
+<ul>
+<li><strong>Thought</strong>: Internal reasoning (not exposed)</li>
+<li><strong>Action</strong>: JSON declaration of what to do</li>
+<li><strong>Observation</strong>: Runtime executes, result injected into history</li>
+</ul>
+<hr />
+<h2 id="json-action-protocol">JSON Action Protocol<a class="headerlink" href="#json-action-protocol" title="Permanent link">&para;</a></h2>
+<p>The LLM communicates via a strict JSON protocol with three action types:</p>
+<h3 id="final-response">Final Response<a class="headerlink" href="#final-response" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;final&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;The weather in Tokyo is 28°C and sunny.&quot;</span><span class="p">}</span>
+</code></pre></div>
+<h3 id="tool-call">Tool Call<a class="headerlink" href="#tool-call" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tool_call&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tool&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_weather&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;location&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Tokyo&quot;</span><span class="p">}}</span>
+</code></pre></div>
+<h3 id="agent-delegation">Agent Delegation<a class="headerlink" href="#agent-delegation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;agent_call&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tool_call&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;agent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;weather_agent&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tool&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_weather&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;location&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Tokyo&quot;</span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The runtime <strong>never trusts</strong> the LLM to execute actions directly. All actions are:</p>
+<ol>
+<li>Parsed and validated</li>
+<li>Executed by the runtime</li>
+<li>Results serialized and injected back</li>
+</ol>
+<hr />
+<h2 id="safety-guardrails">Safety Guardrails<a class="headerlink" href="#safety-guardrails" title="Permanent link">&para;</a></h2>
+<p>The inference runtime implements multiple safety mechanisms:</p>
+<h3 id="deduplication-detection">Deduplication Detection<a class="headerlink" href="#deduplication-detection" title="Permanent link">&para;</a></h3>
+<p>Tracks recent actions in a sliding window. If the LLM repeats an identical action:</p>
+<ul>
+<li>Action is <strong>not re-executed</strong></li>
+<li>Corrective guidance is <strong>injected</strong> into history</li>
+<li>LLM is prompted to proceed or take different action</li>
+</ul>
+<h3 id="parse-failure-circuit-breaker">Parse Failure Circuit Breaker<a class="headerlink" href="#parse-failure-circuit-breaker" title="Permanent link">&para;</a></h3>
+<p>After 3 consecutive JSON parse failures:</p>
+<ul>
+<li><strong>Raises immediately</strong> rather than consuming step budget</li>
+<li>Each failure <strong>injects corrective feedback</strong></li>
+<li>Helps LLM self-correct its output format</li>
+</ul>
+<h3 id="self-correcting-error-recovery">Self-Correcting Error Recovery<a class="headerlink" href="#self-correcting-error-recovery" title="Permanent link">&para;</a></h3>
+<p>Instead of failing on validation errors, helpful context is injected:</p>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unknown tool</td>
+<td>Lists available tools</td>
+</tr>
+<tr>
+<td>Missing fields</td>
+<td>Shows expected format</td>
+</tr>
+<tr>
+<td>Type errors</td>
+<td>Prompts to check schema</td>
+</tr>
+<tr>
+<td>Agent not found</td>
+<td>Provides error details</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bounded-execution">Bounded Execution<a class="headerlink" href="#bounded-execution" title="Permanent link">&para;</a></h3>
+<p>Hard limit of <code>MAX_INFER_STEPS</code> (default: 10) prevents runaway loops.</p>
+<hr />
+<h2 id="why-this-matters">Why This Matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
+<p>This design enables:</p>
+<ul>
+<li><strong>Provider-agnostic execution</strong>: Same loop works with OpenAI, Anthropic, Ollama, etc.</li>
+<li><strong>Observable behavior</strong>: Every action is logged and traceable</li>
+<li><strong>Graceful degradation</strong>: Self-correction reduces failures</li>
+<li><strong>Predictable resource usage</strong>: Bounded steps prevent infinite loops</li>
+</ul>
+<p>The runtime transforms chaotic LLM outputs into <strong>reliable, deterministic agent behavior</strong>.</p>
+<hr />
 <h1 id="design-principles">Design Principles<a class="headerlink" href="#design-principles" title="Permanent link">&para;</a></h1>
 <p>Protolink’s architecture is guided by a small number of <strong>explicit design principles</strong>.<br />
 These principles explain <em>why</em> the system looks the way it does and help contributors extend it coherently.</p>
