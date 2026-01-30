@@ -745,10 +745,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tool-call-handling-_on_tool_call" class="md-nav__link">
+  <a href="#tool-call-handling-_inject_tool_call" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tool Call Handling (_on_tool_call)
+        Tool Call Handling (_inject_tool_call)
       
     </span>
   </a>
@@ -2138,10 +2138,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tool-call-handling-_on_tool_call" class="md-nav__link">
+  <a href="#tool-call-handling-_inject_tool_call" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tool Call Handling (_on_tool_call)
+        Tool Call Handling (_inject_tool_call)
       
     </span>
   </a>
@@ -3139,9 +3139,9 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 <li>Tool execution failures raise <code>RuntimeError</code> but catchable within the loop context if desired (currently propagates).</li>
 <li>Exceeding the step limit raises <code>RuntimeError</code>.</li>
 </ol>
-<h4 id="tool-call-handling-_on_tool_call">Tool Call Handling (<code>_on_tool_call</code>)<a class="headerlink" href="#tool-call-handling-_on_tool_call" title="Permanent link">&para;</a></h4>
+<h4 id="tool-call-handling-_inject_tool_call">Tool Call Handling (<code>_inject_tool_call</code>)<a class="headerlink" href="#tool-call-handling-_inject_tool_call" title="Permanent link">&para;</a></h4>
 <p>When a tool is executed, the result needs to be added back to the conversation history so the LLM can see it. Protolink uses a <strong>provider-agnostic</strong> approach by default but allows for provider-specific overrides.</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">_on_tool_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tool_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tool_args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">tool_result</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">_inject_tool_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tool_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tool_args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">tool_result</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Handle the completion of a tool invocation.</span>
 
