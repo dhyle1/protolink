@@ -1401,6 +1401,18 @@ It relies on a Transport implementation to expose its API.</p>
 
 <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 </code></pre></div>
+<h4 id="blocking-mode">Blocking Mode<a class="headerlink" href="#blocking-mode" title="Permanent link">&para;</a></h4>
+<p>The <code>start()</code> method accepts a <code>blocking</code> parameter:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Non-blocking (default) - for multi-agent orchestration</span>
+<span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="k">await</span> <span class="n">agent1</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="k">await</span> <span class="n">agent2</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="c1"># Continue with other logic...</span>
+
+<span class="c1"># Blocking - for standalone registry server</span>
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">blocking</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>  <span class="c1"># Runs until Ctrl+C</span>
+</code></pre></div>
+<p>Use <code>blocking=True</code> when running the registry as a standalone service.</p>
 <p>This starts a registry server that agents can connect to.</p>
 <div class="admonition info">
 <p class="admonition-title">Single Source of Truth</p>

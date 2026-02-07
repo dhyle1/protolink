@@ -1129,6 +1129,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reasoninglevel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ReasoningLevel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ReasoningLevel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#requestsourcetype" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2096,6 +2124,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reasoninglevel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ReasoningLevel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ReasoningLevel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#requestsourcetype" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2344,6 +2400,7 @@
 <li><a href="#llmtype">LLMType</a></li>
 <li><a href="#mimetype">MimeType</a></li>
 <li><a href="#parttype">PartType</a></li>
+<li><a href="#reasoningleveltype">ReasoningLevelType</a></li>
 <li><a href="#requestsourcetype">RequestSourceType</a></li>
 <li><a href="#messageroletype">MessageRoleType</a></li>
 <li><a href="#securityschemetype">SecuritySchemeType</a></li>
@@ -2876,6 +2933,38 @@ external protocols into A2A messages and enforces trust and security policies.</
 <li>Use <strong>status</strong> for progress and state updates</li>
 </ul>
 </div>
+<hr />
+<h2 id="reasoninglevel">ReasoningLevel<a class="headerlink" href="#reasoninglevel" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">ReasoningLevel</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;none&quot;</span><span class="p">,</span> <span class="s2">&quot;low&quot;</span><span class="p">,</span> <span class="s2">&quot;medium&quot;</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">]</span>
+</code></pre></div>
+<p>Type alias for supported reasoning levels for agent reasoning. A different prompt is injected into the LLM system prompt based on the reasoning level.</p>
+<h3 id="levels">Levels<a class="headerlink" href="#levels" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>none</strong></td>
+<td>No reasoning</td>
+</tr>
+<tr>
+<td><strong>low</strong></td>
+<td>Basic reasoning</td>
+</tr>
+<tr>
+<td><strong>medium</strong></td>
+<td>Detailed reasoning</td>
+</tr>
+<tr>
+<td><strong>high</strong></td>
+<td>Deep reasoning</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="requestsourcetype">RequestSourceType<a class="headerlink" href="#requestsourcetype" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">RequestSourceType</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;none&quot;</span><span class="p">,</span> <span class="s2">&quot;body&quot;</span><span class="p">,</span> <span class="s2">&quot;query_params&quot;</span><span class="p">,</span> <span class="s2">&quot;form&quot;</span><span class="p">,</span> <span class="s2">&quot;headers&quot;</span><span class="p">,</span> <span class="s2">&quot;path_params&quot;</span><span class="p">]</span>

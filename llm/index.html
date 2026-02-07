@@ -3114,6 +3114,11 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 <td><code>ConversationHistory</code></td>
 <td>Tracks conversation messages for multi-turn interactions.</td>
 </tr>
+<tr>
+<td><code>reasoning</code></td>
+<td><code>ReasoningLevel</code></td>
+<td>Whether to set reasoning/chain-of-thought instructions in the system prompt. When enabled, the LLM is prompted to reason step-by-step before producing a response. Possible values that indicate the level of reasoning to use: <code>"none"</code>, <code>"low"</code>, <code>"medium"</code>, <code>"high"</code>. Default: <code>"none"</code>.</td>
+</tr>
 </tbody>
 </table>
 <h4 id="core-methods">Core Methods<a class="headerlink" href="#core-methods" title="Permanent link">&para;</a></h4>
