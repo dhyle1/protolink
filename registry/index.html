@@ -1397,10 +1397,41 @@ It relies on a Transport implementation to expose its API.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.transport</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPTransport</span>
 
 <span class="n">transport</span> <span class="o">=</span> <span class="n">HTTPTransport</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://localhost:9020&quot;</span><span class="p">)</span>
-<span class="n">registry</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="n">transport</span><span class="p">)</span>
+<span class="n">registry</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="n">transport</span><span class="p">,</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
 <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 </code></pre></div>
+<h4 id="constructor-parameters">Constructor Parameters<a class="headerlink" href="#constructor-parameters" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transport</code></td>
+<td><code>TransportType \| Transport</code></td>
+<td><code>"http"</code></td>
+<td>Transport instance or type string.</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td><code>str \| None</code></td>
+<td><code>None</code></td>
+<td>Registry URL (used when transport is a string type).</td>
+</tr>
+<tr>
+<td><code>verbosity</code></td>
+<td><code>Literal[0, 1, 2]</code></td>
+<td><code>1</code></td>
+<td>Logging verbosity: <code>0</code> = silent (WARNING), <code>1</code> = normal (INFO), <code>2</code> = verbose (DEBUG).</td>
+</tr>
+</tbody>
+</table>
 <h4 id="blocking-mode">Blocking Mode<a class="headerlink" href="#blocking-mode" title="Permanent link">&para;</a></h4>
 <p>The <code>start()</code> method accepts a <code>blocking</code> parameter:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Non-blocking (default) - for multi-agent orchestration</span>
