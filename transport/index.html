@@ -2104,7 +2104,7 @@
 </tr>
 <tr>
 <td><code>role</code></td>
-<td><code>"user" \| "agent" \| "system"</code></td>
+<td><code>"user" ⎪ "agent" ⎪ "system"</code></td>
 <td>Sender role.</td>
 </tr>
 <tr>
@@ -2249,7 +2249,7 @@
 <tbody>
 <tr>
 <td><code>__init__</code></td>
-<td><code>url: str</code>, <code>timeout: float = 30.0</code>, <code>authenticator: Authenticator \| None = None</code>, <code>backend: Literal["starlette", "fastapi"] = "starlette"</code>, <code>validate_schema: bool = False</code></td>
+<td><code>url: str</code>, <code>timeout: float = 30.0</code>, <code>authenticator: Authenticator ⎪ None = None</code>, <code>backend: Literal["starlette", "fastapi"] = "starlette"</code>, <code>validate_schema: bool = False</code></td>
 <td><code>None</code></td>
 <td>Configure URL, request timeout, optional authentication provider, backend implementation, and whether to enable FastAPI/Pydantic schema validation.</td>
 </tr>
@@ -2286,7 +2286,7 @@
 </tr>
 <tr>
 <td><code>send</code></td>
-<td><code>request_spec: ClientRequestSpec</code>, <code>base_url: str</code>, <code>data: Any = None</code>, <code>params: dict \| None = None</code></td>
+<td><code>request_spec: ClientRequestSpec</code>, <code>base_url: str</code>, <code>data: Any = None</code>, <code>params: dict ⎪ None = None</code></td>
 <td><code>Awaitable[Any]</code></td>
 <td>Send a generic request to the agent. This is the low-level primitive used by <code>AgentClient</code>.</td>
 </tr>
@@ -2311,7 +2311,7 @@
 </tr>
 <tr>
 <td><code>_build_headers</code></td>
-<td><code>skill: str \| None = None</code></td>
+<td><code>skill: str ⎪ None = None</code></td>
 <td><code>dict[str, str]</code></td>
 <td>Internal helper that constructs HTTP headers (including <code>Authorization</code> when an auth context is present). Exposed here for completeness; you normally do not need to call it directly.</td>
 </tr>
@@ -2436,7 +2436,7 @@
 <tr>
 <td><code>get_agent</code></td>
 <td><code>agent_id: str</code></td>
-<td><code>AgentProtocol \| None</code></td>
+<td><code>AgentProtocol ⎪ None</code></td>
 <td>Get a registered agent by URL or name.</td>
 </tr>
 <tr>
@@ -2537,7 +2537,7 @@
 <tr>
 <td><code>send_task_stream</code></td>
 <td><code>...</code></td>
-<td><code>AsyncIterator[Task] \| AsyncIterator[Message]</code></td>
+<td><code>AsyncIterator[Task] ⎪ AsyncIterator[Message]</code></td>
 <td>Send a <code>Task</code> and receive a stream of partial results or updates over a single WebSocket connection.</td>
 </tr>
 <tr>

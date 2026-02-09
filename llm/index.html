@@ -3151,7 +3151,7 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 <tr>
 <td><code>chat()</code></td>
 <td><code>user_query: str, streaming: bool=False</code></td>
-<td><code>str \| AsyncIterator[str]</code></td>
+<td><code>str ⎪ AsyncIterator[str]</code></td>
 <td>High-level convenience method for standard chat usage.</td>
 </tr>
 <tr>
@@ -3616,25 +3616,25 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 <tbody>
 <tr>
 <td><code>api_key</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>OpenAI API key. Uses <code>OPENAI_API_KEY</code> env var if not provided.</td>
 </tr>
 <tr>
 <td><code>model</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>"gpt-4o-mini"</code></td>
 <td>OpenAI model name.</td>
 </tr>
 <tr>
 <td><code>model_params</code></td>
-<td><code>dict[str, Any] \| None</code></td>
+<td><code>dict[str, Any] ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Model parameters (temperature, max_tokens, etc.).</td>
 </tr>
 <tr>
 <td><code>base_url</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Custom base URL for OpenAI-compatible APIs.</td>
 </tr>
@@ -3687,7 +3687,7 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 </tr>
 <tr>
 <td><code>max_tokens</code></td>
-<td><code>int \| None</code></td>
+<td><code>int ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Maximum tokens to generate</td>
 </tr>
@@ -3720,25 +3720,25 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 <tbody>
 <tr>
 <td><code>api_key</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Anthropic API key. Uses <code>ANTHROPIC_API_KEY</code> env var if not provided.</td>
 </tr>
 <tr>
 <td><code>model</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>"claude-3-5-sonnet-20241022"</code></td>
 <td>Claude model name.</td>
 </tr>
 <tr>
 <td><code>model_params</code></td>
-<td><code>dict[str, Any] \| None</code></td>
+<td><code>dict[str, Any] ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Model parameters (temperature, max_tokens, etc.).</td>
 </tr>
 <tr>
 <td><code>base_url</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Custom base URL for Anthropic-compatible APIs.</td>
 </tr>
@@ -3790,7 +3790,7 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 </tr>
 <tr>
 <td><code>top_k</code></td>
-<td><code>int \| None</code></td>
+<td><code>int ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Top-k sampling parameter</td>
 </tr>
@@ -3811,19 +3811,19 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 <tbody>
 <tr>
 <td><code>api_key</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Google API key. Uses <code>GEMINI_API_KEY</code> env var if not provided.</td>
 </tr>
 <tr>
 <td><code>model</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>"gemini-1.5-flash"</code></td>
 <td>Gemini model name.</td>
 </tr>
 <tr>
 <td><code>model_params</code></td>
-<td><code>dict[str, Any] \| None</code></td>
+<td><code>dict[str, Any] ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Model parameters (temperature, max_tokens, etc.).</td>
 </tr>
@@ -3844,19 +3844,19 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 <tbody>
 <tr>
 <td><code>api_key</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>DeepSeek API key. Uses <code>DEEPSEEK_API_KEY</code> env var if not provided.</td>
 </tr>
 <tr>
 <td><code>model</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>"deepseek-chat"</code></td>
 <td>DeepSeek model name.</td>
 </tr>
 <tr>
 <td><code>model_params</code></td>
-<td><code>dict[str, Any] \| None</code></td>
+<td><code>dict[str, Any] ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Model parameters (temperature, max_tokens, etc.).</td>
 </tr>
@@ -3877,19 +3877,19 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 <tbody>
 <tr>
 <td><code>api_key</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>HuggingFace API token. Uses <code>HF_API_TOKEN</code> env var if not provided.</td>
 </tr>
 <tr>
 <td><code>model</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>"HuggingFaceH4/zephyr-7b-beta"</code></td>
 <td>HuggingFace model name.</td>
 </tr>
 <tr>
 <td><code>model_params</code></td>
-<td><code>dict[str, Any] \| None</code></td>
+<td><code>dict[str, Any] ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Model parameters (temperature, max_tokens, etc.).</td>
 </tr>
@@ -3968,25 +3968,25 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 <tbody>
 <tr>
 <td><code>base_url</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Ollama server URL. If not provided, uses <code>OLLAMA_HOST</code> environment variable.</td>
 </tr>
 <tr>
 <td><code>headers</code></td>
-<td><code>dict[str, str] \| None</code></td>
+<td><code>dict[str, str] ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Additional HTTP headers (including auth).</td>
 </tr>
 <tr>
 <td><code>model</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>"gemma3"</code></td>
 <td>Ollama model name.</td>
 </tr>
 <tr>
 <td><code>model_params</code></td>
-<td><code>dict[str, Any] \| None</code></td>
+<td><code>dict[str, Any] ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Model parameters (temperature, etc.).</td>
 </tr>

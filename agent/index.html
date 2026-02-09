@@ -1397,37 +1397,37 @@
 </tr>
 <tr>
 <td><code>transport</code></td>
-<td><code>Transport \| str \| None</code></td>
+<td><code>Transport ⎪ str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Optional transport for communication. Can be a Transport instance or a string alias (e.g. "http", "runtime"). If not provided, you must set one later via the <code>transport</code> property.</td>
 </tr>
 <tr>
 <td><code>registry</code></td>
-<td><code>Registry \| RegistryClient \| str \| None</code></td>
+<td><code>Registry ⎪ RegistryClient ⎪ str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Optional registry for agent discovery. Can be a Registry instance, RegistryClient, or URL string.</td>
 </tr>
 <tr>
 <td><code>registry_url</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>URL of the registry when using string transport type for registry creation.</td>
 </tr>
 <tr>
 <td><code>llm</code></td>
-<td><code>LLM \| None</code></td>
+<td><code>LLM ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Optional language model instance for the agent to use.</td>
 </tr>
 <tr>
 <td><code>system_prompt</code></td>
-<td><code>str \| None</code></td>
+<td><code>str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Optional complementary text for the system prompt to explain agent logic and role.</td>
 </tr>
 <tr>
 <td><code>storage</code></td>
-<td><code>Storage \| None</code></td>
+<td><code>Storage ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Optional storage instance for agent data persistence.</td>
 </tr>
@@ -1517,20 +1517,20 @@
 <tbody>
 <tr>
 <td><code>transport</code> (property)</td>
-<td><code>Transport \| str \| None</code></td>
+<td><code>Transport ⎪ str ⎪ None</code></td>
 <td><code>None</code></td>
 <td>Gets or sets the transport used by this agent. Setting this initializes the client and server components.</td>
 </tr>
 <tr>
 <td><code>client</code> (property)</td>
 <td>—</td>
-<td><code>AgentClient \| None</code></td>
+<td><code>AgentClient ⎪ None</code></td>
 <td>Returns the client instance for sending requests to other agents, or None if no transport is set.</td>
 </tr>
 <tr>
 <td><code>server</code> (property)</td>
 <td>—</td>
-<td><code>AgentServer \| None</code></td>
+<td><code>AgentServer ⎪ None</code></td>
 <td>Returns the server instance if one is available via the transport.</td>
 </tr>
 </tbody>
@@ -1758,7 +1758,7 @@
 <tbody>
 <tr>
 <td><code>discover_agents()</code></td>
-<td><code>filter_by: dict \| None = None</code></td>
+<td><code>filter_by: dict ⎪ None = None</code></td>
 <td><code>list[AgentCard]</code></td>
 <td>Discover agents in the registry matching the filter criteria.</td>
 </tr>
@@ -1790,7 +1790,7 @@
 <tr>
 <td><code>get_agent_card()</code></td>
 <td><code>as_json: bool = True</code></td>
-<td><code>AgentCard \| dict</code></td>
+<td><code>AgentCard ⎪ dict</code></td>
 <td>Returns the agent's identity card.</td>
 </tr>
 <tr>
