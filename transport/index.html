@@ -1904,7 +1904,9 @@
 <h2 id="supported-transports">Supported Transports<a class="headerlink" href="#supported-transports" title="Permanent link">&para;</a></h2>
 <p>All transports inherit from the base <code>Transport</code> class.</p>
 <ul>
-<li><strong>HTTPTransport</strong></li>
+<li>
+<p><strong>HTTPTransport</strong></p>
+<ul>
 <li>Uses HTTP/HTTPS for synchronous request/response.</li>
 <li>Used for both Agent-to-Agent and Agent-to-Registry communication.</li>
 <li>Backed by ASGI frameworks:<ul>
@@ -1912,23 +1914,25 @@
 <li><code>FastAPI</code> + <code>pydantic</code> + <code>uvicorn</code> (with optional request validation).</li>
 </ul>
 </li>
-<li>
-<p>Great default choice for web‑based agents, simple deployments, and interoperable APIs.</p>
+<li>Great default choice for web‑based agents, simple deployments, and interoperable APIs.</li>
+</ul>
 </li>
 <li>
 <p><strong>WebSocketTransport</strong></p>
-</li>
+<ul>
 <li>Uses WebSocket for streaming requests and responses.</li>
 <li>Built on top of libraries like <code>websockets</code> (and <code>httpx</code> for HTTP parts where applicable).</li>
-<li>
-<p>Useful for real‑time, bidirectional communication or token‑level streaming.</p>
+<li>Useful for real‑time, bidirectional communication or token‑level streaming.</li>
+</ul>
 </li>
 <li>
 <p><strong>RuntimeTransport</strong></p>
-</li>
+<ul>
 <li>Simple <strong>in‑process, in‑memory transport</strong>.</li>
 <li>Allows multiple agents to communicate within the same Python process.</li>
 <li>Ideal for local development, test suites, and tightly‑coupled agent systems with zero network overhead.</li>
+</ul>
+</li>
 </ul>
 <h3 id="planned-transports">Planned Transports<a class="headerlink" href="#planned-transports" title="Permanent link">&para;</a></h3>
 <ul>
