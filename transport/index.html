@@ -1027,17 +1027,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#agent-registry" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Agent Registry
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#sending" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1800,17 +1789,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#agent-registry" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Agent Registry
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#sending" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2331,15 +2309,16 @@
 <h2 id="runtimetransport">RuntimeTransport<a class="headerlink" href="#runtimetransport" title="Permanent link">&para;</a></h2>
 <p><code>RuntimeTransport</code> is an in-process, in-memory transport that enables agents to communicate directly without network overhead. Perfect for testing, local multi-agent setups, and rapid prototyping.</p>
 <h3 id="overview_1">Overview<a class="headerlink" href="#overview_1" title="Permanent link">&para;</a></h3>
-<p>Unlike network transports (HTTP, WebSocket), RuntimeTransport:</p>
+<p>Unlike network transports (HTTP, WebSocket), RuntimeTransport avoids actual TCP I/O. However, it perfectly mirrors the behavioral boundaries of <code>HTTPTransport</code> ensuring seamless interchangeability:</p>
 <ul>
-<li><strong>No meaningful URL</strong> — agents are addressed by name or URL directly.</li>
-<li><strong>Multiple agents share one transport</strong> — agents register themselves with the transport instance.</li>
-<li><strong>Zero serialization overhead</strong> — messages pass as Python objects, no JSON encoding/decoding.</li>
-<li><strong>Supports streaming</strong> — agents can use <code>handle_task_streaming</code> for real-time updates.</li>
+<li><strong>Strict URL Routing</strong> — each agent transport is initialized explicitly with a unique URL (e.g., <code>runtime://agent-name</code>).</li>
+<li><strong>Global In-Memory Registry</strong> — transports discover each other seamlessly through an automatic shared class-level global registry.</li>
+<li><strong>Serialization Isolation</strong> — message models natively pass through Pydantic dict boundaries, maintaining process and state safety equivalently to HTTP wire framing.</li>
+<li><strong>Supports streaming</strong> — agents can use generic <code>EndpointSpec</code> routing for real-time task streams.</li>
 </ul>
 <h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentCard</span><span class="p">,</span> <span class="n">Message</span><span class="p">,</span> <span class="n">Task</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.transport</span><span class="w"> </span><span class="kn">import</span> <span class="n">RuntimeTransport</span>
 
@@ -2353,19 +2332,15 @@
 
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="c1"># Create shared transport</span>
-    <span class="n">transport</span> <span class="o">=</span> <span class="n">RuntimeTransport</span><span class="p">()</span>
-
-    <span class="c1"># Create agents with transport</span>
+    <span class="c1"># Initialize separate transports explicitly matching endpoint design</span>
     <span class="n">assistant</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
         <span class="n">card</span><span class="o">=</span><span class="n">AgentCard</span><span class="p">(</span>
             <span class="n">name</span><span class="o">=</span><span class="s2">&quot;assistant&quot;</span><span class="p">,</span>
             <span class="n">description</span><span class="o">=</span><span class="s2">&quot;A helpful assistant&quot;</span><span class="p">,</span>
             <span class="n">url</span><span class="o">=</span><span class="s2">&quot;runtime://assistant&quot;</span><span class="p">,</span>
         <span class="p">),</span>
-        <span class="n">transport</span><span class="o">=</span><span class="n">transport</span><span class="p">,</span>
+        <span class="n">transport</span><span class="o">=</span><span class="n">RuntimeTransport</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;runtime://assistant&quot;</span><span class="p">),</span>
     <span class="p">)</span>
-    <span class="n">transport</span><span class="o">.</span><span class="n">register_agent</span><span class="p">(</span><span class="n">assistant</span><span class="p">)</span>
 
     <span class="n">translator</span> <span class="o">=</span> <span class="n">TranslatorAgent</span><span class="p">(</span>
         <span class="n">card</span><span class="o">=</span><span class="n">AgentCard</span><span class="p">(</span>
@@ -2373,13 +2348,15 @@
             <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Translates messages&quot;</span><span class="p">,</span>
             <span class="n">url</span><span class="o">=</span><span class="s2">&quot;runtime://translator&quot;</span><span class="p">,</span>
         <span class="p">),</span>
-        <span class="n">transport</span><span class="o">=</span><span class="n">transport</span><span class="p">,</span>
+        <span class="n">transport</span><span class="o">=</span><span class="n">RuntimeTransport</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;runtime://translator&quot;</span><span class="p">),</span>
     <span class="p">)</span>
-    <span class="n">transport</span><span class="o">.</span><span class="n">register_agent</span><span class="p">(</span><span class="n">translator</span><span class="p">)</span>
 
-    <span class="c1"># Agents can now communicate</span>
+    <span class="c1"># Boot the transports to securely bind to the global memory registry</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">assistant</span><span class="o">.</span><span class="n">start</span><span class="p">(),</span> <span class="n">translator</span><span class="o">.</span><span class="n">start</span><span class="p">())</span>
+
+    <span class="c1"># Directly dispatch task payloads towards the unique URL identifiers</span>
     <span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">Message</span><span class="o">.</span><span class="n">user</span><span class="p">(</span><span class="s2">&quot;Hello!&quot;</span><span class="p">))</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">assistant</span><span class="o">.</span><span class="n">send_task_to</span><span class="p">(</span><span class="s2">&quot;translator&quot;</span><span class="p">,</span> <span class="n">task</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">assistant</span><span class="o">.</span><span class="n">send_task_to</span><span class="p">(</span><span class="s2">&quot;runtime://translator&quot;</span><span class="p">,</span> <span class="n">task</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">get_last_part_content</span><span class="p">())</span>  <span class="c1"># &quot;Translated: Hello!&quot;</span>
 </code></pre></div>
 <h3 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h3>
@@ -2396,58 +2373,21 @@
 <tbody>
 <tr>
 <td><code>__init__</code></td>
-<td>—</td>
+<td><code>url: str</code></td>
 <td><code>None</code></td>
-<td>Create an in-memory transport for local agent communication.</td>
+<td>Create an isolated in-memory transport. Bound to a specified runtime URL.</td>
 </tr>
 <tr>
 <td><code>start</code></td>
-<td>—</td>
+<td><code>self</code></td>
 <td><code>Awaitable[None]</code></td>
-<td>No-op for RuntimeTransport (provided for API consistency).</td>
+<td>Register the allocated <code>url</code> actively directly on the class-level registry cache.</td>
 </tr>
 <tr>
 <td><code>stop</code></td>
-<td>—</td>
+<td><code>self</code></td>
 <td><code>Awaitable[None]</code></td>
-<td>Clear all registered agents and endpoints.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="agent-registry">Agent Registry<a class="headerlink" href="#agent-registry" title="Permanent link">&para;</a></h4>
-<table>
-<thead>
-<tr>
-<th>Method</th>
-<th>Parameters</th>
-<th>Returns</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>register_agent</code></td>
-<td><code>agent: AgentProtocol</code></td>
-<td><code>None</code></td>
-<td>Register an agent by both URL and name for flexible lookup.</td>
-</tr>
-<tr>
-<td><code>unregister_agent</code></td>
-<td><code>agent_id: str</code></td>
-<td><code>None</code></td>
-<td>Remove an agent from the transport.</td>
-</tr>
-<tr>
-<td><code>get_agent</code></td>
-<td><code>agent_id: str</code></td>
-<td><code>AgentProtocol ⎪ None</code></td>
-<td>Get a registered agent by URL or name.</td>
-</tr>
-<tr>
-<td><code>list_agents</code></td>
-<td>—</td>
-<td><code>list[str]</code></td>
-<td>List all registered agent identifiers.</td>
+<td>Detach registry allocations cleaning up in-memory routing bindings.</td>
 </tr>
 </tbody>
 </table>
@@ -2466,13 +2406,13 @@
 <td><code>send</code></td>
 <td><code>request_spec</code>, <code>base_url</code>, <code>data</code>, <code>params</code></td>
 <td><code>Awaitable[Any]</code></td>
-<td>Route a request to a registered agent. Used internally by <code>AgentClient</code>.</td>
+<td>Route a request via explicit parsed endpoint pathways toward registered peers. Internally utilized by <code>AgentClient</code>.</td>
 </tr>
 <tr>
 <td><code>subscribe</code></td>
-<td><code>agent_url: str</code>, <code>task: Task</code></td>
+<td><code>base_url: str</code>, <code>task: Task</code></td>
 <td><code>AsyncIterator[dict]</code></td>
-<td>Subscribe to streaming task updates from an agent.</td>
+<td>Connect securely subscribing mapped events from peer endpoint definitions natively generating iterative tokens.</td>
 </tr>
 </tbody>
 </table>
@@ -2489,27 +2429,27 @@
 <tr>
 <td>Network</td>
 <td>HTTP over TCP</td>
-<td>In-memory</td>
+<td>Direct In-memory (Global Registry)</td>
 </tr>
 <tr>
-<td>Agents per transport</td>
-<td>1</td>
-<td>Multiple</td>
+<td>URL prefix requirements</td>
+<td>HTTP(s) Protocol</td>
+<td><code>runtime://</code> Prefix format</td>
 </tr>
 <tr>
-<td>URL validation</td>
-<td>Required</td>
-<td>Not required</td>
+<td>Transport Instantiation</td>
+<td>Multi-Process/Network</td>
+<td>Process Local Instances</td>
 </tr>
 <tr>
-<td>Serialization</td>
-<td>JSON</td>
-<td>Native Python objects</td>
+<td>Serialization Engine</td>
+<td>Full JSON Decoding via HTTP body</td>
+<td>Native dict structures via Pydantic serialization bridging</td>
 </tr>
 <tr>
 <td>Use case</td>
-<td>Production, distributed</td>
-<td>Testing, local dev</td>
+<td>Distributed production topologies</td>
+<td>Test composition, high-efficiency decoupled orchestration</td>
 </tr>
 </tbody>
 </table>

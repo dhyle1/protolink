@@ -1668,12 +1668,12 @@
 <li>Multi-agent orchestration with automatic peer communication</li>
 </ul>
 <h3 id="runtime_agentspy">⚡ <a href="https://github.com/nMaroulis/protolink/blob/main/examples/runtime_agents.py"><code>runtime_agents.py</code></a><a class="headerlink" href="#runtime_agentspy" title="Permanent link">&para;</a></h3>
-<p><strong>Purpose</strong>: In-memory agent communication</p>
+<p><strong>Purpose</strong>: In-memory agent communication interoperability</p>
 <ul>
-<li>Uses <code>RuntimeTransport</code> for agent-to-agent communication without HTTP</li>
-<li>Demonstrates direct agent registration and messaging</li>
-<li>Shows how to build simple agent networks in a single process</li>
-<li>Useful for testing and development scenarios</li>
+<li>Uses explicitly mapped URL <code>RuntimeTransport</code> instances for agent-to-agent communication without HTTP configuration</li>
+<li>Demonstrates safe registry discovery enabling native message parsing safely inside isolated testing contexts</li>
+<li>Shows how to build reliable agent networks safely running within a single process retaining production semantics</li>
+<li>Useful for test pipelines scaling native workflow isolation</li>
 </ul>
 <h3 id="streaming_agentpy">📡 <a href="https://github.com/nMaroulis/protolink/blob/main/examples/streaming_agent.py"><code>streaming_agent.py</code></a><a class="headerlink" href="#streaming_agentpy" title="Permanent link">&para;</a></h3>
 <p><strong>Purpose</strong>: Real-time streaming with progress updates (v0.2.0+)</p>

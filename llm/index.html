@@ -1299,6 +1299,79 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#llamacppserverllm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LlamaCPPServerLLM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LlamaCPPServerLLM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#constructor_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-llms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local LLMs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Local LLMs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#llamacpplocalllm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LlamaCPPLocalLLM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LlamaCPPLocalLLM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#constructor_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#usage-examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2753,6 +2826,79 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#llamacppserverllm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LlamaCPPServerLLM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LlamaCPPServerLLM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#constructor_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-llms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local LLMs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Local LLMs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#llamacpplocalllm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LlamaCPPLocalLLM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LlamaCPPLocalLLM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#constructor_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#usage-examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2957,12 +3103,13 @@
 <p><strong>Server</strong> — connects to an LLM server, locally or remotely:</p>
 <ul>
 <li><code>OllamaLLM</code>: connects to an <strong>Ollama</strong> server for sync &amp; async requests.</li>
+<li><code>LlamaCPPServerLLM</code>: connects to a <strong>llama-server</strong> for sync &amp; async requests.</li>
 </ul>
 </li>
 <li>
 <p><strong>Local</strong> — runs the model directly in your runtime:</p>
 <ul>
-<li><code>LlamaCPPLLM</code>: uses a local <strong>llama.cpp</strong> runtime for sync &amp; async requests.</li>
+<li><code>LlamaCPPLocalLLM</code>: uses a local <strong>llama-cpp-python</strong> runtime for sync &amp; async requests.</li>
 </ul>
 </li>
 </ul>
@@ -3007,7 +3154,7 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 
 <span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">card</span><span class="o">=</span><span class="n">agent_card</span><span class="p">,</span> <span class="n">transport</span><span class="o">=</span><span class="s2">&quot;http&quot;</span><span class="p">,</span> <span class="n">llm</span><span class="o">=</span><span class="n">llm</span><span class="p">)</span>
 </code></pre></div>
-<p>For local and server‑style LLMs (<code>LlamaCPPLLM</code>, <code>OllamaLLM</code>), configuration additionally includes paths to model files or server URLs. Refer to the corresponding example scripts for concrete usage patterns.</p>
+<p>For local and server‑style LLMs (<code>LlamaCPPLocalLLM</code>, <code>LlamaCPPServerLLM</code>, <code>OllamaLLM</code>), configuration additionally includes paths to model files or server URLs. Refer to the corresponding example scripts for concrete usage patterns.</p>
 <hr />
 <h2 id="llm-api-reference">LLM API Reference<a class="headerlink" href="#llm-api-reference" title="Permanent link">&para;</a></h2>
 <p>This section provides a detailed API reference for all LLM classes in Protolink. All LLM implementations inherit from the base <code>LLM</code> class and provide a consistent interface for generating responses.</p>
@@ -4065,6 +4212,88 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 <p class="admonition-title">Ollama Server Required</p>
 <p>OllamaLLM requires a running Ollama server. Install Ollama and start it with <code>ollama serve</code>.</p>
 </div>
+<h3 id="llamacppserverllm">LlamaCPPServerLLM<a class="headerlink" href="#llamacppserverllm" title="Permanent link">&para;</a></h3>
+<p>Llama.cpp server implementation for communicating directly with <code>llama-server</code>.</p>
+<h4 id="constructor_7">Constructor<a class="headerlink" href="#constructor_7" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_url</code></td>
+<td><code>str ⎪ None</code></td>
+<td><code>None</code></td>
+<td><code>llama-server</code> URL. Defaults to <code>http://localhost:8080</code>.</td>
+</tr>
+<tr>
+<td><code>headers</code></td>
+<td><code>dict[str, str] ⎪ None</code></td>
+<td><code>None</code></td>
+<td>Additional HTTP headers.</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td><code>str ⎪ None</code></td>
+<td><code>"llama3"</code></td>
+<td>The requested model representation.</td>
+</tr>
+<tr>
+<td><code>model_params</code></td>
+<td><code>dict[str, Any] ⎪ None</code></td>
+<td><code>None</code></td>
+<td>Model parameters (temperature, etc.).</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.llms.server</span><span class="w"> </span><span class="kn">import</span> <span class="n">LlamaCPPServerLLM</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">LlamaCPPServerLLM</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;http://localhost:8080&quot;</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;llama3&quot;</span>
+<span class="p">)</span>
+</code></pre></div>
+<h2 id="local-llms">Local LLMs<a class="headerlink" href="#local-llms" title="Permanent link">&para;</a></h2>
+<p>Local LLMs run natively within the Python host machine rather than transmitting requests over the network.</p>
+<h3 id="llamacpplocalllm">LlamaCPPLocalLLM<a class="headerlink" href="#llamacpplocalllm" title="Permanent link">&para;</a></h3>
+<p>Local LLM integration using the <code>llama-cpp-python</code> distribution explicitly loading a local <code>.gguf</code> file path.</p>
+<h4 id="constructor_8">Constructor<a class="headerlink" href="#constructor_8" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model</code></td>
+<td><code>str</code></td>
+<td>—</td>
+<td><strong>Required.</strong> Absolute Path to your downloaded <code>.gguf</code> model file.</td>
+</tr>
+<tr>
+<td><code>model_params</code></td>
+<td><code>dict[str, Any] ⎪ None</code></td>
+<td><code>None</code></td>
+<td>Model parameters.</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.llms.local</span><span class="w"> </span><span class="kn">import</span> <span class="n">LlamaCPPLocalLLM</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">LlamaCPPLocalLLM</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;/Users/dev/models/llama-3-8b-instruct.gguf&quot;</span><span class="p">,</span>
+    <span class="n">model_params</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">&quot;max_tokens&quot;</span><span class="p">:</span> <span class="mi">1024</span><span class="p">}</span>
+<span class="p">)</span>
+</code></pre></div>
 <h3 id="usage-examples">Usage Examples<a class="headerlink" href="#usage-examples" title="Permanent link">&para;</a></h3>
 <h4 id="basic-chat-usage">Basic Chat Usage<a class="headerlink" href="#basic-chat-usage" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.llms.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAILLM</span>

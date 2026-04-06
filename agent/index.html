@@ -1339,7 +1339,7 @@
 <p>Agents communicate over a chosen transport.</p>
 <p>Common patterns:</p>
 <ul>
-<li><strong>RuntimeTransport</strong>: multiple agents in the same process share an in‑memory transport, which is ideal for local testing and composition.</li>
+<li><strong>RuntimeTransport</strong>: agents operate dedicated native local transports connected via a globally shared memory registry. This mirrors distributed HTTP environments perfectly, enabling zero network overhead testing workflows while retaining accurate boundaries.</li>
 <li><strong>HTTPTransport / WebSocketTransport</strong>: agents expose HTTP or WebSocket endpoints so that other agents (or external clients) can send requests.</li>
 </ul>
 <h4 id="agent-transport-layers">Agent Transport Layers<a class="headerlink" href="#agent-transport-layers" title="Permanent link">&para;</a></h4>
