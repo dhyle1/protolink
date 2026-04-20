@@ -1,0 +1,2131 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Agent-to-agent communication framework for interoperable agent systems">
+      
+      
+      
+      
+        <link rel="prev" href="../ticket_booking_example/">
+      
+      
+        <link rel="next" href="../development/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/logo_sm.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>Code Assistant Example - protolink</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#code-assistant-example" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="protolink" class="md-header__button md-logo" aria-label="protolink" data-md-component="logo">
+      
+  <img src="../assets/logo_sm.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            protolink
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Code Assistant Example
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/nMaroulis/protolink" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nMaroulis/protolink
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="protolink" class="md-nav__button md-logo" aria-label="protolink" data-md-component="logo">
+      
+  <img src="../assets/logo_sm.png" alt="logo">
+
+    </a>
+    protolink
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/nMaroulis/protolink" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nMaroulis/protolink
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Overview
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../registry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm_examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ticket_booking_example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ticket Booking Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code Assistant Example
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code Assistant Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#high-level-user-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💬 High-Level User Request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 Agent Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Agent Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-orchestrator-agent-coordinator-llm-agent-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Orchestrator Agent (Coordinator — LLM + Agent Calls)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-planner-agent-brain-llm-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Planner Agent (Brain — LLM-Only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-coder-agent-hands-tools-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Coder Agent (Hands — Tools-Only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-note-why-three-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 Design Note: Why Three Agents?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔁 Sequence Diagram
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔁 Sequence Diagram">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-types-of-agent_call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two Types of agent_call
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-classification-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 Agent Classification Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-this-example-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Why This Example Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-inference-loop-how-the-orchestrator-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 The Inference Loop — How the Orchestrator Works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files-and-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📁 Files and Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-the-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Running the Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expected-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📋 Expected Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protolink-features-showcased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Protolink Features Showcased
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extending-the-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 Extending the Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 See Also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development & Contribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../relevant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relevant Projects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#high-level-user-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💬 High-Level User Request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 Agent Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Agent Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-orchestrator-agent-coordinator-llm-agent-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Orchestrator Agent (Coordinator — LLM + Agent Calls)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-planner-agent-brain-llm-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Planner Agent (Brain — LLM-Only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-coder-agent-hands-tools-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Coder Agent (Hands — Tools-Only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-note-why-three-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 Design Note: Why Three Agents?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔁 Sequence Diagram
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔁 Sequence Diagram">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-types-of-agent_call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two Types of agent_call
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-classification-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 Agent Classification Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-this-example-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Why This Example Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-inference-loop-how-the-orchestrator-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 The Inference Loop — How the Orchestrator Works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files-and-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📁 Files and Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-the-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Running the Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expected-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📋 Expected Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protolink-features-showcased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Protolink Features Showcased
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extending-the-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 Extending the Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 See Also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="code-assistant-example">Code Assistant Example<a class="headerlink" href="#code-assistant-example" title="Permanent link">&para;</a></h1>
+<p>The directory containing the example files can be found <a href="https://github.com/nMaroulis/protolink/tree/main/examples/code_assistant">here</a>.</p>
+<p>This example builds a simplified <strong>"Claude Code"</strong> — a terminal coding assistant powered by a mesh of three autonomous agents. It demonstrates how to compose specialized agents into a system where a <strong>brain reasons</strong>, <strong>hands execute</strong>, and a <strong>coordinator orchestrates</strong> — just like a real AI coding assistant.</p>
+<p>It highlights:</p>
+<ul>
+<li>How an <strong>orchestrator agent</strong> coordinates both LLM and tool agents</li>
+<li>How <strong>LLM-to-LLM delegation</strong> works via <code>agent_call</code> with <code>infer</code></li>
+<li>How <strong>tool delegation</strong> works via <code>agent_call</code> with <code>tool_call</code></li>
+<li>How <strong>separation of concerns</strong> (brain vs hands) enables safer, more reliable systems</li>
+<li>How agents <strong>discover each other dynamically</strong> through the Registry</li>
+</ul>
+<hr />
+<h2 id="high-level-user-request">💬 High-Level User Request<a class="headerlink" href="#high-level-user-request" title="Permanent link">&para;</a></h2>
+<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 0.8rem; border-radius: 6px; margin: 1rem 0; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15); position: relative;">
+    <div style="font-size: 1.5rem; line-height: 1; margin-bottom: 0.2rem; opacity: 0.9;">"</div>
+    <div style="font-size: 0.9rem; font-weight: 500; line-height: 1.4; margin-bottom: 0.6rem;">
+        Add docstrings to all functions in utils.py
+    </div>
+    <div style="text-align: right; font-size: 0.75rem; opacity: 0.8;">
+        — User Request
+    </div>
+</div>
+
+<p>From this single input, the system:</p>
+<ul>
+<li><strong>Explores</strong> the workspace to understand the project structure</li>
+<li><strong>Reads</strong> the target file to get the current code</li>
+<li><strong>Reasons</strong> about what docstrings are needed (using the Planner's LLM)</li>
+<li><strong>Generates</strong> the complete updated file with proper PEP 257 docstrings</li>
+<li><strong>Writes</strong> the changes to disk</li>
+<li><strong>Summarizes</strong> what was changed for the user</li>
+</ul>
+<hr />
+<h2 id="agent-overview">🧩 Agent Overview<a class="headerlink" href="#agent-overview" title="Permanent link">&para;</a></h2>
+<h3 id="1-orchestrator-agent-coordinator-llm-agent-calls">1. Orchestrator Agent (Coordinator — LLM + Agent Calls)<a class="headerlink" href="#1-orchestrator-agent-coordinator-llm-agent-calls" title="Permanent link">&para;</a></h3>
+<p><strong>Role:</strong> User-facing coordinator and workflow manager.<br />
+- Receives the user's coding request<br />
+- Decides <strong>which agent to call, when, and with what context</strong><br />
+- Delegates reasoning to the Planner and file operations to the Coder<br />
+- Aggregates results and presents a summary to the user  </p>
+<blockquote>
+<p>Uses an <strong>LLM for decision-making</strong>, but <strong>never touches files or generates code</strong> directly. It coordinates.</p>
+</blockquote>
+<h3 id="2-planner-agent-brain-llm-only">2. Planner Agent (Brain — LLM-Only)<a class="headerlink" href="#2-planner-agent-brain-llm-only" title="Permanent link">&para;</a></h3>
+<p><strong>Role:</strong> Code analysis, planning, and code generation.
+- Analyzes coding tasks and creates step-by-step implementation plans<br />
+- Reviews existing source code for issues and improvements<br />
+- Generates precise, complete file contents ready to be written<br />
+- Responds with structured output following PEP 8 / PEP 257 conventions</p>
+<blockquote>
+<p><strong>No filesystem access.</strong> The Planner is a pure reasoning engine — it thinks, but cannot act. This is the <code>infer</code> delegation in action.</p>
+</blockquote>
+<h3 id="3-coder-agent-hands-tools-only">3. Coder Agent (Hands — Tools-Only)<a class="headerlink" href="#3-coder-agent-hands-tools-only" title="Permanent link">&para;</a></h3>
+<p><strong>Role:</strong> Deterministic filesystem operations.<br />
+- <code>read_file(path)</code> — Read file contents with line numbers<br />
+- <code>write_file(path, content)</code> — Create or overwrite files<br />
+- <code>list_directory(path)</code> — List directory contents<br />
+- <code>search_in_files(pattern, path, file_filter)</code> — Grep-like search  </p>
+<blockquote>
+<p><strong>No LLM.</strong> The Coder executes file operations reliably and deterministically. All operations are <strong>sandboxed</strong> to a configurable workspace directory for safety.</p>
+</blockquote>
+<h3 id="design-note-why-three-agents">🧠 Design Note: Why Three Agents?<a class="headerlink" href="#design-note-why-three-agents" title="Permanent link">&para;</a></h3>
+<p>This architecture mirrors how production coding assistants (Claude Code, Cursor, etc.) work internally:</p>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Agent</th>
+<th>Why Separate?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reasoning</strong></td>
+<td>Planner</td>
+<td>Can use a powerful (expensive) model; no side effects</td>
+</tr>
+<tr>
+<td><strong>Execution</strong></td>
+<td>Coder</td>
+<td>Deterministic; can run on a secure file server</td>
+</tr>
+<tr>
+<td><strong>Coordination</strong></td>
+<td>Orchestrator</td>
+<td>Can use a lighter (cheaper) model; just routes work</td>
+</tr>
+</tbody>
+</table>
+<p>The key insight: <strong>the brain that generates code should not be the same component that writes files.</strong> Separation makes the system safer, more testable, and independently scalable.</p>
+<hr />
+<h2 id="sequence-diagram">🔁 Sequence Diagram<a class="headerlink" href="#sequence-diagram" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>sequenceDiagram
+    participant User
+    participant Orchestrator as Orchestrator Agent (LLM)
+    participant Planner as Planner Agent (LLM-only)
+    participant Coder as Coder Agent (Tools-only)
+
+    User-&gt;&gt;Orchestrator: "Add docstrings to all functions in utils.py"
+
+    Note over Orchestrator: LLM thinks: "I need to explore the workspace first"
+    Orchestrator-&gt;&gt;Coder: agent_call → list_directory(".")
+    Coder--&gt;&gt;Orchestrator: [main.py, utils.py, config.py]
+
+    Note over Orchestrator: LLM thinks: "Let me read the target file"
+    Orchestrator-&gt;&gt;Coder: agent_call → read_file("utils.py")
+    Coder--&gt;&gt;Orchestrator: File contents (6 functions, no docstrings)
+
+    Note over Orchestrator: LLM thinks: "Now I need the Planner to generate docstrings"
+    Orchestrator-&gt;&gt;Planner: agent_call → infer("Add docstrings to these functions: ...")
+    Planner--&gt;&gt;Orchestrator: Complete updated file with PEP 257 docstrings
+
+    Note over Orchestrator: LLM thinks: "Write the changes"
+    Orchestrator-&gt;&gt;Coder: agent_call → write_file("utils.py", updated_content)
+    Coder--&gt;&gt;Orchestrator: ✅ Wrote 52 lines to utils.py
+
+    Note over Orchestrator: LLM produces final summary
+    Orchestrator--&gt;&gt;User: "Added docstrings to 6 functions in utils.py ✅"</code></pre>
+<h3 id="two-types-of-agent_call">Two Types of <code>agent_call</code><a class="headerlink" href="#two-types-of-agent_call" title="Permanent link">&para;</a></h3>
+<p>The Orchestrator uses <strong>both</strong> delegation modes available in Protolink:</p>
+<table>
+<thead>
+<tr>
+<th>Delegation</th>
+<th>Target</th>
+<th>Action</th>
+<th>What Happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LLM-to-LLM</strong></td>
+<td>Planner</td>
+<td><code>infer</code></td>
+<td>Orchestrator's LLM sends a prompt → Planner's LLM reasons → response returned</td>
+</tr>
+<tr>
+<td><strong>LLM-to-Tool</strong></td>
+<td>Coder</td>
+<td><code>tool_call</code></td>
+<td>Orchestrator's LLM specifies tool + args → Coder executes → result returned</td>
+</tr>
+</tbody>
+</table>
+<p>This is the <strong>core of Protolink's agent mesh</strong>: agents delegating to each other over the network using a standardized protocol. The Orchestrator doesn't know (or care) whether the Planner and Coder are on the same machine or across the globe.</p>
+<hr />
+<h3 id="agent-classification-summary">🧠 Agent Classification Summary<a class="headerlink" href="#agent-classification-summary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Uses LLM</th>
+<th>Has Tools</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orchestrator Agent</td>
+<td>✅</td>
+<td>❌</td>
+<td>Coordination, routing, decision-making</td>
+</tr>
+<tr>
+<td>Planner Agent</td>
+<td>✅</td>
+<td>❌</td>
+<td>Code analysis, planning, code generation</td>
+</tr>
+<tr>
+<td>Coder Agent</td>
+<td>❌</td>
+<td>✅</td>
+<td>File read/write/list/search</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="why-this-example-matters">🎯 Why This Example Matters<a class="headerlink" href="#why-this-example-matters" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Relatable use case</strong>: Every developer understands what a coding assistant does</li>
+<li><strong>Both delegation modes</strong>: Demonstrates <code>infer</code> (LLM-to-LLM) and <code>tool_call</code> (LLM-to-Tool) in one system</li>
+<li><strong>Separation of concerns</strong>: Brain, Hands, and Coordinator are cleanly separated</li>
+<li><strong>LLM-agnostic</strong>: Switch between OpenAI, Anthropic, Ollama with a single environment variable</li>
+<li><strong>Safety by design</strong>: Workspace sandboxing prevents agents from accessing arbitrary files</li>
+<li><strong>Autonomous multi-step</strong>: The entire workflow runs without human intervention after the initial request</li>
+</ul>
+<hr />
+<h2 id="the-inference-loop-how-the-orchestrator-works">🧠 The Inference Loop — How the Orchestrator Works<a class="headerlink" href="#the-inference-loop-how-the-orchestrator-works" title="Permanent link">&para;</a></h2>
+<p>When the Orchestrator receives a user request, Protolink runs an <strong>inference loop</strong>:</p>
+<ol>
+<li>The Orchestrator's <strong>LLM reads the system prompt</strong> + discovered agent cards (from the Registry)</li>
+<li>The LLM decides which agent to call and outputs a structured <strong><code>agent_call</code></strong></li>
+<li><strong>Protolink intercepts</strong> the agent_call, resolves the agent URL via the Registry, and sends an HTTP request</li>
+<li>The target agent processes the request and returns a result</li>
+<li>The result is injected back into the LLM's conversation as an <strong>observation</strong></li>
+<li>The LLM decides the next step (another agent_call, or a final response)</li>
+<li>Steps 2–6 repeat until the LLM produces a <strong><code>final</code></strong> response</li>
+</ol>
+<div class="highlight"><pre><span></span><code>┌─────────────────────────────────────────────────────────┐
+│                   INFERENCE LOOP                        │
+│                                                         │
+│  ┌──────────┐    ┌─────────┐    ┌──────────────────┐   │
+│  │ LLM      │───→│ Protolink│───→│ Remote Agent      │   │
+│  │ thinks   │    │ routes   │    │ executes          │   │
+│  └──────────┘    └─────────┘    └──────────────────┘   │
+│       ▲                                    │            │
+│       │              observation           │            │
+│       └────────────────────────────────────┘            │
+│                                                         │
+│  Loop continues until LLM produces &quot;final&quot; response     │
+└─────────────────────────────────────────────────────────┘
+</code></pre></div>
+<p>This is how a single <code>Task.create_infer(prompt=...)</code> can trigger an autonomous, multi-step workflow spanning multiple agents.</p>
+<hr />
+<h2 id="files-and-structure">📁 Files and Structure<a class="headerlink" href="#files-and-structure" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>examples/code_assistant/
+├── run.py                  # ⭐ Entry point — starts all agents &amp; demo
+├── orchestrator_agent.py   # LLM coordinator (delegates to Planner &amp; Coder)
+├── planner_agent.py        # LLM-only reasoning (code analysis &amp; generation)
+├── coder_agent.py          # Tools-only (read, write, list, search files)
+├── .env.example            # Environment template
+├── README.md               # Detailed README with setup instructions
+└── workspace/              # Demo Python project (auto-created by run.py)
+    ├── main.py             # Simple calculator app
+    ├── utils.py            # Utility functions (without docstrings)
+    └── config.py           # App configuration
+</code></pre></div>
+<hr />
+<h2 id="running-the-example">🚀 Running the Example<a class="headerlink" href="#running-the-example" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Install Protolink</strong>
+   <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>protolink
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Configure your LLM provider</strong></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">OpenAI</label><label for="__tabbed_1_2">Anthropic</label><label for="__tabbed_1_3">Ollama (Free, Local)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span>sk-...
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span>sk-ant-...
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># Install from https://ollama.ai</span>
+ollama<span class="w"> </span>pull<span class="w"> </span>gemma4:latest
+ollama<span class="w"> </span>serve
+</code></pre></div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Run the demo</strong></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">OpenAI</label><label for="__tabbed_2_2">Anthropic</label><label for="__tabbed_2_3">Ollama</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>examples/code_assistant
+<span class="nv">LLM_PROVIDER</span><span class="o">=</span>openai<span class="w"> </span>python<span class="w"> </span>run.py
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>examples/code_assistant
+<span class="nv">LLM_PROVIDER</span><span class="o">=</span>anthropic<span class="w"> </span>python<span class="w"> </span>run.py
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>examples/code_assistant
+<span class="nv">LLM_PROVIDER</span><span class="o">=</span>ollama<span class="w"> </span>python<span class="w"> </span>run.py
+</code></pre></div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Try different queries</strong>
+   <div class="highlight"><pre><span></span><code>python<span class="w"> </span>run.py<span class="w"> </span><span class="s2">&quot;Add type hints to all functions in utils.py&quot;</span>
+python<span class="w"> </span>run.py<span class="w"> </span><span class="s2">&quot;Create a test file for utils.py&quot;</span>
+python<span class="w"> </span>run.py<span class="w"> </span><span class="s2">&quot;Refactor utils.py to use a Calculator class&quot;</span>
+</code></pre></div></p>
+</li>
+</ol>
+<hr />
+<h2 id="expected-output">📋 Expected Output<a class="headerlink" href="#expected-output" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>🤖 CODE ASSISTANT — Protolink Multi-Agent Coding System
+======================================================================
+
+📂 Setting up demo workspace...
+   Created main.py
+   Created utils.py
+   Created config.py
+
+📡 Starting Registry...
+   Registry running at http://localhost:9000
+
+🔧 Starting Coder Agent (tools-only, no LLM)...
+   Coder running at http://localhost:8030
+   Tools: [&#39;read_file&#39;, &#39;write_file&#39;, &#39;list_directory&#39;, &#39;search_in_files&#39;]
+
+🧠 Starting Planner Agent (LLM: openai)...
+   Planner running at http://localhost:8020
+
+🎯 Starting Orchestrator Agent (LLM: openai)...
+   Orchestrator running at http://localhost:8010
+
+🔍 Verifying agent discovery...
+   Discovered 3 agents:
+   • orchestrator (LLM): reasoning
+   • planner (LLM): reasoning
+   • coder (Tools): [&#39;read_file&#39;, &#39;write_file&#39;, &#39;list_directory&#39;, &#39;search_in_files&#39;]
+
+📝 Processing: &quot;Add docstrings to all functions in utils.py&quot;
+======================================================================
+
+⏳ Orchestrator is working...
+
+   📁 [coder] list_directory: .
+   📖 [coder] read_file: utils.py
+   🧠 [planner] infer called: Add docstrings to these functions...
+   ✍️  [coder] write_file: utils.py
+
+======================================================================
+✅ RESULT:
+----------------------------------------------------------------------
+Added comprehensive docstrings to all 6 functions in utils.py:
+• add(a, b) — Addition operation
+• subtract(a, b) — Subtraction operation
+• multiply(a, b) — Multiplication operation
+• divide(a, b) — Division with zero-check
+• power(base, exponent) — Exponentiation
+• factorial(n) — Recursive factorial
+
+All docstrings follow PEP 257 conventions.
+----------------------------------------------------------------------
+</code></pre></div>
+<hr />
+<h2 id="protolink-features-showcased">🎯 Protolink Features Showcased<a class="headerlink" href="#protolink-features-showcased" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Feature</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong><code>agent_call</code> with <code>infer</code></strong></td>
+<td>Orchestrator → Planner (LLM-to-LLM reasoning)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong><code>agent_call</code> with <code>tool_call</code></strong></td>
+<td>Orchestrator → Coder (file operations)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Registry Discovery</strong></td>
+<td>Agents find each other dynamically at runtime</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>LLM-Agnostic</strong></td>
+<td>One-line switch: <code>create_llm("openai")</code> → <code>create_llm("anthropic")</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Transport-Agnostic</strong></td>
+<td>All agents use HTTP; switchable to WebSocket/gRPC</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Tool-Only Agents</strong></td>
+<td>Coder has tools but no LLM — pure determinism</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>LLM-Only Agents</strong></td>
+<td>Planner has LLM but no tools — pure reasoning</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Custom <code>handle_task</code></strong></td>
+<td>Planner subclasses Agent for observability</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Autonomous Orchestration</strong></td>
+<td>Multi-step workflow without human intervention</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Workspace Sandboxing</strong></td>
+<td>File operations constrained to safe directory</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="extending-the-example">🧩 Extending the Example<a class="headerlink" href="#extending-the-example" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Add a Reviewer agent</strong> (LLM-only) that reviews code changes before they're written</li>
+<li><strong>Add a Test Runner agent</strong> (tool-only) that runs pytest after edits</li>
+<li><strong>Switch transports</strong> — use WebSocket for real-time streaming of edit progress</li>
+<li><strong>Add MCP tools</strong> — import tools from external MCP servers (e.g., GitHub, Jira)</li>
+<li><strong>Use different LLMs per agent</strong> — cheap model for Orchestrator, powerful model for Planner</li>
+</ul>
+<hr />
+<h2 id="see-also">📚 See Also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../getting-started/">Getting Started</a> – Core concepts and setup</li>
+<li><a href="../agent/">Agents</a> – Agent lifecycle and tools</li>
+<li><a href="../transport/">Transports</a> – Switching between HTTP, WebSocket, and runtime transports</li>
+<li><a href="../tool/">Tools</a> – Native and MCP tool integration</li>
+<li><a href="../llm/">LLMs</a> – LLM backends and usage</li>
+<li><a href="../ticket_booking_example/">Ticket Booking Example</a> – Another multi-agent example</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../ticket_booking_example/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Ticket Booking Example">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Ticket Booking Example
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../development/" class="md-footer__link md-footer__link--next" aria-label="Next: Development &amp; Contribution">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Development & Contribution
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/nMaroulis/protolink" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://pypi.org/project/protolink/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 512H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h304c26.5 0 48 21.5 48 48v288c0 20.9-13.4 38.7-32 45.3V448c17.7 0 32 14.3 32 32s-14.3 32-32 32zM96 384c-17.7 0-32 14.3-32 32s14.3 32 32 32h256v-64zm32-232c0 13.3 10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24H152c-13.3 0-24 10.7-24 24m24 72c-13.3 0-24 10.7-24 24s10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "content.code.copy", "navigation.footer", "navigation.expand", "navigation.top"], "search": "../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+    
+  </body>
+</html>
