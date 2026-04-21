@@ -571,6 +571,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="🧠 The Logic Behind Flows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#deep-composability-nesting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 Deep Composability &amp; Nesting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1295,6 +1312,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="🧠 The Logic Behind Flows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#deep-composability-nesting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 Deep Composability &amp; Nesting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1418,6 +1452,16 @@
 <li>The Flow retrieves the updated <code>Task</code> and passes it to the next Agent in the sequence. </li>
 <li>This continues until the flow finishes, returning a highly-enriched <code>Task</code> full of intermediate artifacts.</li>
 </ol>
+<h3 id="deep-composability-nesting">🧱 Deep Composability &amp; Nesting<a class="headerlink" href="#deep-composability-nesting" title="Permanent link">&para;</a></h3>
+<p>Protolink Flows are now <strong>fully recursive</strong>. This means a step in a <code>Pipeline</code> can be another entirely self-contained <code>Parallel</code> flow, or a <code>Graph</code> node can be a <code>Pipeline</code>.</p>
+<p>This architectural shift allows you to build extremely complex, hierarchical decision trees using simple, reusable building blocks.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Polymorphic Step Targets</p>
+<p>Every flow step or branch now supports three target types interchangeably:
+*   <strong>Local Agent Instance</strong>: Executes directly within the same process.
+*   <strong>URL / Registry Name (string)</strong>: Dispatches a remote A2A task across the network.
+*   <strong>Flow Instance</strong>: Seamlessly propagates execution into a nested sub-flow.</p>
+</div>
 <hr />
 <h2 id="execution-modes-manual-vs-autonomous">⚙️ Execution Modes: Manual vs. Autonomous<a class="headerlink" href="#execution-modes-manual-vs-autonomous" title="Permanent link">&para;</a></h2>
 <p>One of the most important concepts to understand is <strong>how</strong> a flow actually runs. Protolink provides two distinct ways to execute your flows:</p>
@@ -1441,29 +1485,21 @@
 <p>All flows can optionally be instantiated with a <code>Registry</code> or <code>RegistryClient</code> so they can discover agents dynamically by their registered name instead of explicitly hardcoded URLs.</p>
 <h3 id="1-pipeline-sequential">1. Pipeline (Sequential)<a class="headerlink" href="#1-pipeline-sequential" title="Permanent link">&para;</a></h3>
 <p>A pipeline runs a predefined list of agents in sequential order, passing the output of one agent as the input to the next.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.discovery</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.flows</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Task</span><span class="p">,</span> <span class="n">Message</span>
+<div class="highlight"><pre><span></span><code><span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">registry</span><span class="o">=</span><span class="n">registry</span><span class="p">)</span>
+<span class="n">pipeline</span><span class="o">.</span><span class="n">add_step</span><span class="p">(</span><span class="s2">&quot;researcher&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">add_step</span><span class="p">(</span><span class="s2">&quot;summarizer&quot;</span><span class="p">)</span>
 
-<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">run_pipeline</span><span class="p">():</span>
-    <span class="n">registry</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://localhost:9020&quot;</span><span class="p">,</span> <span class="n">transport</span><span class="o">=</span><span class="s2">&quot;http&quot;</span><span class="p">)</span>
-    <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-
-    <span class="c1"># Define a Pipeline</span>
-    <span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span>
-        <span class="n">steps</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;researcher&quot;</span><span class="p">,</span> <span class="s2">&quot;summarizer&quot;</span><span class="p">],</span>  <span class="c1"># Passes task through researcher, then summarizer</span>
-        <span class="n">registry</span><span class="o">=</span><span class="n">registry</span><span class="p">,</span>
-    <span class="p">)</span>
-
-    <span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">Message</span><span class="o">.</span><span class="n">user</span><span class="p">(</span><span class="s2">&quot;Research Protolink please.&quot;</span><span class="p">))</span>
-
-    <span class="c1"># Manual / Script execution</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">get_last_part_content</span><span class="p">())</span>
+<span class="k">await</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
 </code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Fluid API</p>
+<p>Pipelines support a fluid API via the <code>.add_step()</code> method, allowing you to chain steps together dynamically during initialization.</p>
+</div>
 <h3 id="2-parallel-execution">2. Parallel Execution<a class="headerlink" href="#2-parallel-execution" title="Permanent link">&para;</a></h3>
 <p>If multiple agents can act independently on the same task without needing each other's output, you can execute them concurrently. Their resulting parts are appended to the task outcome simultaneously.</p>
+<div class="admonition important">
+<p class="admonition-title">Safe Fan-in</p>
+<p>Parallel execution uses <strong>ID-based merging</strong>. This ensures that the unified task only includes strictly new messages and artifacts from each branch, preventing duplicates even in complex nested structures.</p>
+</div>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.flows</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span>
 
 <span class="c1"># Executes Editor and Reviewer at the exact same time</span>

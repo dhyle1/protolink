@@ -1321,6 +1321,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#flowtarget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FlowTarget
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FlowTarget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#supported-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported Targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usage-example_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#benefits-of-type-aliases" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2344,6 +2383,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#flowtarget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FlowTarget
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FlowTarget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#supported-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported Targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usage-example_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#benefits-of-type-aliases" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2463,6 +2541,7 @@
 <li><a href="#messageroletype">MessageRoleType</a></li>
 <li><a href="#securityschemetype">SecuritySchemeType</a></li>
 <li><a href="#transporttype">TransportType</a></li>
+<li><a href="#flowtarget">FlowTarget</a></li>
 </ul>
 <hr />
 <h2 id="agentroletype">AgentRoleType<a class="headerlink" href="#agentroletype" title="Permanent link">&para;</a></h2>
@@ -3190,6 +3269,48 @@ external protocols into A2A messages and enforces trust and security policies.</
 </tr>
 </tbody>
 </table>
+<hr />
+<h2 id="flowtarget">FlowTarget<a class="headerlink" href="#flowtarget" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">FlowTarget</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="s2">&quot;Agent&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Flow&quot;</span><span class="p">]</span>
+</code></pre></div>
+<p>A polymorphic type alias used in the <strong>Structured Flows</strong> architecture. It represents any valid target that can act as a step or node in a workflow.</p>
+<h3 id="supported-targets">Supported Targets<a class="headerlink" href="#supported-targets" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Target Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agent</strong></td>
+<td>A local <code>Agent</code> instance. Execution happens via <code>agent.handle_task()</code>.</td>
+</tr>
+<tr>
+<td><strong>str</strong></td>
+<td>An agent name or URL. It is resolved via the <code>Registry</code> and executed remotely via A2A.</td>
+</tr>
+<tr>
+<td><strong>Flow</strong></td>
+<td>Another <code>Flow</code> instance (e.g., <code>Pipeline</code>, <code>Parallel</code>). Enables <strong>recursive nesting</strong> of workflows.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="usage-example_6">Usage Example<a class="headerlink" href="#usage-example_6" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.flows</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span><span class="p">,</span> <span class="n">Parallel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Researcher</span><span class="p">(</span><span class="n">Agent</span><span class="p">):</span> <span class="o">...</span>
+
+<span class="n">researcher</span> <span class="o">=</span> <span class="n">Researcher</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+
+<span class="c1"># Building a flow with mixed target types</span>
+<span class="n">complex_flow</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">()</span>
+<span class="n">complex_flow</span><span class="o">.</span><span class="n">add_step</span><span class="p">(</span><span class="n">researcher</span><span class="p">)</span>          <span class="c1"># Target: Agent</span>
+<span class="n">complex_flow</span><span class="o">.</span><span class="n">add_step</span><span class="p">(</span><span class="s2">&quot;quality_agent&quot;</span><span class="p">)</span>     <span class="c1"># Target: str</span>
+<span class="n">complex_flow</span><span class="o">.</span><span class="n">add_step</span><span class="p">(</span><span class="n">Parallel</span><span class="p">(</span><span class="n">branches</span><span class="o">=</span><span class="p">[</span><span class="o">...</span><span class="p">]))</span> <span class="c1"># Target: Flow</span>
+</code></pre></div>
 <hr />
 <h2 id="benefits-of-type-aliases">Benefits of Type Aliases<a class="headerlink" href="#benefits-of-type-aliases" title="Permanent link">&para;</a></h2>
 <p>Using type aliases in Protolink provides several advantages:</p>
