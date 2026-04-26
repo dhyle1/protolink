@@ -966,6 +966,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sending-receiving" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1055,6 +1066,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#properties_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sending" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1106,6 +1128,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="WebSocketTransport API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#properties_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -1756,6 +1795,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sending-receiving" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1845,6 +1895,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#properties_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sending" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1896,6 +1957,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="WebSocketTransport API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#properties_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2289,7 +2367,7 @@
 <td><code>__init__</code></td>
 <td><code>url: str</code>, <code>timeout: float = 60.0</code>, <code>authenticator: Authenticator ⎪ None = None</code>, <code>backend: Literal["starlette", "fastapi"] = "starlette"</code>, <code>validate_schema: bool = False</code></td>
 <td><code>None</code></td>
-<td>Configure URL, request timeout, optional authentication provider, backend implementation, and whether to enable FastAPI/Pydantic schema validation.</td>
+<td>Configure URL, default request timeout, optional authentication provider, backend implementation, and whether to enable FastAPI/Pydantic schema validation.</td>
 </tr>
 <tr>
 <td><code>start</code></td>
@@ -2302,6 +2380,31 @@
 <td><code>self</code></td>
 <td><code>Awaitable[None]</code></td>
 <td>Stop the backend server and close the internal HTTP client. Safe to call multiple times.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Access</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>str</code></td>
+<td>Read-only</td>
+<td>The base URL configured for this transport.</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td><code>float</code></td>
+<td>Read/Write</td>
+<td>The request timeout (in seconds) for outgoing requests. This can be changed at runtime to easily adjust timeouts for subsequent requests without restarting the transport.</td>
 </tr>
 </tbody>
 </table>
@@ -2447,6 +2550,31 @@
 </tr>
 </tbody>
 </table>
+<h4 id="properties_1">Properties<a class="headerlink" href="#properties_1" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Access</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>str</code></td>
+<td>Read-only</td>
+<td>The unique runtime URL allocated to this transport.</td>
+</tr>
+<tr>
+<td><code>is_running</code></td>
+<td><code>bool</code></td>
+<td>Read-only</td>
+<td>Whether the transport is currently registered in the global in-memory registry.</td>
+</tr>
+</tbody>
+</table>
 <h4 id="sending">Sending<a class="headerlink" href="#sending" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -2545,6 +2673,31 @@
 <td><code>self</code></td>
 <td><code>Awaitable[None]</code></td>
 <td>Start or stop the WebSocket server.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="properties_2">Properties<a class="headerlink" href="#properties_2" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Access</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>str</code></td>
+<td>Read-only</td>
+<td>The base URL configured for this transport.</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td><code>float</code></td>
+<td>Read/Write</td>
+<td>The timeout (in seconds) for WebSocket receive operations. This can be changed at runtime to adjust response wait times for subsequent requests.</td>
 </tr>
 </tbody>
 </table>
