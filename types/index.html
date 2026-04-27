@@ -671,6 +671,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tool/" class="md-nav__link">
         
   
@@ -3271,7 +3299,7 @@ external protocols into A2A messages and enforces trust and security policies.</
 </table>
 <hr />
 <h2 id="flowtarget">FlowTarget<a class="headerlink" href="#flowtarget" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="n">FlowTarget</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="s2">&quot;Agent&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Flow&quot;</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="n">FlowTarget</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">&quot;Agent&quot;</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="s2">&quot;Flow&quot;</span>
 </code></pre></div>
 <p>A polymorphic type alias used in the <strong>Structured Flows</strong> architecture. It represents any valid target that can act as a step or node in a workflow.</p>
 <h3 id="supported-targets">Supported Targets<a class="headerlink" href="#supported-targets" title="Permanent link">&para;</a></h3>
