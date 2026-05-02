@@ -1752,10 +1752,11 @@
 <h3 id="basic_agentpy">📝 <a href="https://github.com/nMaroulis/protolink/blob/main/examples/basic_agent.py"><code>basic_agent.py</code></a><a class="headerlink" href="#basic_agentpy" title="Permanent link">&para;</a></h3>
 <p><strong>Purpose</strong>: Minimal agent setup focused on core concepts</p>
 <ul>
-<li>Creates a simple echo agent that responds to user messages</li>
-<li>Demonstrates agent creation with <code>AgentCard</code> and basic task handling</li>
-<li>Shows how to process messages and complete tasks</li>
-<li>Uses local transport (no network dependencies)</li>
+<li>Demonstrates simplified agent creation using dictionary-based <code>AgentCard</code></li>
+<li>Shows how to add native tools using the <code>@agent.tool</code> decorator with automatic schema inference</li>
+<li>Demonstrates direct agent invocation using convenience methods: <code>invoke()</code> and <code>invoke_sync()</code></li>
+<li>Includes optional LLM integration for reasoning and inference</li>
+<li>Uses <code>runtime</code> transport for in-memory execution (no network dependencies)</li>
 </ul>
 <h3 id="http_agentspy">🌐 <a href="https://github.com/nMaroulis/protolink/blob/main/examples/http_agents.py"><code>http_agents.py</code></a><a class="headerlink" href="#http_agentspy" title="Permanent link">&para;</a></h3>
 <p><strong>Purpose</strong>: HTTP transport and agent-to-agent communication</p>

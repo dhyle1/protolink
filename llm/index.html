@@ -3296,7 +3296,7 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 <span class="c1"># Initialize your chosen LLM</span>
 <span class="n">llm</span> <span class="o">=</span> <span class="n">OpenAILLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o&quot;</span><span class="p">)</span>
 <span class="n">llm</span> <span class="o">=</span> <span class="n">AnthropicLLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;claude-3-5-sonnet&quot;</span><span class="p">)</span>
-<span class="n">llm</span> <span class="o">=</span> <span class="n">OllamaLLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;llama3&quot;</span><span class="p">,</span> <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;http://localhost:11434&quot;</span><span class="p">)</span>
+<span class="n">llm</span> <span class="o">=</span> <span class="n">OllamaLLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gemma4:e4b&quot;</span><span class="p">,</span> <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;http://localhost:11434&quot;</span><span class="p">)</span>
 
 <span class="c1"># The rest of your code stays EXACTLY the same!</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="s2">&quot;Hello! How are you?&quot;</span><span class="p">)</span>
@@ -3421,9 +3421,9 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 </tr>
 <tr>
 <td><code>build_system_prompt()</code></td>
-<td><code>user_instructions, agent_cards, tools, override_system_prompt</code></td>
+<td><code>user_instructions, agent_cards, tools, override_system_prompt, persist=False</code></td>
 <td><code>str</code></td>
-<td>Build the final system prompt for the LLM.</td>
+<td>Build the final system prompt. If <code>persist=True</code>, preserves existing conversation history.</td>
 </tr>
 <tr>
 <td><code>set_system_prompt()</code></td>
@@ -3521,9 +3521,10 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 <li><strong>Multi-step Loop</strong>: The method executes a loop up to <code>MAX_INFER_STEPS</code> (default: 10).</li>
 <li><strong>Deterministic Execution</strong>: At each step, the LLM is invoked with the current history.</li>
 <li><strong>JSON Action Protocol</strong>: The LLM must respond with a strict JSON object declaring one of three actions:</li>
-<li><code>"final"</code>: The task is complete. The content is returned to the user.</li>
-<li><code>"tool_call"</code>: The LLM wants to execute a tool. The runtime executes the tool and feeds the result back.</li>
-<li><code>"agent_call"</code>: The LLM wants to delegate to another agent (not yet fully implemented).</li>
+<li><code>"final"</code>: The task is complete. The content is added to history and returned to the user.</li>
+<li><code>"tool_call"</code>: The LLM wants to execute a tool. The action is added to history, the runtime executes the tool, and feeds the result back.</li>
+<li><code>"agent_call"</code>: The LLM wants to delegate to another agent.</li>
+<li><strong>History Recording</strong>: All turns of the conversation (User input, Assistant reasoning, and Tool results) are automatically committed to the <code>ConversationHistory</code> object, ensuring the agent retains context for the entire multi-turn exchange.</li>
 <li><strong>Validation &amp; Error Handling</strong>: </li>
 <li>Malformed JSON or invalid actions raise <code>ValueError</code>.</li>
 <li>Tool execution failures raise <code>RuntimeError</code> but catchable within the loop context if desired (currently propagates).</li>
@@ -3770,6 +3771,7 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 <p>Protolink uses a sophisticated prompt engineering system to turn standard LLMs into autonomous agents. This system is located in <code>protolink/llms/prompts</code> and is responsible for creating the "blueprint" that guides the LLM's behavior.</p>
 <h4 id="the-system-prompt-blueprint">The System Prompt Blueprint<a class="headerlink" href="#the-system-prompt-blueprint" title="Permanent link">&para;</a></h4>
 <p>The <code>LLM.build_system_prompt()</code> method dynamically assembles a comprehensive system prompt that enforces a <strong>deterministic execution loop</strong>. This blueprint tells the LLM exactly how to behave, how to format its output, and what capabilities it has.</p>
+<p>By default, this method calls <code>reset_to_system(self, new_system_prompt: str)</code> which clears the history. However, when using the <strong><code>persist=True</code></strong> flag, it calls <code>set_system()</code>, which updates the instructions while keeping the conversation history intact—essential for persistent sessions.</p>
 <p>It is composed of several key components:</p>
 <ol>
 <li>
