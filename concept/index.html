@@ -3345,7 +3345,7 @@ These principles explain <em>why</em> the system looks the way it does and help 
 <h3 id="sequence">Sequence<a class="headerlink" href="#sequence" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Agent A creates a <code>Task</code>  </li>
-<li>Agent A calls <code>send_task_to(agent_b_url, task)</code>  </li>
+<li>Agent A calls <code>call_agent(agent_b_url, task)</code>  </li>
 <li><code>AgentClient</code> forwards the task to its transport  </li>
 <li>Transport sends the request to Agent B’s server endpoint  </li>
 <li>Agent B’s transport receives the request  </li>

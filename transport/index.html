@@ -2379,7 +2379,7 @@
         <span class="n">reply</span> <span class="o">=</span> <span class="n">Message</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;echo: </span><span class="si">{</span><span class="n">last_msg</span><span class="o">.</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">content</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">Task</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">task</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="n">task</span><span class="o">.</span><span class="n">messages</span> <span class="o">+</span> <span class="p">[</span><span class="n">reply</span><span class="p">])</span>
 </code></pre></div>
-<p>Then run the agent and call it from another agent or client using <code>send_task_to</code> or <code>send_message_to</code>.</p>
+<p>Then run the agent and call it from another agent or client using <code>call_agent</code> or <code>send_message_to</code>.</p>
 <h4 id="calling-a-remote-agent">Calling a remote agent<a class="headerlink" href="#calling-a-remote-agent" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentCard</span><span class="p">,</span> <span class="n">Task</span><span class="p">,</span> <span class="n">Message</span>
@@ -2397,13 +2397,13 @@
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">handle_task</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="n">Task</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Task</span><span class="p">:</span>
         <span class="c1"># Forward the task to another agent</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">send_task_to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">target_url</span><span class="p">,</span> <span class="n">task</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">call_agent</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">target_url</span><span class="p">,</span> <span class="n">task</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">result</span>
 
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">call_remote</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">hello</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">Message</span><span class="o">.</span><span class="n">user</span><span class="p">(</span><span class="s2">&quot;Hello over HTTP!&quot;</span><span class="p">))</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">caller_agent</span><span class="o">.</span><span class="n">send_task_to</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">hello</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">caller_agent</span><span class="o">.</span><span class="n">call_agent</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">hello</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Response:&quot;</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">messages</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="httptransport-api-reference">HTTPTransport API Reference<a class="headerlink" href="#httptransport-api-reference" title="Permanent link">&para;</a></h3>
@@ -2571,7 +2571,7 @@
 
     <span class="c1"># Directly dispatch task payloads towards the unique URL identifiers</span>
     <span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">Message</span><span class="o">.</span><span class="n">user</span><span class="p">(</span><span class="s2">&quot;Hello!&quot;</span><span class="p">))</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">assistant</span><span class="o">.</span><span class="n">send_task_to</span><span class="p">(</span><span class="s2">&quot;runtime://translator&quot;</span><span class="p">,</span> <span class="n">task</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">assistant</span><span class="o">.</span><span class="n">call_agent</span><span class="p">(</span><span class="s2">&quot;runtime://translator&quot;</span><span class="p">,</span> <span class="n">task</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">get_last_part_content</span><span class="p">())</span>  <span class="c1"># &quot;Translated: Hello!&quot;</span>
 </code></pre></div>
 <h3 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h3>

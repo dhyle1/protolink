@@ -2311,8 +2311,8 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseTool</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">input_schema</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
-    <span class="n">output_schema</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">input_schema</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">output_schema</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span>
     <span class="n">tags</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span> <span class="o">...</span>
@@ -2339,13 +2339,13 @@
 </tr>
 <tr>
 <td><code>input_schema</code></td>
-<td><code>dict[str, type] ⎪ None</code></td>
-<td>Mapping of parameter names to their types</td>
+<td><code>dict[str, Any] ⎪ None</code></td>
+<td>Flattened dictionary of parameter definitions (see below)</td>
 </tr>
 <tr>
 <td><code>output_schema</code></td>
-<td><code>dict[str, type] ⎪ None</code></td>
-<td>Mapping of output names to their types (optional)</td>
+<td><code>str ⎪ Any ⎪ None</code></td>
+<td>The return type name (e.g., <code>"dict"</code>, <code>"str"</code>)</td>
 </tr>
 <tr>
 <td><code>tags</code></td>
@@ -2384,6 +2384,13 @@
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">multiply_numbers</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Multiply two numbers and return the result.&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+
+<span class="c1"># Inferred Schemas:</span>
+<span class="c1"># input_schema: {</span>
+<span class="c1">#     &quot;a&quot;: {&quot;type&quot;: &quot;number&quot;, &quot;required&quot;: True},</span>
+<span class="c1">#     &quot;b&quot;: {&quot;type&quot;: &quot;number&quot;, &quot;required&quot;: True}</span>
+<span class="c1"># }</span>
+<span class="c1"># output_schema: &quot;float&quot;</span>
 </code></pre></div>
 <h3 id="decorator-parameters">Decorator Parameters<a class="headerlink" href="#decorator-parameters" title="Permanent link">&para;</a></h3>
 <table>
@@ -2647,6 +2654,7 @@
 <span class="k">for</span> <span class="n">tool</span> <span class="ow">in</span> <span class="n">base_tools</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">tool</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">tool</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Input Schema: </span><span class="si">{</span><span class="n">tool</span><span class="o">.</span><span class="n">input_schema</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="c1"># e.g., {&#39;location&#39;: {&#39;type&#39;: &#39;string&#39;, &#39;required&#39;: True}, ...}</span>
 </code></pre></div>
 <p><strong>Returns</strong> a list of native Protolink <code>Tool</code> instances. Each tool:</p>
 <ul>
@@ -2717,7 +2725,7 @@
 <span class="c1"># Access metadata</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">add_tool</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>         <span class="c1"># &quot;add&quot;</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">add_tool</span><span class="o">.</span><span class="n">description</span><span class="p">)</span>  <span class="c1"># &quot;Add two integers.&quot;</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">add_tool</span><span class="o">.</span><span class="n">input_schema</span><span class="p">)</span> <span class="c1"># {&quot;a&quot;: int, &quot;b&quot;: int}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add_tool</span><span class="o">.</span><span class="n">input_schema</span><span class="p">)</span> <span class="c1"># {&quot;a&quot;: {&quot;type&quot;: &quot;integer&quot;, &quot;required&quot;: True}, ...}</span>
 
 <span class="c1"># Invoke asynchronously</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
@@ -2919,18 +2927,18 @@ Hello, World! 👋
 </tr>
 <tr>
 <td><code>input_schema</code></td>
-<td><code>dict[str, type]</code></td>
-<td>Input parameter types</td>
+<td><code>dict[str, Any]</code></td>
+<td>Flattened input parameter definitions</td>
 </tr>
 <tr>
 <td><code>output_schema</code></td>
-<td><code>dict[str, type] ⎪ None</code></td>
-<td>Output types (always <code>None</code> for MCP)</td>
+<td><code>str ⎪ None</code></td>
+<td>Output type name</td>
 </tr>
 <tr>
 <td><code>tags</code></td>
 <td><code>list[str] ⎪ None</code></td>
-<td>Tool tags (always <code>None</code> for MCP)</td>
+<td>Tool tags</td>
 </tr>
 </tbody>
 </table>

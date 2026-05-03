@@ -1371,16 +1371,23 @@
 <h1 id="agents">Agents<a class="headerlink" href="#agents" title="Permanent link">&para;</a></h1>
 <p>Agents are the core building blocks in Protolink.</p>
 <h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h2>
-<p>An <strong>Agent</strong> in Protolink is a unified component that can act as both <strong>client and server</strong>. This is different from the original A2A spec, which separates client and server concerns.</p>
+<p>An <strong>Agent</strong> in Protolink is a unified component that acts as both <strong>client and server</strong>, unlike Google’s A2A protocol, which separates these concerns.</p>
+<p>It is the <strong>core building block</strong> of Protolink, responsible for managing identity, capabilities, and interactions between agents. The Agent integrates key components such as <strong>tools</strong>, <strong>LLM</strong>, <strong>transport</strong>, <strong>memory</strong>, <strong>storage</strong>, <strong>telemetry</strong>, and <strong>logging</strong>. T</p>
+<p>Agents <strong>communicate through Tasks</strong>, the fundamental unit of work:
+- <strong>Receive tasks</strong> via <code>handle_task()</code>
+- <strong>Send tasks</strong> via <code>call_agent()</code></p>
+<p>Agents also register themselves and discover others via the registry. For inference requests ("infer"), ProtoLink automatically manages the full LLM interaction cycle until the task is resolved.</p>
+<p>Each component is <strong>pluggable</strong> to the agent and can be replaced with your own implementation.</p>
 <p>High‑level ideas:</p>
 <ul>
 <li><strong>Unified model</strong>: a single <code>Agent</code> instance can send and receive messages.</li>
 <li><strong>AgentCard</strong>: a small model describing the agent (name, description, metadata).</li>
-<li><strong>Modules</strong>:<ul>
+<li><strong>Modules</strong>:</li>
 <li><strong>LLMs</strong> (e.g. <code>OpenAILLM</code>, <code>AnthropicLLM</code>, <code>LlamaCPPLLM</code>, <code>OllamaLLM</code>).</li>
 <li><strong>Tools</strong> (native Python functions or MCP‑backed tools).</li>
-</ul>
-</li>
+<li><strong>Storage</strong> (e.g. <code>InMemoryStorage</code>, <code>Storage</code>).</li>
+<li><strong>Telemetry</strong> (e.g. <code>Telemetry</code>, <code>BaseTelemetry</code>).</li>
+<li><strong>Logger</strong> (e.g. <code>ConsoleLogger</code>, <code>FileLogger</code>).</li>
 <li><strong>Transport abstraction</strong>: agents communicate over transports such as HTTP, WebSocket, gRPC, or the in‑process runtime transport.</li>
 </ul>
 <div align="center">
@@ -1427,9 +1434,9 @@
 <table style="border-collapse: collapse; border: none; width: 100%;">
   <tr style="border: none;">
     <td style="text-align: center; border: none; padding: 10px; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-      <img src="https://raw.githubusercontent.com/nMaroulis/protolink/main/docs/assets/registry_status_card.png" 
-           alt="Registry Status Card" 
-           width="60%" 
+      <img src="https://raw.githubusercontent.com/nMaroulis/protolink/main/docs/assets/registry_status_card.png"
+           alt="Registry Status Card"
+           width="60%"
            style="border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;"
            onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.2)';"
            onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)';">
@@ -1697,13 +1704,13 @@
 </tr>
 <tr>
 <td><code>invoke()</code></td>
-<td><code>message, part_type="infer", tool_name=None, tool_args=None</code></td>
+<td><code>message, part_type="infer", tool_name=None, tool_args=None, session_id="invocation_session_id"</code></td>
 <td><code>str</code></td>
-<td><strong>Async.</strong> Convenience method for direct agent invocation. Supports <code>infer</code> and <code>tool_call</code>.</td>
+<td><strong>Async.</strong> Convenience method for direct agent invocation. Supports <code>infer</code> and <code>tool_call</code>. Accepts an optional <code>session_id</code> for memory.</td>
 </tr>
 <tr>
 <td><code>invoke_sync()</code></td>
-<td><code>message, part_type="infer", tool_name=None, tool_args=None</code></td>
+<td><code>message, part_type="infer", tool_name=None, tool_args=None, session_id="invocation_session_id"</code></td>
 <td><code>str</code></td>
 <td>Synchronous version of <code>invoke()</code>. Useful for testing and simple scripts.</td>
 </tr>
@@ -1727,7 +1734,7 @@
 <ol>
 <li><strong>Resolves the agent name to URL</strong> by querying the registry</li>
 <li><strong>Creates a Task</strong> with the appropriate message/tool call</li>
-<li><strong>Sends the task</strong> to the target agent via <code>send_task_to()</code></li>
+<li><strong>Sends the task</strong> to the target agent via <code>call_agent()</code></li>
 <li><strong>Returns the result</strong> to the inference loop</li>
 </ol>
 <p>This enables a coordinator agent to delegate work to specialized agents without manual orchestration.</p>
@@ -1741,7 +1748,7 @@
                                     ↓
                            resolve agent URL
                                     ↓
-                           send_task_to(weather_agent)
+                           call_agent(weather_agent)
                                     ↓
                            Weather Agent processes task
                                     ↓
@@ -1762,7 +1769,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>send_task_to()</code></td>
+<td><code>call_agent()</code></td>
 <td><code>agent_url: str</code>, <code>task: Task</code></td>
 <td><code>Task</code></td>
 <td>Sends a task to another agent and returns the processed result.</td>
@@ -2001,7 +2008,8 @@
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Session IDs</p>
-<p>If no <code>session_id</code> is provided in the task metadata, the agent falls back to using the <code>task.id</code>, effectively making that specific task stateless unless further responses are sent to it.</p>
+<p>When using direct invocation methods like <code>invoke()</code> or <code>invoke_sync()</code>, a default <code>session_id</code> of <code>"invocation_session_id"</code> is used if none is provided. This ensures that sequential calls to the same agent instance share history by default when <code>memory="session"</code> is enabled.</p>
+<p>If no <code>session_id</code> is provided in the task metadata (for non-invoke calls), the agent falls back to using the <code>task.id</code>, effectively making that specific task stateless unless further responses are sent to it.</p>
 </div>
 <h2 id="abstract-methods">Abstract Methods<a class="headerlink" href="#abstract-methods" title="Permanent link">&para;</a></h2>
 <p>The <code>Agent</code> class provides a default implementation for <code>handle_task</code> that handles tool use and LLM inference automatically. You generally do <strong>not</strong> need to implement any abstract methods unless you require custom logic.</p>

@@ -2298,7 +2298,7 @@
 <span class="p">}</span>
 </code></pre></div></li>
 <li>Protolink's <code>_handle_agent_call</code> resolved <code>weather_agent</code> to its URL via the Registry</li>
-<li>A Task was sent to the Weather Agent via <code>send_task_to()</code></li>
+<li>A Task was sent to the Weather Agent via <code>call_agent()</code></li>
 <li>The Weather Agent executed <code>get_weather("Athens")</code></li>
 <li>The result was returned to the Coordinator's LLM loop via <code>_inject_agent_call</code></li>
 <li>The LLM produced a final response incorporating the weather data</li>

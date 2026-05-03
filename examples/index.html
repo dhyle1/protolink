@@ -1061,6 +1061,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#agent_memorypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 agent_memory.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#http_agentspy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1588,6 +1599,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#agent_memorypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 agent_memory.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#http_agentspy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1758,11 +1780,19 @@
 <li>Includes optional LLM integration for reasoning and inference</li>
 <li>Uses <code>runtime</code> transport for in-memory execution (no network dependencies)</li>
 </ul>
+<h3 id="agent_memorypy">🧠 <a href="https://github.com/nMaroulis/protolink/blob/main/examples/agent_memory.py"><code>agent_memory.py</code></a><a class="headerlink" href="#agent_memorypy" title="Permanent link">&para;</a></h3>
+<p><strong>Purpose</strong>: Conversation memory and persistence across tasks</p>
+<ul>
+<li>Demonstrates the difference between stateless agents (<code>memory="none"</code>) and persistent agents (<code>memory="session"</code>)</li>
+<li>Shows how <code>invoke_sync()</code> handles session history automatically using a default <code>session_id</code></li>
+<li>Demonstrates history persistence across sequential calls to the same agent instance</li>
+<li>Useful for building conversational bots and multi-turn interaction assistants</li>
+</ul>
 <h3 id="http_agentspy">🌐 <a href="https://github.com/nMaroulis/protolink/blob/main/examples/http_agents.py"><code>http_agents.py</code></a><a class="headerlink" href="#http_agentspy" title="Permanent link">&para;</a></h3>
 <p><strong>Purpose</strong>: HTTP transport and agent-to-agent communication</p>
 <ul>
 <li>Demonstrates two agents communicating over HTTP</li>
-<li>Tests client functions: <code>get_agent_card</code>, <code>send_message_to</code>, <code>send_task_to</code></li>
+<li>Tests client functions: <code>get_agent_card</code>, <code>send_message_to</code>, <code>call_agent</code></li>
 <li>Shows how to set up multiple agents on different ports</li>
 <li>Includes comprehensive error handling and cleanup</li>
 </ul>
