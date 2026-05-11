@@ -1584,6 +1584,7 @@
 <li>Exposing the Task submission endpoint.</li>
 <li>Serving the Agent's identity card (<code>/.well-known/agent.json</code>).</li>
 <li>Providing a status page.</li>
+<li>Exposing the Chat Gateway when the agent has an LLM.</li>
 </ul>
 <h3 id="endpoints">Endpoints<a class="headerlink" href="#endpoints" title="Permanent link">&para;</a></h3>
 <table>
@@ -1610,6 +1611,16 @@
 <td><code>GET</code></td>
 <td><strong>Status Page</strong>. Returns a human-readable HTML status dashboard.</td>
 </tr>
+<tr>
+<td><code>/chat</code></td>
+<td><code>GET</code></td>
+<td><strong>Chat Page</strong>. Returns a self-contained HTML/CSS/JS chat interface. Always registered; shows a fallback message if no LLM is configured.</td>
+</tr>
+<tr>
+<td><code>/chat</code></td>
+<td><code>POST</code></td>
+<td><strong>Chat Message</strong>. Accepts <code>{"message": "...", "session_id": "..."}</code> and returns the agent's response. <em>Only registered when the agent has an LLM.</em></td>
+</tr>
 </tbody>
 </table>
 <h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
@@ -1617,8 +1628,7 @@
 <div class="highlight"><pre><span></span><code><span class="c1"># AgentServer is created internally here</span>
 <span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">card</span><span class="o">=</span><span class="n">card</span><span class="p">,</span> <span class="n">transport</span><span class="o">=</span><span class="n">transport</span><span class="p">)</span>
 
-<span class="c1"># This calls agent.server.start()</span>
-<span class="k">await</span> <span class="n">agent</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 </code></pre></div>
 <hr />
 <h2 id="registryserver">RegistryServer<a class="headerlink" href="#registryserver" title="Permanent link">&para;</a></h2>

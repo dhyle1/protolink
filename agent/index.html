@@ -1569,6 +1569,12 @@
 <td>Custom logger instance (e.g. <code>ConsoleLogger</code> or <code>FileLogger</code>).</td>
 </tr>
 <tr>
+<td><code>discovery_ttl</code></td>
+<td><code>int</code></td>
+<td><code>0</code></td>
+<td>Time to live in seconds for caching Agent information discovered from the Registry. Default is <code>0</code> (no caching).</td>
+</tr>
+<tr>
 <td><code>override_system_prompt</code></td>
 <td><code>bool</code></td>
 <td><code>False</code></td>
@@ -1585,6 +1591,12 @@
 <td><code>Literal[0, 1, 2]</code></td>
 <td><code>1</code></td>
 <td>Logging verbosity level: <code>0</code> = silent (WARNING only), <code>1</code> = normal (INFO), <code>2</code> = verbose (DEBUG).</td>
+</tr>
+<tr>
+<td><code>expose_chat</code></td>
+<td><code>bool</code></td>
+<td><code>True</code></td>
+<td>Whether the Agent will expose a chat endpoint for interaction with a UI.</td>
 </tr>
 </tbody>
 </table>
@@ -1614,34 +1626,60 @@
 <tbody>
 <tr>
 <td><code>start()</code></td>
-<td><code>register: bool = True</code>, <code>blocking: bool = False</code></td>
+<td><code>register: bool = True</code>, <code>background: bool = False</code></td>
 <td><code>None</code></td>
-<td>Starts the agent's server. If <code>blocking=True</code>, awaits indefinitely until cancelled.</td>
+<td>Starts the agent runtime. Can run in the main loop or as an isolated background thread.</td>
 </tr>
 <tr>
 <td><code>stop()</code></td>
 <td>—</td>
 <td><code>None</code></td>
-<td>Stops the agent's server component and cleans up resources.</td>
+<td>Stops the agent runtime and synchronously cleans up resources.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="blocking-mode">Blocking Mode<a class="headerlink" href="#blocking-mode" title="Permanent link">&para;</a></h3>
-<p>The <code>blocking</code> parameter controls whether <code>start()</code> returns immediately or blocks the event loop:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Non-blocking (default) - for multi-agent orchestration</span>
-<span class="k">await</span> <span class="n">agent1</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<span class="k">await</span> <span class="n">agent2</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<span class="k">await</span> <span class="n">agent3</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<span class="c1"># Continue with other logic...</span>
+<h3 id="execution-models-lifecycle">Execution Models &amp; Lifecycle<a class="headerlink" href="#execution-models-lifecycle" title="Permanent link">&para;</a></h3>
+<p>The <code>start()</code> method is the primary entrypoint for running an agent. To provide a "minimal boilerplate" experience, Protolink's lifecycle management automatically isolates the agent's internal async operations when running in the background, making it extremely robust across different environments.</p>
+<h4 id="the-background-parameter">The <code>background</code> Parameter<a class="headerlink" href="#the-background-parameter" title="Permanent link">&para;</a></h4>
+<p>The <code>background</code> parameter controls the execution mode and event loop isolation:</p>
+<ul>
+<li><strong><code>background=True</code></strong>: Starts the agent in a dedicated background thread with its own isolated <code>asyncio</code> event loop. It returns immediately. This is the <strong>recommended mode</strong> when running agents from Jupyter Notebooks, inside existing <code>asyncio</code> applications, or when orchestrating multiple agents in a single script. </li>
+<li><strong><code>background=False</code> (Default)</strong>: Takes over the main thread and blocks execution until the agent is stopped (e.g., via Ctrl+C in a terminal). Ideal for standalone agent processes.</li>
+</ul>
+<h4 id="seamless-synchronous-teardown">Seamless Synchronous Teardown<a class="headerlink" href="#seamless-synchronous-teardown" title="Permanent link">&para;</a></h4>
+<p>Because <code>background=True</code> isolates the agent in its own thread, shutting down the agent is incredibly simple. You just call <code>agent.stop()</code>. 
+The <code>stop()</code> method operates synchronously—it tells the background thread to shut down and blocks for a fraction of a second to gracefully close Uvicorn and unregister from the registry. You <strong>do not</strong> need to <code>await</code> it, and it will never trigger messy <code>CancelledError</code> exceptions in your main event loop.</p>
+<h4 id="common-usage-patterns">Common Usage Patterns<a class="headerlink" href="#common-usage-patterns" title="Permanent link">&para;</a></h4>
+<p><strong>1. Standalone Python Script</strong>
+For simple scripts where the agent is the main process, use the default blocking mode:
+<div class="highlight"><pre><span></span><code><span class="c1"># This will take over the main thread and block until interrupted</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</code></pre></div></p>
+<p><strong>2. Multi-Agent Script</strong>
+If you need to start multiple agents in a single script, run them in the background and gracefully stop them at the end.
+<div class="highlight"><pre><span></span><code><span class="n">agent_a</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">agent_b</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="c1"># Blocking - for single-agent servers</span>
-<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">blocking</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>  <span class="c1"># Runs until Ctrl+C</span>
-</code></pre></div>
+<span class="c1"># ... interact with agents ...</span>
+
+<span class="n">agent_a</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+<span class="n">agent_b</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</code></pre></div></p>
+<p><strong>3. Jupyter Notebooks &amp; Async Apps</strong>
+Jupyter Notebooks and async frameworks (like FastAPI) already have an active event loop. Using <code>background=True</code> safely isolates the agent from this loop:
+<div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">agent</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># Spawns isolated thread, safe for async context</span>
+
+    <span class="c1"># ... your async app logic ...</span>
+
+    <span class="n">agent</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>  <span class="c1"># Cleanly shuts down the thread without blocking your loop permanently</span>
+</code></pre></div></p>
 <div class="admonition tip">
-<p class="admonition-title">When to use blocking=True</p>
-<p>Use <code>blocking=True</code> when running a single agent as a standalone service. Use the default <code>blocking=False</code> when orchestrating multiple agents or when you need to execute logic after startup.</p>
+<p class="admonition-title">Graceful Shutdown</p>
+<p>Always use <code>agent.stop()</code> to ensure that the agent unregisters from the registry and releases its network ports cleanly. In a standard script, <code>agent.start(background=False)</code> handles <code>KeyboardInterrupt</code> gracefully out of the box.</p>
 </div>
 <h2 id="transport-management">Transport Management<a class="headerlink" href="#transport-management" title="Permanent link">&para;</a></h2>
+<h2 id="transport-management_1">Transport Management<a class="headerlink" href="#transport-management_1" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1937,22 +1975,34 @@
 <td>Returns the agent's identity card.</td>
 </tr>
 <tr>
-<td><code>get_agent_status_html()</code></td>
+<td><code>get_status()</code></td>
+<td><code>output_format: Literal["html", "json"] = "html"</code></td>
+<td><code>str</code></td>
+<td>Returns the agent's status as HTML or JSON. HTML is a rich status page for the agent (displayed at <code>/status</code>). JSON is a machine-readable representation of the agent's status.</td>
+</tr>
+<tr>
+<td><code>get_chat()</code></td>
 <td>—</td>
 <td><code>str</code></td>
-<td>Returns a rich HTML status page for the agent (displayed at <code>/status</code>).</td>
+<td>Returns a self-contained chat UI as HTML. Only functional when the agent has an LLM configured (served at <code>/chat</code>).</td>
 </tr>
 <tr>
-<td><code>set_llm()</code></td>
-<td><code>llm: LLM</code></td>
-<td><code>None</code></td>
-<td>Updates the agent's language model instance and validates the connection.</td>
+<td><code>handle_chat_message()</code></td>
+<td><code>data: dict</code></td>
+<td><code>dict</code></td>
+<td>Processes an incoming chat message via the agent's <code>invoke()</code> method and returns the response.</td>
 </tr>
 <tr>
-<td><code>set_storage()</code></td>
-<td><code>storage: Storage</code></td>
+<td><code>llm</code> (property)</td>
+<td><code>LLM ⎪ None</code></td>
 <td><code>None</code></td>
-<td>Sets the Agent's storage instance for persistence.</td>
+<td>Gets or sets the agent's language model. Setting this validates the connection and updates <code>card.capabilities.has_llm</code> automatically.</td>
+</tr>
+<tr>
+<td><code>storage</code> (property)</td>
+<td><code>Storage</code></td>
+<td><code>None</code></td>
+<td>Gets or sets the agent's storage instance. Setting this automatically updates the internal <code>SessionManager</code>.</td>
 </tr>
 <tr>
 <td><code>set_registry()</code></td>
@@ -2010,6 +2060,41 @@
 <p class="admonition-title">Session IDs</p>
 <p>When using direct invocation methods like <code>invoke()</code> or <code>invoke_sync()</code>, a default <code>session_id</code> of <code>"invocation_session_id"</code> is used if none is provided. This ensures that sequential calls to the same agent instance share history by default when <code>memory="session"</code> is enabled.</p>
 <p>If no <code>session_id</code> is provided in the task metadata (for non-invoke calls), the agent falls back to using the <code>task.id</code>, effectively making that specific task stateless unless further responses are sent to it.</p>
+</div>
+<h2 id="chat-gateway">Chat Gateway<a class="headerlink" href="#chat-gateway" title="Permanent link">&para;</a></h2>
+<p>When an agent is configured with an <strong>LLM</strong>, Protolink automatically exposes a built-in <strong>Chat UI</strong> at the <code>/chat</code> endpoint. This provides a browser-based interface for interacting with the agent directly — ideal for development, demos, and quick testing.</p>
+<h3 id="how-it-works">How It Works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>GET /chat</code></strong> — Serves a self-contained HTML/CSS/JS chat interface. The page is always registered but displays a fallback message if no LLM is configured.</li>
+<li><strong><code>POST /chat</code></strong> — Accepts <code>{"message": "...", "session_id": "..."}</code> and returns <code>{"response": "..."}</code>. This endpoint is only registered when the agent has an LLM.</li>
+</ul>
+<p>The chat page displays agent metadata (name, description, skills) and LLM configuration (provider, model, temperature) in a sidebar, alongside a modern conversational interface.</p>
+<h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
+<p>No extra setup is needed — just provide an LLM when creating your agent:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.llms.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAILLM</span>
+
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">card</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;assistant&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;A helpful assistant&quot;</span><span class="p">,</span> <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;http://localhost:8000&quot;</span><span class="p">},</span>
+    <span class="n">transport</span><span class="o">=</span><span class="s2">&quot;http&quot;</span><span class="p">,</span>
+    <span class="n">llm</span><span class="o">=</span><span class="n">OpenAILLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o&quot;</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">agent</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="c1"># Chat UI is now available at http://localhost:8000/chat</span>
+</code></pre></div>
+<h3 id="session-memory">Session Memory<a class="headerlink" href="#session-memory" title="Permanent link">&para;</a></h3>
+<p>The chat UI generates a unique <code>session_id</code> per browser tab. When combined with <code>memory="session"</code>, conversations persist across messages within the same tab:</p>
+<div class="highlight"><pre><span></span><code><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">card</span><span class="o">=</span><span class="n">card</span><span class="p">,</span>
+    <span class="n">transport</span><span class="o">=</span><span class="s2">&quot;http&quot;</span><span class="p">,</span>
+    <span class="n">llm</span><span class="o">=</span><span class="n">OpenAILLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o&quot;</span><span class="p">),</span>
+    <span class="n">memory</span><span class="o">=</span><span class="s2">&quot;session&quot;</span><span class="p">,</span>  <span class="c1"># Enables cross-message memory in chat</span>
+<span class="p">)</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Chat vs Status</p>
+<p>The <code>/status</code> page shows the agent's operational health and metadata. The <code>/chat</code> page provides an interactive conversation interface. Both are served automatically when the agent starts.</p>
 </div>
 <h2 id="abstract-methods">Abstract Methods<a class="headerlink" href="#abstract-methods" title="Permanent link">&para;</a></h2>
 <p>The <code>Agent</code> class provides a default implementation for <code>handle_task</code> that handles tool use and LLM inference automatically. You generally do <strong>not</strong> need to implement any abstract methods unless you require custom logic.</p>

@@ -2567,7 +2567,8 @@
     <span class="p">)</span>
 
     <span class="c1"># Boot the transports to securely bind to the global memory registry</span>
-    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">assistant</span><span class="o">.</span><span class="n">start</span><span class="p">(),</span> <span class="n">translator</span><span class="o">.</span><span class="n">start</span><span class="p">())</span>
+    <span class="n">assistant</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">translator</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="c1"># Directly dispatch task payloads towards the unique URL identifiers</span>
     <span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">Message</span><span class="o">.</span><span class="n">user</span><span class="p">(</span><span class="s2">&quot;Hello!&quot;</span><span class="p">))</span>

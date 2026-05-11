@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#registry" class="md-skip">
+        <a href="#transport-integration" class="md-skip">
           Skip to content
         </a>
       
@@ -621,8 +621,6 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-        
-      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -665,8 +663,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -675,22 +671,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-concepts" class="md-nav__link">
+  <a href="#transport-integration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Concepts
+        Transport Integration
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Core Concepts">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle Methods
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lifecycle Methods">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#registry_1" class="md-nav__link">
+  <a href="#execution-models-lifecycle" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Registry
+        Execution Models &amp; Lifecycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Execution Models &amp; Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-background-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The background Parameter
       
     </span>
   </a>
@@ -698,10 +717,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#agent-registration" class="md-nav__link">
+  <a href="#common-usage-patterns" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Agent Registration
+        Common Usage Patterns
       
     </span>
   </a>
@@ -709,10 +728,26 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#agent-discovery" class="md-nav__link">
+  <a href="#constructor-parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Agent Discovery
+        Constructor Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL Handling
       
     </span>
   </a>
@@ -1289,8 +1324,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1299,22 +1332,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-concepts" class="md-nav__link">
+  <a href="#transport-integration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Concepts
+        Transport Integration
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Core Concepts">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle Methods
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lifecycle Methods">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#registry_1" class="md-nav__link">
+  <a href="#execution-models-lifecycle" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Registry
+        Execution Models &amp; Lifecycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Execution Models &amp; Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-background-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The background Parameter
       
     </span>
   </a>
@@ -1322,10 +1378,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#agent-registration" class="md-nav__link">
+  <a href="#common-usage-patterns" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Agent Registration
+        Common Usage Patterns
       
     </span>
   </a>
@@ -1333,10 +1389,26 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#agent-discovery" class="md-nav__link">
+  <a href="#constructor-parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Agent Discovery
+        Constructor Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL Handling
       
     </span>
   </a>
@@ -1368,153 +1440,81 @@
   
 
 
-<h1 id="registry">Registry<a class="headerlink" href="#registry" title="Permanent link">&para;</a></h1>
-<p>The <strong>Registry</strong> is the discovery and coordination layer of Protolink.<br />
-It allows agents to <strong>register themselves</strong>, <strong>discover other agents</strong>, and <strong>interact autonomously</strong> over a shared transport.</p>
-<p>At a high level:</p>
-<ul>
-<li>Agents <strong>announce their existence</strong> to a Registry</li>
-<li>Other agents can <strong>discover agents dynamically</strong></li>
-<li>The Registry runs as a <strong>server</strong> and exposes a transport-backed API</li>
-<li>Agents can operate <strong>autonomously</strong>, without manual function calls</li>
-</ul>
-<div class="admonition success">
-<p class="admonition-title">Why a Registry?</p>
-<p>The Registry enables <strong>dynamic, decentralized agent systems</strong>.<br />
-Agents don’t need hard-coded references to each other — they discover peers at runtime and coordinate through messages.</p>
-</div>
-<div class="admonition info">
-<p class="admonition-title">Inspiration</p>
-<p>The Registry is inspired by <a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/">Google's A2A paper</a>, which introduces a similar concept for agent-to-agent discovery.</p>
-</div>
-<h2 id="core-concepts">Core Concepts<a class="headerlink" href="#core-concepts" title="Permanent link">&para;</a></h2>
-<h3 id="registry_1">Registry<a class="headerlink" href="#registry_1" title="Permanent link">&para;</a></h3>
-<p>The Registry is a <strong>long-running service</strong> responsible for:</p>
-<ul>
-<li>Tracking active agents</li>
-<li>Storing their <code>AgentCard</code> metadata</li>
-<li>Exposing discovery endpoints via a transport</li>
-<li>Acting as the entry point for multi-agent systems</li>
-</ul>
-<p>The Registry does <strong>not execute agent logic</strong>.<br />
-It only provides <strong>discovery, metadata, and routing primitives</strong>.</p>
-<hr />
-<h3 id="agent-registration">Agent Registration<a class="headerlink" href="#agent-registration" title="Permanent link">&para;</a></h3>
-<p>Each agent registers itself by sending its <code>AgentCard</code> to the Registry when it starts.</p>
-<p>An <code>AgentCard</code> typically includes:</p>
-<ul>
-<li>Agent name</li>
-<li>Description</li>
-<li>Capabilities / skills</li>
-<li>Transport URL</li>
-<li>Optional metadata</li>
-</ul>
-<p>Once registered, the agent becomes discoverable by other agents.</p>
-<div class="admonition note">
-<p class="admonition-title">Dynamic Systems</p>
-<p>Agents may join or leave at any time.<br />
-The Registry reflects the current state of the system dynamically.</p>
-</div>
-<hr />
-<h3 id="agent-discovery">Agent Discovery<a class="headerlink" href="#agent-discovery" title="Permanent link">&para;</a></h3>
-<p>Agents query the Registry to discover other agents.</p>
-<p>Discovery supports <strong>optional filtering</strong>, for example:</p>
-<ul>
-<li>By name</li>
-<li>By capability</li>
-<li>By arbitrary metadata</li>
-</ul>
-<div class="highlight"><pre><span></span><code><span class="n">agents</span> <span class="o">=</span> <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">discover</span><span class="p">(</span><span class="n">filters</span><span class="o">=</span><span class="p">{</span>
-    <span class="s2">&quot;capability&quot;</span><span class="p">:</span> <span class="s2">&quot;search&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;domain&quot;</span><span class="p">:</span> <span class="s2">&quot;finance&quot;</span>
-<span class="p">})</span>
-</code></pre></div>
-<h1 id="registry_2">Registry<a class="headerlink" href="#registry_2" title="Permanent link">&para;</a></h1>
-<p>The <strong>Registry</strong> is the discovery and coordination layer of Protolink.<br />
-It allows agents to <strong>register themselves</strong>, <strong>discover other agents</strong>, and <strong>interact autonomously</strong> over a shared transport.</p>
-<p>At a high level:</p>
-<ul>
-<li>Agents <strong>announce their existence</strong> to a Registry</li>
-<li>Other agents can <strong>discover agents dynamically</strong></li>
-<li>The Registry runs as a <strong>server</strong> and exposes a transport-backed API</li>
-<li>Agents can operate <strong>autonomously</strong>, without manual function calls</li>
-</ul>
-<div class="admonition success">
-<p class="admonition-title">Why a Registry?</p>
-<p>The Registry enables <strong>dynamic, decentralized agent systems</strong>.<br />
-Agents don’t need hard-coded references to each other — they discover peers at runtime and coordinate through messages.</p>
-</div>
-<hr />
-<h2 id="core-concepts_1">Core Concepts<a class="headerlink" href="#core-concepts_1" title="Permanent link">&para;</a></h2>
-<h3 id="registry_3">Registry<a class="headerlink" href="#registry_3" title="Permanent link">&para;</a></h3>
-<p>The Registry is a <strong>long-running service</strong> responsible for:</p>
-<ul>
-<li>Tracking active agents</li>
-<li>Storing their <code>AgentCard</code> metadata</li>
-<li>Exposing discovery endpoints via a transport</li>
-<li>Acting as the entry point for multi-agent systems</li>
-</ul>
-<p>The Registry does <strong>not execute agent logic</strong>.<br />
-It only provides <strong>discovery, metadata, and routing primitives</strong>.</p>
-<hr />
-<h3 id="agent-registration_1">Agent Registration<a class="headerlink" href="#agent-registration_1" title="Permanent link">&para;</a></h3>
-<p>Each agent registers itself by sending its <code>AgentCard</code> to the Registry when it starts.</p>
-<p>An <code>AgentCard</code> typically includes:</p>
-<ul>
-<li>Agent name</li>
-<li>Description</li>
-<li>Capabilities / skills</li>
-<li>Transport URL</li>
-<li>Optional metadata</li>
-</ul>
-<p>Once registered, the agent becomes discoverable by other agents.</p>
-<div class="admonition note">
-<p class="admonition-title">Dynamic Systems</p>
-<p>Agents may join or leave at any time.<br />
-The Registry reflects the current state of the system dynamically.</p>
-</div>
-<hr />
-<h3 id="agent-discovery_1">Agent Discovery<a class="headerlink" href="#agent-discovery_1" title="Permanent link">&para;</a></h3>
-<p>Agents query the Registry to discover other agents.</p>
-<p>Discovery supports <strong>optional filtering</strong>, for example:</p>
-<ul>
-<li>By name</li>
-<li>By capability</li>
-<li>By arbitrary metadata</li>
-</ul>
-<div class="highlight"><pre><span></span><code><span class="n">agents</span> <span class="o">=</span> <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">discover</span><span class="p">(</span><span class="n">filters</span><span class="o">=</span><span class="p">{</span>
-    <span class="s2">&quot;capability&quot;</span><span class="p">:</span> <span class="s2">&quot;search&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;domain&quot;</span><span class="p">:</span> <span class="s2">&quot;finance&quot;</span>
-<span class="p">})</span>
-</code></pre></div>
+  <h1>Registry</h1>
+
 <div class="admonition tip">
 <p class="admonition-title">Filters are Optional</p>
 <p>Calling discover() with no filters returns all registered agents.</p>
 </div>
 <h3 id="transport-integration">Transport Integration<a class="headerlink" href="#transport-integration" title="Permanent link">&para;</a></h3>
-<p>The Registry is transport-agnostic.
-It relies on a Transport implementation to expose its API.</p>
-<p>Currently supported:</p>
-<ul>
-<li><code>HTTPTransport</code> (via <code>protolink.transport.HTTPTransport</code>)</li>
-</ul>
-<p>The transport is responsible for:</p>
-<ul>
-<li>Binding to a host and port</li>
-<li>Exposing registry endpoints</li>
-<li>Handling request/response lifecycle</li>
-</ul>
+<p>The Registry is transport-agnostic. It relies on a Transport implementation to expose its API.</p>
+<p>Currently supported:
+- <code>HTTPTransport</code> (via <code>protolink.transport.HTTPTransport</code>)</p>
+<p>The transport is responsible for:
+- Binding to a host and port
+- Exposing registry endpoints
+- Handling request/response lifecycle</p>
 <hr />
-<h3 id="starting-the-registry">Starting the Registry<a class="headerlink" href="#starting-the-registry" title="Permanent link">&para;</a></h3>
-<p>The Registry is started via its transport</p>
+<h2 id="lifecycle-methods">Lifecycle Methods<a class="headerlink" href="#lifecycle-methods" title="Permanent link">&para;</a></h2>
+<p>These methods control the registry server component lifecycle.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Parameters</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start()</code></td>
+<td><code>background: bool = False</code></td>
+<td><code>None</code></td>
+<td>Starts the Registry runtime. Can run in the main loop or as an isolated background thread.</td>
+</tr>
+<tr>
+<td><code>stop()</code></td>
+<td>—</td>
+<td><code>None</code></td>
+<td>Stops the Registry runtime and synchronously cleans up resources.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="execution-models-lifecycle">Execution Models &amp; Lifecycle<a class="headerlink" href="#execution-models-lifecycle" title="Permanent link">&para;</a></h3>
+<p>Similar to agents, the Registry's lifecycle management is designed for "minimal boilerplate" and robust background execution across all environments (scripts, async apps, notebooks).</p>
+<h4 id="the-background-parameter">The <code>background</code> Parameter<a class="headerlink" href="#the-background-parameter" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong><code>background=True</code></strong>: Starts the registry in a dedicated background thread with its own isolated <code>asyncio</code> event loop and returns immediately. Because it uses a separate thread, it prevents event loop collisions and allows you to easily shut it down later using the synchronous <code>.stop()</code> method without any <code>await</code> syntax.</li>
+<li><strong><code>background=False</code> (Default)</strong>: Blocks the main thread's execution until the registry is stopped (e.g., via Ctrl+C). Ideal for standalone registry processes.</li>
+</ul>
+<h4 id="common-usage-patterns">Common Usage Patterns<a class="headerlink" href="#common-usage-patterns" title="Permanent link">&para;</a></h4>
+<p><strong>1. Standalone Registry Service</strong>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.discovery.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">protolink.transport</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPTransport</span>
+<span class="n">registry</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://localhost:9000&quot;</span><span class="p">)</span>
 
-<span class="n">transport</span> <span class="o">=</span> <span class="n">HTTPTransport</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://localhost:9020&quot;</span><span class="p">)</span>
-<span class="n">registry</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="n">transport</span><span class="p">,</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># Blocks and runs the registry server</span>
+<span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</code></pre></div></p>
+<p><strong>2. Multi-Agent Orchestration</strong>
+<div class="highlight"><pre><span></span><code><span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-</code></pre></div>
+<span class="c1"># ... run your logic ...</span>
+
+<span class="c1"># Synchronous, graceful teardown. No async/await boilerplate needed!</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+<span class="n">registry</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</code></pre></div></p>
+<p><strong>3. Jupyter Notebooks &amp; Async Contexts</strong>
+<div class="highlight"><pre><span></span><code><span class="c1"># Safe to use in an existing async loop</span>
+<span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> 
+</code></pre></div></p>
+<div class="admonition tip">
+<p class="admonition-title">Graceful Shutdown</p>
+<p>Always use <code>registry.stop()</code> to cleanly shut down the server and release ports. In blocking scripts, <code>registry.start(background=False)</code> handles <code>KeyboardInterrupt</code> automatically.</p>
+</div>
+<hr />
 <h4 id="constructor-parameters">Constructor Parameters<a class="headerlink" href="#constructor-parameters" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -1546,19 +1546,6 @@ It relies on a Transport implementation to expose its API.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="blocking-mode">Blocking Mode<a class="headerlink" href="#blocking-mode" title="Permanent link">&para;</a></h4>
-<p>The <code>start()</code> method accepts a <code>blocking</code> parameter:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Non-blocking (default) - for multi-agent orchestration</span>
-<span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<span class="k">await</span> <span class="n">agent1</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<span class="k">await</span> <span class="n">agent2</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<span class="c1"># Continue with other logic...</span>
-
-<span class="c1"># Blocking - for standalone registry server</span>
-<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">blocking</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>  <span class="c1"># Runs until Ctrl+C</span>
-</code></pre></div>
-<p>Use <code>blocking=True</code> when running the registry as a standalone service.</p>
-<p>This starts a registry server that agents can connect to.</p>
 <div class="admonition info">
 <p class="admonition-title">Single Source of Truth</p>
 <p>The Registry’s public URL is derived from the transport and used by agents for registration and discovery.</p>

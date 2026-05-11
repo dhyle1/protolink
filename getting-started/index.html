@@ -1449,7 +1449,7 @@ uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </s
 
 <span class="c1"># Initialize Registry for A2A Discovery</span>
 <span class="n">registry</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://127.0.0.1:9000&quot;</span><span class="p">,</span> <span class="n">transport</span><span class="o">=</span><span class="s2">&quot;http&quot;</span><span class="p">)</span>
-<span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="n">registry</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Define the agent card</span>
 <span class="n">agent_card</span> <span class="o">=</span> <span class="n">AgentCard</span><span class="p">(</span>
@@ -1476,7 +1476,7 @@ uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </s
     <span class="n">agent</span><span class="o">.</span><span class="n">add_tool</span><span class="p">(</span><span class="n">mcp_tool</span><span class="p">)</span>
 
 <span class="c1"># Start the agent</span>
-<span class="k">await</span> <span class="n">agent</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 </code></pre></div>
 <p>This example demonstrates the core pieces of Protolink:</p>
 <ul>
