@@ -727,6 +727,50 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discovery-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discovery Performance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discovery Performance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#secondary-indexing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secondary Indexing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robust-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robust Fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
           <li class="md-nav__item">
   <a href="#constructor-parameters" class="md-nav__link">
     <span class="md-ellipsis">
@@ -735,11 +779,6 @@
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -1416,6 +1455,50 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discovery-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discovery Performance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discovery Performance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#secondary-indexing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secondary Indexing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robust-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robust Fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
           <li class="md-nav__item">
   <a href="#constructor-parameters" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1424,11 +1507,6 @@
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -1543,7 +1621,20 @@
 <p>Always use <code>registry.stop()</code> to cleanly shut down the server and release ports. In blocking scripts, <code>registry.start(background=False)</code> handles <code>KeyboardInterrupt</code> automatically.</p>
 </div>
 <hr />
-<h4 id="constructor-parameters">Constructor Parameters<a class="headerlink" href="#constructor-parameters" title="Permanent link">&para;</a></h4>
+<h2 id="discovery-performance">Discovery Performance<a class="headerlink" href="#discovery-performance" title="Permanent link">&para;</a></h2>
+<p>The Registry is optimized for high-throughput environments where hundreds or thousands of agents may be registered simultaneously.</p>
+<h3 id="secondary-indexing">Secondary Indexing<a class="headerlink" href="#secondary-indexing" title="Permanent link">&para;</a></h3>
+<p>To avoid linear scans ($O(N)$) during discovery, the Registry maintains internal <strong>secondary indexes</strong> for common filter fields:</p>
+<ul>
+<li><strong>Agent Name</strong>: Exact matches are resolved in $O(1)$.</li>
+<li><strong>Agent Role</strong>: Role-based discovery is resolved in $O(1)$.</li>
+<li><strong>Tags</strong>: Filtering by tag is resolved in $O(1)$.</li>
+</ul>
+<p>When multiple filters are applied (e.g., <code>role="worker"</code> AND <code>tags=["finance"]</code>), the Registry performs <strong>set intersections</strong> on these indexes, drastically reducing the search space to $O(K)$ candidates where $K$ is the number of agents matching the filters.</p>
+<h3 id="robust-fallback">Robust Fallback<a class="headerlink" href="#robust-fallback" title="Permanent link">&para;</a></h3>
+<p>While the Registry relies on indexes for speed, it includes a <strong>robust fallback mechanism</strong>. If a discovery query uses non-indexed fields or if the internal indexes are bypassed (e.g., during manual testing), the Registry automatically falls back to a linear scan to ensure no results are missed.</p>
+<hr />
+<h3 id="constructor-parameters">Constructor Parameters<a class="headerlink" href="#constructor-parameters" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>

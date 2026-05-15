@@ -3412,6 +3412,14 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 </tr>
 </tbody>
 </table>
+<div class="admonition info">
+<p class="admonition-title">History Performance</p>
+<p>Protolink's <code>ConversationHistory</code> uses a <strong><code>collections.deque</code></strong> internally. This optimizes two critical hot-paths in agentic workflows:</p>
+<ol>
+<li><strong>System Prompt Updates</strong>: Updating or prepending the system prompt is an <strong>$O(1)$</strong> operation (no list re-allocation).</li>
+<li><strong>History Truncation</strong>: Trimming old messages to fit context windows is significantly faster than standard list slicing.</li>
+</ol>
+</div>
 <h4 id="core-methods">Core Methods<a class="headerlink" href="#core-methods" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
