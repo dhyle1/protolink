@@ -671,6 +671,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage/" class="md-nav__link">
         
   
@@ -1135,6 +1163,34 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v055-2026-05-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [v0.5.5] - 2026-05-16
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[v0.5.5] - 2026-05-16">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-feature-state-api-refactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🐞 NEW Feature - State (API Refactor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v054-2026-05-12" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1585,6 +1641,34 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v055-2026-05-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [v0.5.5] - 2026-05-16
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[v0.5.5] - 2026-05-16">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-feature-state-api-refactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🐞 NEW Feature - State (API Refactor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v054-2026-05-12" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1925,6 +2009,24 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 </div>
 <hr />
 <h2 id="release-notes">Release Notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h2>
+<h3 id="v055-2026-05-16">[v0.5.5] - 2026-05-16<a class="headerlink" href="#v055-2026-05-16" title="Permanent link">&para;</a></h3>
+<h4 id="new-feature-state-api-refactor">🐞 NEW Feature - State (API Refactor)<a class="headerlink" href="#new-feature-state-api-refactor" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>State Management</strong>: Refactored agent state management, specifically around conversation history persistence. The syntax has been simplyfied:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">card</span><span class="o">=</span><span class="n">card</span><span class="p">,</span>
+    <span class="o">...</span>
+    <span class="n">state</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;conversation&quot;</span><span class="p">],</span>  <span class="c1"># Session memory is not reset between tasks</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>NEW: <strong>protolink.state</strong> module. The State class manages:</p>
+<ul>
+<li><strong>Session memory</strong> - Session memory is not reset between tasks</li>
+<li><strong>Conversation history</strong> - Conversation history persistence</li>
+<li><strong>Tool call history</strong> - Tool call history persistence</li>
+<li><strong>Flow state</strong> - Flow state persistence</li>
+</ul>
 <h3 id="v054-2026-05-12">[v0.5.4] - 2026-05-12<a class="headerlink" href="#v054-2026-05-12" title="Permanent link">&para;</a></h3>
 <h4 id="refactored">🐞 Refactored<a class="headerlink" href="#refactored" title="Permanent link">&para;</a></h4>
 <ul>

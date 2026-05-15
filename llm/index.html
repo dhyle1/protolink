@@ -1671,6 +1671,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage/" class="md-nav__link">
         
   
@@ -3375,7 +3403,7 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 <tr>
 <td><code>history</code></td>
 <td><code>ConversationHistory</code></td>
-<td>Tracks conversation messages for multi-turn interactions.</td>
+<td>Tracks conversation messages for multi-turn interactions. Automatically managed by the <a href="../agent/#state-persistence">Agent state system</a> when enabled.</td>
 </tr>
 <tr>
 <td><code>reasoning</code></td>
@@ -3524,7 +3552,7 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;prot
 <li><code>"final"</code>: The task is complete. The content is added to history and returned to the user.</li>
 <li><code>"tool_call"</code>: The LLM wants to execute a tool. The action is added to history, the runtime executes the tool, and feeds the result back.</li>
 <li><code>"agent_call"</code>: The LLM wants to delegate to another agent.</li>
-<li><strong>History Recording</strong>: All turns of the conversation (User input, Assistant reasoning, and Tool results) are automatically committed to the <code>ConversationHistory</code> object, ensuring the agent retains context for the entire multi-turn exchange.</li>
+<li><strong>History Recording</strong>: All turns of the conversation (User input, Assistant reasoning, and Tool results) are automatically committed to the <code>ConversationHistory</code> object. If the agent's <code>state=["conversation"]</code> is enabled, this history is automatically persisted to the <a href="../storage/">Storage</a> backend and resumed in the next session.</li>
 <li><strong>Validation &amp; Error Handling</strong>: </li>
 <li>Malformed JSON or invalid actions raise <code>ValueError</code>.</li>
 <li>Tool execution failures raise <code>RuntimeError</code> but catchable within the loop context if desired (currently propagates).</li>

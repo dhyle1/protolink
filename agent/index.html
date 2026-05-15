@@ -768,6 +768,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage/" class="md-nav__link">
         
   
@@ -1551,6 +1579,12 @@
 <td>Optional storage instance for agent data persistence.</td>
 </tr>
 <tr>
+<td><code>state</code></td>
+<td><code>list[StateMode] ⎪ State ⎪ None</code></td>
+<td><code>None</code></td>
+<td>Optional agent state configuration. Defines which modules (conversation, tools, etc.) should be persistent.</td>
+</tr>
+<tr>
 <td><code>telemetry</code></td>
 <td><code>Telemetry ⎪ None</code></td>
 <td><code>None</code></td>
@@ -1579,12 +1613,6 @@
 <td><code>bool</code></td>
 <td><code>False</code></td>
 <td>If True, overrides the default system prompt completely with the provided <code>system_prompt</code>.</td>
-</tr>
-<tr>
-<td><code>memory</code></td>
-<td><code>MemoryModeType</code></td>
-<td><code>"none"</code></td>
-<td>Conversation memory mode: <code>"none"</code> (stateless) or <code>"session"</code> (persistent across tasks with same <code>session_id</code>).</td>
 </tr>
 <tr>
 <td><code>verbosity</code></td>
@@ -2010,12 +2038,6 @@ Jupyter Notebooks and async frameworks (like FastAPI) already have an active eve
 <td><code>None</code></td>
 <td>Configures the agent's connection to a Protolink registry.</td>
 </tr>
-<tr>
-<td><code>get_context_manager()</code></td>
-<td>—</td>
-<td><code>ContextManager</code></td>
-<td>Returns the context manager for this agent.</td>
-</tr>
 </tbody>
 </table>
 <h2 id="storage-and-persistence">Storage and Persistence<a class="headerlink" href="#storage-and-persistence" title="Permanent link">&para;</a></h2>
@@ -2045,20 +2067,56 @@ Jupyter Notebooks and async frameworks (like FastAPI) already have an active eve
 <span class="n">storage</span> <span class="o">=</span> <span class="n">SQLiteStorage</span><span class="p">(</span><span class="n">db_path</span><span class="o">=</span><span class="s2">&quot;my_agent.db&quot;</span><span class="p">,</span> <span class="n">namespace</span><span class="o">=</span><span class="s2">&quot;main_agent&quot;</span><span class="p">)</span>
 <span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">card</span><span class="o">=</span><span class="n">card</span><span class="p">,</span> <span class="n">storage</span><span class="o">=</span><span class="n">storage</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="session-persistence">Session Persistence<a class="headerlink" href="#session-persistence" title="Permanent link">&para;</a></h2>
-<p>When an agent is initialized with <code>memory="session"</code>, it tracks conversation state across multiple task executions based on the <code>session_id</code>.</p>
+<h2 id="state-persistence">State Persistence<a class="headerlink" href="#state-persistence" title="Permanent link">&para;</a></h2>
+<p>When an agent is initialized with the <code>state</code> parameter, it tracks internal state across multiple task executions based on a <code>session_id</code>.</p>
 <ol>
-<li><strong>Activation</strong>: Set <code>memory="session"</code> in the Agent constructor.</li>
-<li><strong>Identification</strong>: Include a <code>session_id</code> in your task metadata:
+<li>
+<p><strong>Activation</strong>: Pass a list of state modules to the <code>Agent</code> constructor.
+   <div class="highlight"><pre><span></span><code><span class="c1"># Enable conversation history and tool state persistence</span>
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">card</span><span class="o">=</span><span class="n">card</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;conversation&quot;</span><span class="p">,</span> <span class="s2">&quot;tools&quot;</span><span class="p">])</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Identification</strong>: Include a <code>session_id</code> in your task metadata. This ID is used to partition the state in the storage.
    <div class="highlight"><pre><span></span><code><span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">Message</span><span class="o">.</span><span class="n">user</span><span class="p">(</span><span class="s2">&quot;My name is Alice&quot;</span><span class="p">))</span>
 <span class="n">task</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;session_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;user_123&quot;</span>
 <span class="k">await</span> <span class="n">agent</span><span class="o">.</span><span class="n">execute_task</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
-</code></pre></div></li>
-<li><strong>Resumption</strong>: Subsequent tasks with the same <code>session_id</code> will automatically load the previous conversation history into the LLM context.</li>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Resumption</strong>: Subsequent tasks with the same <code>session_id</code> will automatically load the previous state (e.g., conversation history) into the execution context.</p>
+</li>
 </ol>
+<h3 id="supported-state-modules">Supported State Modules<a class="headerlink" href="#supported-state-modules" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>conversation</code></td>
+<td>Persists conversation history between the user and the agent.</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>Persists tool-specific state across sessions.</td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td>Persists task-related metadata and status.</td>
+</tr>
+<tr>
+<td><code>flow</code></td>
+<td>Persists flow state across runs.</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition tip">
 <p class="admonition-title">Session IDs</p>
-<p>When using direct invocation methods like <code>invoke()</code> or <code>invoke_sync()</code>, a default <code>session_id</code> of <code>"invocation_session_id"</code> is used if none is provided. This ensures that sequential calls to the same agent instance share history by default when <code>memory="session"</code> is enabled.</p>
+<p>When using direct invocation methods like <code>invoke()</code> or <code>invoke_sync()</code>, a default <code>session_id</code> of <code>"invocation_session_id"</code> is used if none is provided. This ensures that sequential calls to the same agent instance share history by default when <code>state=["conversation"]</code> is enabled.</p>
 <p>If no <code>session_id</code> is provided in the task metadata (for non-invoke calls), the agent falls back to using the <code>task.id</code>, effectively making that specific task stateless unless further responses are sent to it.</p>
 </div>
 <h2 id="chat-gateway">Chat Gateway<a class="headerlink" href="#chat-gateway" title="Permanent link">&para;</a></h2>
@@ -2082,15 +2140,6 @@ Jupyter Notebooks and async frameworks (like FastAPI) already have an active eve
 
 <span class="n">agent</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 <span class="c1"># Chat UI is now available at http://localhost:8000/chat</span>
-</code></pre></div>
-<h3 id="session-memory">Session Memory<a class="headerlink" href="#session-memory" title="Permanent link">&para;</a></h3>
-<p>The chat UI generates a unique <code>session_id</code> per browser tab. When combined with <code>memory="session"</code>, conversations persist across messages within the same tab:</p>
-<div class="highlight"><pre><span></span><code><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
-    <span class="n">card</span><span class="o">=</span><span class="n">card</span><span class="p">,</span>
-    <span class="n">transport</span><span class="o">=</span><span class="s2">&quot;http&quot;</span><span class="p">,</span>
-    <span class="n">llm</span><span class="o">=</span><span class="n">OpenAILLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o&quot;</span><span class="p">),</span>
-    <span class="n">memory</span><span class="o">=</span><span class="s2">&quot;session&quot;</span><span class="p">,</span>  <span class="c1"># Enables cross-message memory in chat</span>
-<span class="p">)</span>
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Chat vs Status</p>
