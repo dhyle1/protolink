@@ -1775,10 +1775,22 @@ Jupyter Notebooks and async frameworks (like FastAPI) already have an active eve
 <td><strong>Async.</strong> Convenience method for direct agent invocation. Supports <code>infer</code> and <code>tool_call</code>. Accepts an optional <code>session_id</code> for memory.</td>
 </tr>
 <tr>
-<td><code>invoke_sync()</code></td>
+<td><code>sync.invoke()</code></td>
 <td><code>message, part_type="infer", tool_name=None, tool_args=None, session_id="invocation_session_id"</code></td>
 <td><code>str</code></td>
 <td>Synchronous version of <code>invoke()</code>. Useful for testing and simple scripts.</td>
+</tr>
+<tr>
+<td><code>sync.discover_agents()</code></td>
+<td><code>filter_by: dict ⎪ None = None</code></td>
+<td><code>list[AgentCard]</code></td>
+<td>Synchronous version of <code>discover_agents()</code>.</td>
+</tr>
+<tr>
+<td><code>sync.call_agent()</code></td>
+<td><code>agent_url: str</code>, <code>task: Task</code></td>
+<td><code>Task</code></td>
+<td>Synchronous version of <code>call_agent()</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1820,9 +1832,36 @@ Jupyter Notebooks and async frameworks (like FastAPI) already have an active eve
                                     ↓
                            Result returned to LLM
                                     ↓
-                           LLM produces final response
+                            LLM produces final response
 </code></pre></div>
 </div>
+<h3 id="controlling-agent-delegation">Controlling Agent Delegation<a class="headerlink" href="#controlling-agent-delegation" title="Permanent link">&para;</a></h3>
+<p>By default, any agent with an LLM can dynamically delegate work to other agents discovered via the registry. However, you can explicitly disable or control delegation using the agent's <strong>Capabilities</strong>:</p>
+<ul>
+<li><strong><code>delegation</code></strong>: A boolean flag (defaulting to <code>True</code>) indicating whether the agent is allowed to delegate tasks to other agents.</li>
+<li><strong><code>has_llm</code></strong>: A boolean flag (defaulting to <code>False</code>) showing whether the agent has an LLM as a core component.</li>
+</ul>
+<h4 id="disabling-delegation">Disabling Delegation<a class="headerlink" href="#disabling-delegation" title="Permanent link">&para;</a></h4>
+<p>If you set <code>"delegation": False</code> within the agent's card capabilities:
+1. The agent will <strong>not</strong> query the registry to discover other agents.
+2. The agent's prompt builder will <strong>not</strong> inject other agents' definitions or descriptions into the LLM system instructions.
+3. The inference engine's <code>agent_callback</code> is set to <code>None</code>, completely preventing any remote task delegation loops.</p>
+<h4 id="configuration-example">Configuration Example<a class="headerlink" href="#configuration-example" title="Permanent link">&para;</a></h4>
+<p>To disable delegation, simply define it in your <code>AgentCard</code> capabilities dictionary:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
+
+<span class="n">writer</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">card</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;writer&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;http://localhost:8051&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Writes drafts and decides routes.&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;capabilities&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;delegation&quot;</span><span class="p">:</span> <span class="kc">False</span>  <span class="c1"># Disables A2A delegation completely</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="n">llm</span><span class="o">=</span><span class="n">llm</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 <h3 id="communication-methods">Communication Methods<a class="headerlink" href="#communication-methods" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1848,6 +1887,69 @@ Jupyter Notebooks and async frameworks (like FastAPI) already have an active eve
 </tr>
 </tbody>
 </table>
+<h2 id="synchronous-api-syncagent">Synchronous API (<code>SyncAgent</code>)<a class="headerlink" href="#synchronous-api-syncagent" title="Permanent link">&para;</a></h2>
+<p>Protolink is built on an asynchronous foundation using <code>asyncio</code>, which is essential for handling concurrent agent interactions and streaming responses. However, many development workflows—such as data science notebooks, CLI tools, and simple automation scripts—benefit from a straightforward, blocking API.</p>
+<p>The <code>Agent</code> class provides a <code>.sync</code> property, which is an instance of <code>SyncAgent</code>. This class acts as a thin, synchronous wrapper around the agent's core async methods.</p>
+<h3 id="why-use-the-sync-api">Why Use the Sync API?<a class="headerlink" href="#why-use-the-sync-api" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Reduced Boilerplate</strong>: Eliminates the need for <code>async/await</code> and event loop management in scripts.</li>
+<li><strong>Environment Compatibility</strong>: Works seamlessly in standard Python environments and legacy codebases that are not yet async-ready.</li>
+<li><strong>Prototyping</strong>: Allows for faster iteration when building simple "input-output" agent flows.</li>
+</ol>
+<h3 id="how-it-works-internally">How it Works Internally<a class="headerlink" href="#how-it-works-internally" title="Permanent link">&para;</a></h3>
+<p>The <code>SyncAgent</code> class does not re-implement any logic. Instead, it delegates calls to the agent's async methods using <code>asyncio.run()</code>. This ensures that all behavior—including tool execution, state management, and LLM orchestration—remains identical across both APIs.</p>
+<div class="admonition warning">
+<p class="admonition-title">Event Loop Conflict</p>
+<p>The synchronous API is <strong>not thread-safe</strong> if called from within an active event loop (e.g., inside a FastAPI endpoint or an async function). Doing so will raise a <code>RuntimeError</code>. For async applications, always use the standard <code>await agent.invoke()</code> methods.</p>
+</div>
+<h3 id="key-sync-methods">Key Sync Methods<a class="headerlink" href="#key-sync-methods" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Parameters</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent.sync.invoke()</code></td>
+<td><code>message, part_type, ...</code></td>
+<td><code>str</code></td>
+<td>Blocking version of <code>invoke()</code>. Processes a message and returns the text result.</td>
+</tr>
+<tr>
+<td><code>agent.sync.discover_agents()</code></td>
+<td><code>filter_by</code></td>
+<td><code>list[AgentCard]</code></td>
+<td>Blocking version of <code>discover_agents()</code>. Fetches agents from the registry.</td>
+</tr>
+<tr>
+<td><code>agent.sync.call_agent()</code></td>
+<td><code>agent_url, task</code></td>
+<td><code>Task</code></td>
+<td>Blocking version of <code>call_agent()</code>. Sends a task to a remote agent.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="usage-example">Usage Example<a class="headerlink" href="#usage-example" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
+
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">card</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;my-agent&quot;</span><span class="p">,</span> <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;local://agent&quot;</span><span class="p">},</span> <span class="n">transport</span><span class="o">=</span><span class="s2">&quot;runtime&quot;</span><span class="p">)</span>
+
+<span class="c1"># Use the .sync property for blocking calls</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">sync</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="s2">&quot;Hello, agent!&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Agent said: </span><span class="si">{</span><span class="n">response</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Discovering other agents synchronously</span>
+<span class="n">discovered</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">sync</span><span class="o">.</span><span class="n">discover_agents</span><span class="p">(</span><span class="n">filter_by</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;weather-agent&quot;</span><span class="p">})</span>
+<span class="k">if</span> <span class="n">discovered</span><span class="p">:</span>
+    <span class="n">target_url</span> <span class="o">=</span> <span class="n">discovered</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">url</span>
+    <span class="c1"># Call agent synchronously</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">create_infer</span><span class="p">(</span><span class="s2">&quot;What is the temperature?&quot;</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">sync</span><span class="o">.</span><span class="n">call_agent</span><span class="p">(</span><span class="n">target_url</span><span class="p">,</span> <span class="n">task</span><span class="p">)</span>
+</code></pre></div>
 <h2 id="skills-management">Skills Management<a class="headerlink" href="#skills-management" title="Permanent link">&para;</a></h2>
 <p>Skills represent the capabilities that an agent can perform. Skills are stored in the <code>AgentCard</code> and can be automatically detected or added.</p>
 <h3 id="skills-modes">Skills Modes<a class="headerlink" href="#skills-modes" title="Permanent link">&para;</a></h3>
@@ -2038,6 +2140,12 @@ Jupyter Notebooks and async frameworks (like FastAPI) already have an active eve
 <td><code>None</code></td>
 <td>Configures the agent's connection to a Protolink registry.</td>
 </tr>
+<tr>
+<td><code>sync</code> (property)</td>
+<td>—</td>
+<td><code>SyncAgent</code></td>
+<td>Returns a synchronous wrapper around the agent for blocking operations.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="storage-and-persistence">Storage and Persistence<a class="headerlink" href="#storage-and-persistence" title="Permanent link">&para;</a></h2>
@@ -2116,7 +2224,7 @@ Jupyter Notebooks and async frameworks (like FastAPI) already have an active eve
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Session IDs</p>
-<p>When using direct invocation methods like <code>invoke()</code> or <code>invoke_sync()</code>, a default <code>session_id</code> of <code>"invocation_session_id"</code> is used if none is provided. This ensures that sequential calls to the same agent instance share history by default when <code>state=["conversation"]</code> is enabled.</p>
+<p>When using direct invocation methods like <code>invoke()</code> or <code>sync.invoke()</code>, a default <code>session_id</code> of <code>"invocation_session_id"</code> is used if none is provided. This ensures that sequential calls to the same agent instance share history by default when <code>state=["conversation"]</code> is enabled.</p>
 <p>If no <code>session_id</code> is provided in the task metadata (for non-invoke calls), the agent falls back to using the <code>task.id</code>, effectively making that specific task stateless unless further responses are sent to it.</p>
 </div>
 <h2 id="chat-gateway">Chat Gateway<a class="headerlink" href="#chat-gateway" title="Permanent link">&para;</a></h2>

@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#changelog" class="md-skip">
+        <a href="#release-notes" class="md-skip">
           Skip to content
         </a>
       
@@ -1097,8 +1097,6 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-        
-      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -1141,8 +1139,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1160,6 +1156,34 @@
   </a>
   
     <nav class="md-nav" aria-label="Release Notes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v056-2026-05-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [v0.5.6] - 2026-05-17
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flows-refactor-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flows Refactor &amp; Upgrade
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Flows Refactor &amp; Upgrade">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1469,12 +1493,7 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
+          <li class="md-nav__item">
   <a href="#roadmap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1494,6 +1513,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -1619,8 +1643,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1638,6 +1660,34 @@
   </a>
   
     <nav class="md-nav" aria-label="Release Notes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v056-2026-05-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [v0.5.6] - 2026-05-17
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flows-refactor-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flows Refactor &amp; Upgrade
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Flows Refactor &amp; Upgrade">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1947,12 +1997,7 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
+          <li class="md-nav__item">
   <a href="#roadmap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1972,6 +2017,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2000,7 +2050,7 @@
   
 
 
-<h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<p># Changelog</p>
 <div class="admonition info">
 <p class="admonition-title">About this Changelog</p>
 <p>All notable changes to the <strong>Protolink</strong> project will be documented in this file.</p>
@@ -2009,6 +2059,29 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 </div>
 <hr />
 <h2 id="release-notes">Release Notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h2>
+<h3 id="v056-2026-05-17">[v0.5.6] - 2026-05-17<a class="headerlink" href="#v056-2026-05-17" title="Permanent link">&para;</a></h3>
+<h1 id="flows-refactor-upgrade">Flows Refactor &amp; Upgrade<a class="headerlink" href="#flows-refactor-upgrade" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Semantic Context Injection</strong>: Flows dynamically build instruction prompts based on their downstream topology. This prompt is injected into the <code>task.flow_state["prompt"]</code> for executing agents to utilize seamlessly. This way agents are aware of their downstream context and can format their output accordingly.</li>
+<li>Correct <strong>Task</strong> management. Added flow_state to Task, so that we provide additional context to the agents.</li>
+<li><strong>NEW Flow Examples</strong> for each Use case (Graph, Pipeline, Parallel, Router).</li>
+<li>Removed <strong>Structured Agent</strong></li>
+<li>Better <strong>State</strong> Management</li>
+<li><strong>Flow Sync</strong> Module</li>
+</ul>
+<p><strong>More:</strong></p>
+<ul>
+<li><strong>HUGE BUG fix</strong>: Agent URL received from registry was wrong most of the time.</li>
+<li><strong>Agent Sync</strong> Module</li>
+<li><strong>LLM Sync</strong> Module</li>
+<li><strong>Added GuardRails</strong>:<ul>
+<li>Added context for Agent ID and prevent agent from calling himself.</li>
+<li>Removed self from fetched agents.</li>
+</ul>
+</li>
+<li><strong>Agent Discovery TTL</strong></li>
+<li><strong>Mock LLM</strong> for testing</li>
+</ul>
 <h3 id="v055-2026-05-16">[v0.5.5] - 2026-05-16<a class="headerlink" href="#v055-2026-05-16" title="Permanent link">&para;</a></h3>
 <h4 id="new-feature-state-api-refactor">🐞 NEW Feature - State (API Refactor)<a class="headerlink" href="#new-feature-state-api-refactor" title="Permanent link">&para;</a></h4>
 <ul>

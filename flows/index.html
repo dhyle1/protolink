@@ -591,10 +591,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#execution-modes-manual-vs-autonomous" class="md-nav__link">
+  <a href="#execution" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚙️ Execution Modes: Manual vs. Autonomous
+        ⚙️ Execution
       
     </span>
   </a>
@@ -659,17 +659,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#encapsulating-within-a-structuredagent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🏛️ Encapsulating within a StructuredAgent
-      
-    </span>
-  </a>
   
 </li>
       
@@ -1416,10 +1405,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#execution-modes-manual-vs-autonomous" class="md-nav__link">
+  <a href="#execution" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚙️ Execution Modes: Manual vs. Autonomous
+        ⚙️ Execution
       
     </span>
   </a>
@@ -1487,17 +1476,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#encapsulating-within-a-structuredagent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🏛️ Encapsulating within a StructuredAgent
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1531,10 +1509,10 @@
 <p><strong>Wait, what actually happens to the Task?</strong></p>
 <p>In Protolink, a <code>Flow</code> expects a <code>Task</code> and returns a <code>Task</code>. A Task is essentially a container holding a history of interactions (Messages and Artifacts). When a Flow executes:</p>
 <ol>
-<li>It sends the <code>Task</code> to the first Agent.</li>
-<li>That Agent performs its logic (maybe running tools or inferring) and appends a new <code>Artifact</code> containing its output to the <code>Task</code>.</li>
-<li>The Flow retrieves the updated <code>Task</code> and passes it to the next Agent in the sequence. </li>
-<li>This continues until the flow finishes, returning a highly-enriched <code>Task</code> full of intermediate artifacts.</li>
+<li><strong>Semantic Context Injection</strong>: The Flow orchestrator evaluates the <em>next step</em> in the topology. It pre-builds a context-aware system prompt (e.g., "Your output goes to the Editor") and attaches it to the <code>Task</code>'s <code>flow_state</code>.</li>
+<li><strong>Execution</strong>: It sends the <code>Task</code> to the current Agent.</li>
+<li><strong>Context-Aware Inference</strong>: The Agent automatically injects the <code>flow_state</code> prompt into its LLM, ensuring it formats its output perfectly for the downstream receiver. It then performs its logic and appends an <code>Artifact</code> to the <code>Task</code>.</li>
+<li><strong>Traversal</strong>: The Flow retrieves the updated <code>Task</code> and passes it to the next Agent. This continues until the flow finishes, returning a highly-enriched <code>Task</code> full of intermediate artifacts.</li>
 </ol>
 <h3 id="deep-composability-nesting">🧱 Deep Composability &amp; Nesting<a class="headerlink" href="#deep-composability-nesting" title="Permanent link">&para;</a></h3>
 <p>Protolink Flows are now <strong>fully recursive</strong>. This means a step in a <code>Pipeline</code> can be another entirely self-contained <code>Parallel</code> flow, or a <code>Graph</code> node can be a <code>Pipeline</code>.</p>
@@ -1551,23 +1529,9 @@
 *   <strong>Flow Instance</strong>: Seamlessly propagates execution into a nested sub-flow.</p>
 </div>
 <hr />
-<h2 id="execution-modes-manual-vs-autonomous">⚙️ Execution Modes: Manual vs. Autonomous<a class="headerlink" href="#execution-modes-manual-vs-autonomous" title="Permanent link">&para;</a></h2>
-<p>One of the most important concepts to understand is <strong>how</strong> a flow actually runs. Protolink provides two distinct ways to execute your flows:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Manual / Script-Based</label><label for="__tabbed_1_2">Autonomous (The StructuredAgent)</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
+<h2 id="execution">⚙️ Execution<a class="headerlink" href="#execution" title="Permanent link">&para;</a></h2>
 <p>You can define a Flow and run it programmatically in your Python script using its <code>.execute(task)</code> method. In this mode, the flow runs exactly once to completion and then your script continues.</p>
-<p>This is great for one-off tasks, background jobs, or testing.</p>
-</div>
-<div class="tabbed-block">
-<p>If you want your flow to act as an autonomous entity continuously listening for tasks on a network, you simply pass it to a <code>StructuredAgent</code>.</p>
-<div class="admonition tip">
-<p class="admonition-title">The Power of StructuredAgent</p>
-<p>A <code>StructuredAgent</code> is a built-in Protolink Agent that runs a <code>Flow</code> behind the scenes. This is extremely powerful because it packages an entire complex pipeline into a compliant A2A node! From the outside, other agents or clients don't even know it's a flow—they interact with the <code>StructuredAgent</code> exactly like any other agent.</p>
-</div>
-</div>
-</div>
-</div>
+<p>This is great for one-off tasks, background jobs, testing, or embedding a structured pipeline inside your own custom Agent classes.</p>
 <hr />
 <h2 id="core-flow-patterns">🧩 Core Flow Patterns<a class="headerlink" href="#core-flow-patterns" title="Permanent link">&para;</a></h2>
 <p>All flows can optionally be instantiated with a <code>Registry</code> or <code>RegistryClient</code> so they can discover agents dynamically by their registered name instead of explicitly hardcoded URLs.</p>
@@ -1585,6 +1549,10 @@
 <h3 id="2-parallel-execution">2. Parallel Execution<a class="headerlink" href="#2-parallel-execution" title="Permanent link">&para;</a></h3>
 <p>If multiple agents can act independently on the same task without needing each other's output, you can execute them concurrently. Their resulting parts are appended to the task outcome simultaneously.</p>
 <div class="admonition important">
+<p class="admonition-title">Semantic Fan-Out Context</p>
+<p>When a preceding agent passes its output to a <code>Parallel</code> flow, Protolink's Semantic Context Injection automatically informs the agent that it is broadcasting to a committee of concurrent receivers. The agent is fed the <code>AgentCards</code> for all parallel branches, allowing it to formulate a single comprehensive response optimized for <em>all</em> downstream consumers!</p>
+</div>
+<div class="admonition info">
 <p class="admonition-title">Safe Fan-in</p>
 <p>Parallel execution uses <strong>ID-based merging</strong>. This ensures that the unified task only includes strictly new messages and artifacts from each branch, preventing duplicates even in complex nested structures.</p>
 </div>
@@ -1603,26 +1571,26 @@
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- </span><span class="si">{</span><span class="n">art</span><span class="o">.</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">content</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="3-conditional-routing">3. Conditional Routing<a class="headerlink" href="#3-conditional-routing" title="Permanent link">&para;</a></h3>
-<p>A <code>Router</code> allows conditional branching. Based on a user-defined evaluator function you provide, the task is forwarded to a specific mapped agent.</p>
+<p>A <code>Router</code> allows conditional branching based on <strong>LLM decision-making</strong>. Instead of hardcoding unpredictable Python <code>if/else</code> statements, the Router injects your <code>routing_prompt</code> into the <em>preceding agent</em>, empowering the LLM itself to choose the correct path.</p>
+<p>The preceding agent evaluates its own task context and appends a structured tag (e.g., <code>[ROUTE: quality]</code>) to its final response. The Router safely extracts this tag, cleans the payload, and deterministically forwards the task to the chosen route.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.flows</span><span class="w"> </span><span class="kn">import</span> <span class="n">Router</span>
-
-<span class="c1"># Evaluator returns the string key mapped to the next agent</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">route_condition</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="n">Task</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="n">content</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">get_last_part_content</span><span class="p">()</span>
-    <span class="k">return</span> <span class="s2">&quot;needs_edit&quot;</span> <span class="k">if</span> <span class="s2">&quot;bad&quot;</span> <span class="ow">in</span> <span class="n">content</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">else</span> <span class="s2">&quot;good_to_go&quot;</span>
 
 <span class="n">router</span> <span class="o">=</span> <span class="n">Router</span><span class="p">(</span>
     <span class="n">routes</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;needs_edit&quot;</span><span class="p">:</span> <span class="s2">&quot;editor&quot;</span><span class="p">,</span> 
-        <span class="s2">&quot;good_to_go&quot;</span><span class="p">:</span> <span class="s2">&quot;quality&quot;</span>
+        <span class="s2">&quot;editor&quot;</span><span class="p">:</span> <span class="s2">&quot;editor&quot;</span><span class="p">,</span> 
+        <span class="s2">&quot;quality&quot;</span><span class="p">:</span> <span class="s2">&quot;quality&quot;</span>
     <span class="p">},</span> 
-    <span class="n">condition_fn</span><span class="o">=</span><span class="n">route_condition</span><span class="p">,</span> 
+    <span class="n">routing_prompt</span><span class="o">=</span><span class="s2">&quot;If the text is poorly written, route to &#39;editor&#39;. If it is perfect, route to &#39;quality&#39;.&quot;</span><span class="p">,</span> 
     <span class="n">registry</span><span class="o">=</span><span class="n">registry</span>
 <span class="p">)</span>
 
-<span class="c1"># This will route uniquely to the &#39;editor&#39; agent based on evaluating the text</span>
-<span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">Message</span><span class="o">.</span><span class="n">user</span><span class="p">(</span><span class="s2">&quot;This is really bad.&quot;</span><span class="p">))</span>
-<span class="k">await</span> <span class="n">router</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">task</span><span class="p">)</span> 
+<span class="c1"># Place the router in a Pipeline:</span>
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">registry</span><span class="o">=</span><span class="n">registry</span><span class="p">)</span>
+<span class="n">pipeline</span><span class="o">.</span><span class="n">add_step</span><span class="p">(</span><span class="s2">&quot;writer&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">add_step</span><span class="p">(</span><span class="n">router</span><span class="p">)</span>
+
+<span class="c1"># The &#39;writer&#39; agent will automatically receive the routing instructions and choose the path!</span>
+<span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">Message</span><span class="o">.</span><span class="n">user</span><span class="p">(</span><span class="s2">&quot;Write a very short poem.&quot;</span><span class="p">))</span>
+<span class="k">await</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">task</span><span class="p">)</span> 
 </code></pre></div>
 <h3 id="4-graph-flows-state-machines">4. Graph Flows (State Machines)<a class="headerlink" href="#4-graph-flows-state-machines" title="Permanent link">&para;</a></h3>
 <p>For creating highly complex deterministic workflows with loops, complex conditional branching, and a state-machine architecture, you can use the <code>Graph</code> flow.</p>
@@ -1650,32 +1618,6 @@
 
 <span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;final&quot;</span><span class="p">,</span> <span class="s2">&quot;__END__&quot;</span><span class="p">)</span>
 <span class="n">graph</span><span class="o">.</span><span class="n">set_entry_point</span><span class="p">(</span><span class="s2">&quot;entry&quot;</span><span class="p">)</span>
-</code></pre></div>
-<hr />
-<h2 id="encapsulating-within-a-structuredagent">🏛️ Encapsulating within a StructuredAgent<a class="headerlink" href="#encapsulating-within-a-structuredagent" title="Permanent link">&para;</a></h2>
-<p>As mentioned earlier, you can take any of the flows defined above (even the highly complex <code>Graph</code> state machine) and wrap them directly into a <code>StructuredAgent</code>.</p>
-<div class="admonition info">
-<p class="admonition-title">Seamless Interoperability</p>
-<p>Once wrapped, your workflow is exposed as a single Agent endpoint. Other components in your system can offload work to this massive pipeline by just sending it a standard Protolink Task!</p>
-</div>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents.builtins</span><span class="w"> </span><span class="kn">import</span> <span class="n">StructuredAgent</span>
-
-<span class="c1"># Wrap the Graph state machine inside an autonomous Agent!</span>
-<span class="n">structured_agent</span> <span class="o">=</span> <span class="n">StructuredAgent</span><span class="p">(</span>
-    <span class="n">card</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;graph_agent&quot;</span><span class="p">,</span> <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;http://localhost:8035&quot;</span><span class="p">},</span>
-    <span class="n">flow</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span> <span class="c1"># Pass any Flow (Pipeline, Parallel, Graph, Router, etc)</span>
-    <span class="n">transport</span><span class="o">=</span><span class="s2">&quot;http&quot;</span><span class="p">,</span>
-    <span class="n">registry</span><span class="o">=</span><span class="s2">&quot;http&quot;</span><span class="p">,</span>
-    <span class="n">registry_url</span><span class="o">=</span><span class="s2">&quot;http://localhost:9030&quot;</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># Start listening on the network</span>
-<span class="n">structured_agent</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-
-<span class="c1"># Now other agents or clients seamlessly interact with the flow:</span>
-<span class="n">client</span> <span class="o">=</span> <span class="n">AgentClient</span><span class="p">(</span><span class="n">transport</span><span class="o">=</span><span class="s2">&quot;http&quot;</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://localhost:8036&quot;</span><span class="p">)</span>
-<span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">Message</span><span class="o">.</span><span class="n">user</span><span class="p">(</span><span class="s2">&quot;Write a blog post about Protolink.&quot;</span><span class="p">))</span>
-<span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">send_task</span><span class="p">(</span><span class="s2">&quot;http://localhost:8035&quot;</span><span class="p">,</span> <span class="n">task</span><span class="p">)</span>
 </code></pre></div>
 
 

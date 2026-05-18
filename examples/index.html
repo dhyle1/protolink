@@ -1165,6 +1165,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#structured_flows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔄 structured_flows/
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1703,6 +1714,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#structured_flows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔄 structured_flows/
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1804,7 +1826,7 @@
 <ul>
 <li>Demonstrates simplified agent creation using dictionary-based <code>AgentCard</code></li>
 <li>Shows how to add native tools using the <code>@agent.tool</code> decorator with automatic schema inference</li>
-<li>Demonstrates direct agent invocation using convenience methods: <code>invoke()</code> and <code>invoke_sync()</code></li>
+<li>Demonstrates direct agent invocation using convenience methods: <code>invoke()</code> and <code>sync.invoke()</code></li>
 <li>Includes optional LLM integration for reasoning and inference</li>
 <li>Uses <code>runtime</code> transport for in-memory execution (no network dependencies)</li>
 </ul>
@@ -1812,7 +1834,7 @@
 <p><strong>Purpose</strong>: Conversation memory and persistence across tasks</p>
 <ul>
 <li>Demonstrates the difference between stateless agents (<code>state=None</code>) and persistent agents (<code>state=["conversation"]</code>)</li>
-<li>Shows how <code>invoke_sync()</code> handles session history automatically using a default <code>session_id</code></li>
+<li>Shows how <code>sync.invoke()</code> handles session history automatically using a default <code>session_id</code></li>
 <li>Demonstrates history persistence across sequential calls to the same agent instance</li>
 <li>Useful for building conversational bots and multi-turn interaction assistants</li>
 </ul>
@@ -1861,6 +1883,14 @@
 <li>Demonstrates both request/response and streaming task patterns</li>
 <li>Shows registry discovery over WebSockets</li>
 <li>Real-time progress updates via WebSocket events</li>
+</ul>
+<h3 id="structured_flows">🔄 <a href="https://github.com/nMaroulis/protolink/tree/main/examples/structured_flows"><code>structured_flows/</code></a><a class="headerlink" href="#structured_flows" title="Permanent link">&para;</a></h3>
+<p><strong>Purpose</strong>: Advanced flow orchestration patterns</p>
+<ul>
+<li>Demonstrates Graph flow for complex state machine topologies with cyclic loops</li>
+<li>Shows conditional branching and multi-step review workflows</li>
+<li>Examples include sequential processing, parallel execution, and dynamic routing</li>
+<li>Illustrates integration of multiple agents in structured flow patterns</li>
 </ul>
 
 

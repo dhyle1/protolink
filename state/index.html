@@ -1857,7 +1857,7 @@
 <h3 id="default-behavior">Default Behavior<a class="headerlink" href="#default-behavior" title="Permanent link">&para;</a></h3>
 <p>If no <code>session_id</code> is provided:</p>
 <ol>
-<li><strong><code>invoke()</code> / <code>invoke_sync()</code></strong>: These methods use a default ID (<code>"invocation_session_id"</code>), ensuring that sequential calls to the same agent instance share history by default.</li>
+<li><strong><code>invoke()</code> / <code>sync.invoke()</code></strong>: These methods use a default ID (<code>"invocation_session_id"</code>), ensuring that sequential calls to the same agent instance share history by default.</li>
 <li><strong>External Tasks</strong>: The agent falls back to using the <code>task.id</code>. This effectively makes the task stateless across different task IDs, but persistent if the <em>same task</em> is updated and re-processed.</li>
 </ol>
 <hr />

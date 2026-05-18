@@ -3835,6 +3835,13 @@ Subclasses like <code>OpenAILLM</code> or <code>AnthropicLLM</code> override thi
 </ul>
 </li>
 <li>
+<p><strong>Semantic Context Injection</strong>:</p>
+<ul>
+<li>Injected automatically when the Agent is executing inside a Flow (<code>Pipeline</code>, <code>Router</code>, <code>Graph</code>).</li>
+<li>Provides downstream topology awareness, dynamically commanding the LLM to format its output for the specific agent(s) receiving its output next.</li>
+</ul>
+</li>
+<li>
 <p><strong>User Instructions</strong>:</p>
 <ul>
 <li>Your specific customization (e.g., "You are a coding assistant").</li>

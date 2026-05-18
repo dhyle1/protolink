@@ -1670,11 +1670,16 @@
 <td><code>str ⎪ None</code></td>
 <td>Base URL when using a transport type string</td>
 </tr>
+<tr>
+<td><code>timeout</code></td>
+<td><code>int</code></td>
+<td>Timeout in seconds for the request (default: 300)</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Examples:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Using transport type string</span>
-<span class="n">client</span> <span class="o">=</span> <span class="n">AgentClient</span><span class="p">(</span><span class="n">transport</span><span class="o">=</span><span class="s2">&quot;http&quot;</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://localhost:8000&quot;</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">AgentClient</span><span class="p">(</span><span class="n">transport</span><span class="o">=</span><span class="s2">&quot;http&quot;</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://localhost:8000&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
 
 <span class="c1"># Using an existing transport instance</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">protolink.transport</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPTransport</span>
