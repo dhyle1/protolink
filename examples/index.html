@@ -811,6 +811,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../types/" class="md-nav__link">
         
   
@@ -1104,6 +1132,17 @@
     <span class="md-ellipsis">
       
         🌐 http_agents.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authenticationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔒 authentication.py
       
     </span>
   </a>
@@ -1660,6 +1699,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#authenticationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔒 authentication.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#llmspy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1845,6 +1895,15 @@
 <li>Tests client functions: <code>get_agent_card</code>, <code>send_message_to</code>, <code>call_agent</code></li>
 <li>Shows how to set up multiple agents on different ports</li>
 <li>Includes comprehensive error handling and cleanup</li>
+</ul>
+<h3 id="authenticationpy">🔒 <a href="https://github.com/nMaroulis/protolink/blob/main/examples/authentication.py"><code>authentication.py</code></a><a class="headerlink" href="#authenticationpy" title="Permanent link">&para;</a></h3>
+<p><strong>Purpose</strong>: Authentication, credentials propagation, and security verification</p>
+<ul>
+<li>Demonstrates API Key, Basic, and Bearer (JWT) token authentication providers</li>
+<li>Covers server-side route authentication (returning <code>401 Unauthorized</code> for failed requests)</li>
+<li>Covers client-side lazy authentication (automatic signature/credential injection on outgoing requests)</li>
+<li>Verifies both HTTP (Starlette and FastAPI backends) and WebSocket handshake verification</li>
+<li>Demonstrates success and failure scenarios for both transports</li>
 </ul>
 <h3 id="llmspy">🤖 <a href="https://github.com/nMaroulis/protolink/blob/main/examples/llms.py"><code>llms.py</code></a><a class="headerlink" href="#llmspy" title="Permanent link">&para;</a></h3>
 <p><strong>Purpose</strong>: LLM backend integration and testing
