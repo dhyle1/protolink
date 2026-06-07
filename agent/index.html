@@ -2293,6 +2293,40 @@ Jupyter Notebooks and async frameworks (like FastAPI) already have an active eve
 <p class="admonition-title">Chat vs Status</p>
 <p>The <code>/status</code> page shows the agent's operational health and metadata. The <code>/chat</code> page provides an interactive conversation interface. Both are served automatically when the agent starts.</p>
 </div>
+<h2 id="yaml-import-and-export">YAML Import and Export<a class="headerlink" href="#yaml-import-and-export" title="Permanent link">&para;</a></h2>
+<p>Protolink supports exporting an agent's configuration (identity card, capabilities, transport, LLM, security/authenticator, and registered tools) to a YAML file, and importing it back to reconstruct a functional <code>Agent</code> instance.</p>
+<h3 id="exporting-an-agent">Exporting an Agent<a class="headerlink" href="#exporting-an-agent" title="Permanent link">&para;</a></h3>
+<p>To serialize and export an agent's configuration:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Export to a YAML file</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">to_yaml</span><span class="p">(</span><span class="s2">&quot;agent_config.yaml&quot;</span><span class="p">)</span>
+
+<span class="c1"># Get configuration as a YAML string</span>
+<span class="n">yaml_str</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">to_yaml_string</span><span class="p">()</span>
+
+<span class="c1"># Get configuration as a dictionary</span>
+<span class="n">config_dict</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="importing-an-agent">Importing an Agent<a class="headerlink" href="#importing-an-agent" title="Permanent link">&para;</a></h3>
+<p>To load and reconstruct an agent from a serialized configuration:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">protolink.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
+
+<span class="c1"># Reconstruct from a YAML file</span>
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">&quot;agent_config.yaml&quot;</span><span class="p">)</span>
+
+<span class="c1"># Reconstruct from a YAML string</span>
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="o">.</span><span class="n">from_yaml_string</span><span class="p">(</span><span class="n">yaml_str</span><span class="p">)</span>
+
+<span class="c1"># Reconstruct from a dictionary</span>
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">config_dict</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="handling-dependencies-and-overrides">Handling Dependencies and Overrides<a class="headerlink" href="#handling-dependencies-and-overrides" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Security &amp; Credentials</strong>: Sensitive information like API keys or passwords are not serialized by default. You can pass them as overrides during import:
+   <div class="highlight"><pre><span></span><code><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">&quot;agent_config.yaml&quot;</span><span class="p">,</span> <span class="n">credentials</span><span class="o">=</span><span class="s2">&quot;my-secret-key&quot;</span><span class="p">)</span>
+</code></pre></div></li>
+<li><strong>Tool Function Paths</strong>: Standard Python tools are serialized using their module and function name paths (e.g. <code>my_module:my_tool_func</code>). When the agent is imported, Protolink dynamically imports the function. If the module cannot be imported (e.g., if loaded in a different environment), Protolink registers a stub tool that returns a clean runtime error when executed rather than crashing initialization.</li>
+<li><strong>MCP Tool Adapters</strong>: Model Context Protocol (MCP) tool configs are fully serialized. If the MCP dependencies are installed on the target machine, they will be initialized and bound correctly.</li>
+</ol>
 <h2 id="abstract-methods">Abstract Methods<a class="headerlink" href="#abstract-methods" title="Permanent link">&para;</a></h2>
 <p>The <code>Agent</code> class provides a default implementation for <code>handle_task</code> that handles tool use and LLM inference automatically. You generally do <strong>not</strong> need to implement any abstract methods unless you require custom logic.</p>
 <ul>
